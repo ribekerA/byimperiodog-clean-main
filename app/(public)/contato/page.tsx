@@ -11,6 +11,7 @@ import {
   Youtube,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { WhatsAppIcon as WAIcon } from "@/components/icons/WhatsAppIcon";
@@ -119,7 +120,7 @@ export default function ContatoPage() {
       <ViewEventTracker tipo="contato" />
 
       {/* ── Hero ─────────────────────────────────────────────────────────────── */}
-      <section className="faixa-topo relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-zinc-900 px-5 py-10 sm:py-14">
+      <section className="faixa-topo faixa-topo-lado relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-zinc-900 px-5 py-10 sm:py-14">
         <div
           className="pointer-events-none absolute inset-0 opacity-20"
           style={{
@@ -128,32 +129,49 @@ export default function ContatoPage() {
           }}
           aria-hidden
         />
-        <div className="relative mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Fale com a criadora
-          </h1>
-          <p className="mt-5 text-lg text-zinc-300">
-            Tire suas dúvidas e consulte as opções atuais de filhotes.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href={waMainLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 transition px-8 py-3.5 text-sm font-bold text-white shadow-xl"
-            >
-              <WAIcon size={20} aria-hidden />
-              Falar no WhatsApp
-            </a>
-            <a
-              href="#formulario-contato"
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-600 hover:border-emerald-500 transition px-8 py-3.5 text-sm font-semibold text-zinc-300 hover:text-white"
-            >
-              <ArrowDown className="h-4 w-4" aria-hidden />
-              Ir para o formulário
-            </a>
+        <div className="relative mx-auto grid max-w-xl items-center gap-7 lg:max-w-6xl lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
+          <div className="min-w-0">
+            <h1 className="font-bold tracking-tight text-white" style={{ fontSize: "clamp(25px, 4.4vw, 40px)" }}>
+              Fale diretamente pelo WhatsApp ou, se preferir, envie seus dados pelo formulário abaixo.
+            </h1>
+            <p className="mt-5 text-lg text-zinc-300">
+              Tire suas dúvidas e consulte as opções atuais de filhotes.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <a
+                href={waMainLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 transition px-7 py-3.5 text-sm font-bold text-white shadow-xl"
+              >
+                <WAIcon size={20} aria-hidden />
+                Falar no WhatsApp
+              </a>
+              <a
+                href="#formulario-contato"
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-600 hover:border-emerald-500 transition px-7 py-3.5 text-sm font-semibold text-zinc-300 hover:text-white"
+              >
+                <ArrowDown className="h-4 w-4" aria-hidden />
+                Ir para o formulário
+              </a>
+            </div>
+            <TrustBar className="mt-6" variant="dark" />
           </div>
-          <TrustBar className="mt-6" variant="dark" />
+          <figure className="min-w-0">
+            <Image
+              src="/images/contato/familia-com-spitz.webp"
+              alt="Família sentada no sofá com um filhote de Spitz Alemão Anão no colo"
+              width={1200}
+              height={800}
+              sizes="(min-width: 1192px) 530px, (min-width: 1024px) 45vw, (min-width: 616px) 576px, calc(100vw - 40px)"
+              loading="eager"
+              fetchPriority="high"
+              className="h-auto w-full rounded-3xl border border-amber-200/40"
+            />
+            <figcaption className="mt-2 text-center text-xs text-emerald-100/85 lg:text-right">
+              Imagem ilustrativa gerada por IA
+            </figcaption>
+          </figure>
         </div>
       </section>
 
