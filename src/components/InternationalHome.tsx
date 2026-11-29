@@ -5,12 +5,13 @@ import TrustBar from "@/components/TrustBar";
 import { FOUNDING_YEAR } from "@/domain/config";
 import { formatarPreco, formatarPrecoEmIngles, PISOS_POR_SEXO } from "@/domain/pricing";
 import { LOCALIZED_PAGES, type InternationalLanguage } from "@/lib/site-language";
+import heroSpitz from "@/public/images/home/hero-spitz-ninhada.webp";
 
 const COPY = {
   en: {
     title: "Pomeranians raised in Bragança Paulista",
     intro: "Get to know the puppies, compare prices in Brazilian reais, and talk directly with the breeder.",
-    photo: "Four Pomeranian puppies with white, orange, black and cream coats",
+    photo: "By Imperio Dog banner featuring Pomeranians in a variety of coat colors",
     puppies: "See the puppies",
     contact: "Contact the breeder",
     priceTitle: "Starting prices by Pix",
@@ -28,7 +29,7 @@ const COPY = {
   es: {
     title: "Pomeranias criados en Bragança Paulista",
     intro: "Conoce a los cachorros, compara los precios en reales brasileños y habla directamente con la criadora.",
-    photo: "Cuatro cachorros de Pomerania de color blanco, naranja, negro y crema",
+    photo: "Imagen de By Imperio Dog con pomeranias de distintos colores",
     puppies: "Ver cachorros",
     contact: "Contactar con la criadora",
     priceTitle: "Precios desde, con Pix",
@@ -51,8 +52,16 @@ export default function InternationalHome({ language }: { language: Internationa
 
   return (
     <div>
-      <section className="faixa-topo faixa-topo-lado overflow-hidden bg-emerald-950 px-5 py-10 sm:py-14">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2">
+      <section className="faixa-topo faixa-topo-lado overflow-hidden bg-emerald-950">
+        <Image
+          src={heroSpitz}
+          alt={copy.photo}
+          sizes="(min-width: 1180px) 1180px, 100vw"
+          className="mx-auto h-auto w-full max-w-[1180px]"
+          loading="eager"
+          fetchPriority="high"
+        />
+        <div className="mx-auto max-w-6xl px-5 py-8 sm:py-10">
           <div className="min-w-0">
             <h1 className="font-bold text-white">{copy.title}</h1>
             <p className="mt-4 text-lg text-emerald-50">{copy.intro}</p>
@@ -61,17 +70,6 @@ export default function InternationalHome({ language }: { language: Internationa
               <Link href={LOCALIZED_PAGES.contact[language]} className="rounded-full border border-emerald-100/50 px-5 py-3 text-sm font-semibold text-white">{copy.contact}</Link>
             </div>
             <TrustBar className="mt-5" variant="dark" language={language} />
-          </div>
-          <div className="relative mx-auto aspect-[3/2] w-full max-w-xl overflow-hidden rounded-3xl">
-            <Image
-              src="/images/home/topo-quatro.webp"
-              alt={copy.photo}
-              fill
-              sizes="(min-width: 1200px) 560px, (min-width: 1024px) 46vw, (min-width: 616px) 576px, calc(100vw - 40px)"
-              className="object-cover"
-              loading="eager"
-              fetchPriority="high"
-            />
           </div>
         </div>
       </section>
