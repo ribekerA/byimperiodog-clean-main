@@ -7,6 +7,7 @@ import {
   Mail,
   MapPin,
   Music2,
+  Phone,
   Pin,
   Youtube,
 } from "lucide-react";
@@ -41,6 +42,7 @@ function formatDisplayPhone(p: string): string {
 }
 
 const DISPLAY_PHONE = process.env.NEXT_PUBLIC_WA_DISPLAY || formatDisplayPhone(RAW_LOCAL);
+const PHONE_LINK = `tel:${BRAND.contact.phone.replace(/[^\d+]/g, "")}`;
 const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? BRAND.contact.email;
 const SOCIAL_LINKS = [
   { name: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? SOCIAL_PROFILE_URLS.instagram, Icon: Instagram },
@@ -53,14 +55,14 @@ const SOCIAL_LINKS = [
 export const metadata: Metadata = {
   title: "Contato — Fale direto com a criadora",
   description:
-    "Fale com a By Imperio Dog pelo WhatsApp, e-mail ou formulário. Criadora do Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, SP.",
+    "Fale com a By Imperio Dog pelo WhatsApp, telefone, e-mail ou formulário. Criadora do Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, SP.",
   alternates: { canonical: `${SITE_URL}/contato` },
   openGraph: {
     images: [OG_DEFAULT_IMAGE],
     type: "website",
     url: `${SITE_URL}/contato`,
     title: "Contato | By Imperio Dog",
-    description: "Fale diretamente com a criadora. WhatsApp, e-mail ou formulário — você escolhe.",
+    description: "Fale diretamente com a criadora. WhatsApp, telefone, e-mail ou formulário.",
   },
 };
 
@@ -137,19 +139,26 @@ export default function ContatoPage() {
             <p className="mt-5 text-lg text-zinc-300">
               Tire suas dúvidas e consulte as opções atuais de filhotes.
             </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <div className="mt-7 flex flex-wrap justify-center gap-2.5">
               <a
                 href={waMainLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 transition px-7 py-3.5 text-sm font-bold text-white shadow-xl"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 transition px-5 py-3.5 text-sm font-bold text-white shadow-xl"
               >
                 <WAIcon size={20} aria-hidden />
                 Falar no WhatsApp
               </a>
               <a
+                href={PHONE_LINK}
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-600 px-5 py-3.5 text-sm font-semibold text-zinc-300 transition hover:border-emerald-500 hover:text-white"
+              >
+                <Phone className="h-4 w-4" aria-hidden />
+                Ligar agora
+              </a>
+              <a
                 href="#formulario-contato"
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-600 hover:border-emerald-500 transition px-7 py-3.5 text-sm font-semibold text-zinc-300 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-600 hover:border-emerald-500 transition px-5 py-3.5 text-sm font-semibold text-zinc-300 hover:text-white"
               >
                 <ArrowDown className="h-4 w-4" aria-hidden />
                 Ir para o formulário
@@ -169,7 +178,7 @@ export default function ContatoPage() {
               className="h-auto w-full rounded-3xl border border-amber-200/40"
             />
             <figcaption className="mt-2 text-center text-xs text-emerald-100/85 lg:text-right">
-              Imagem ilustrativa gerada por IA
+              Imagem ilustrativa
             </figcaption>
           </figure>
         </div>
@@ -218,6 +227,18 @@ export default function ContatoPage() {
                     <span>
                       <span className="block text-sm font-semibold">WhatsApp</span>
                       <span className="block text-sm text-zinc-600">{DISPLAY_PHONE}</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={PHONE_LINK}
+                    className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-1 text-zinc-900 hover:bg-white focus-visible:outline-2 focus-visible:outline-emerald-700"
+                  >
+                    <Phone className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden />
+                    <span>
+                      <span className="block text-sm font-semibold">Telefone</span>
+                      <span className="block text-sm text-zinc-600">{BRAND.contact.phoneDisplay}</span>
                     </span>
                   </a>
                 </li>
