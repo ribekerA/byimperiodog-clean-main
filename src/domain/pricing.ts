@@ -80,6 +80,11 @@ export function formatarPreco(cents: number): string {
   return `R$ ${Math.round(cents / 100).toLocaleString("pt-BR")}`;
 }
 
+export function formatarPrecoEmIngles(cents: number, comCentavos = false): string {
+  const casas = comCentavos ? 2 : 0;
+  return `R$ ${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: casas, maximumFractionDigits: casas })}`;
+}
+
 /** Preço de uma combinação cor/sexo, em centavos. */
 export function precoDe(cor: CorDivulgada, sexo: Sexo): number {
   return TABELA_DE_PRECOS[cor][sexo];
@@ -303,12 +308,27 @@ export function opcoesNoCartao(cents: number): OpcaoNoCartao[] {
 
 /** "12x de R$ 625,40" ou "12x (1x de R$ 625,50 e 11x de R$ 625,40)". */
 export function textoDasParcelas(opcao: OpcaoNoCartao): string {
+  return formatarParcelas(opcao, "pt-BR");
+}
+
+export function textoDasParcelasEmIngles(opcao: OpcaoNoCartao): string {
+  return formatarParcelas(opcao, "en");
+}
+
+export function textoDasParcelasEmEspanhol(opcao: OpcaoNoCartao): string {
+  return formatarParcelas(opcao, "es");
+}
+
+function formatarParcelas(opcao: OpcaoNoCartao, idioma: "pt-BR" | "en" | "es"): string {
   const { parcelas, primeiraCents, demaisCents } = opcao;
-  if (parcelas === 1) return `1x de ${formatarPrecoComCentavos(primeiraCents)}`;
-  if (primeiraCents === demaisCents) return `${parcelas}x de ${formatarPrecoComCentavos(demaisCents)}`;
-  return `${parcelas}x (1x de ${formatarPrecoComCentavos(primeiraCents)} e ${parcelas - 1}x de ${formatarPrecoComCentavos(
-    demaisCents,
-  )})`;
+  const emIngles = idioma === "en";
+  const de = emIngles ? "of" : "de";
+  const e = { "pt-BR": "e", en: "and", es: "y" }[idioma];
+  const primeira = emIngles ? formatarPrecoEmIngles(primeiraCents, true) : formatarPrecoComCentavos(primeiraCents);
+  const demais = emIngles ? formatarPrecoEmIngles(demaisCents, true) : formatarPrecoComCentavos(demaisCents);
+  if (parcelas === 1) return `1x ${de} ${primeira}`;
+  if (primeiraCents === demaisCents) return `${parcelas}x ${de} ${demais}`;
+  return `${parcelas}x (1x ${de} ${primeira} ${e} ${parcelas - 1}x ${de} ${demais})`;
 }
 
 /**

@@ -17,6 +17,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
+import { INTERNATIONAL_WHATSAPP_MESSAGES, type SiteLanguage } from "@/lib/site-language";
 
 const WA_PHONE = process.env.NEXT_PUBLIC_WA_PHONE?.replace(/\D/g, "") ?? "5511968633239";
 
@@ -85,7 +86,7 @@ function hasOwnWhatsAppCta(pathname: string): boolean {
   return !LISTAS_DA_VITRINE.has(partes[1]);
 }
 
-export function WhatsAppFloat() {
+export function WhatsAppFloat({ language = "pt-BR" }: { language?: SiteLanguage }) {
   const pathname = usePathname() ?? "/";
   const [visible, setVisible] = useState(false);
   const [pulse, setPulse] = useState(false);
@@ -96,7 +97,7 @@ export function WhatsAppFloat() {
   const rafPending = useRef(false);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const whatsappUrl = useWhatsAppLink(
-    `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(resolveMessage(pathname))}`,
+    `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(language === "pt-BR" ? resolveMessage(pathname) : INTERNATIONAL_WHATSAPP_MESSAGES[language])}`,
   );
 
   // Aparece após 3 s — não perturba CLS / LCP
@@ -221,7 +222,7 @@ export function WhatsAppFloat() {
       ref={buttonRef}
       type="button"
       onClick={handleClick}
-      aria-label="Falar no WhatsApp com a criadora"
+      aria-label={{ "pt-BR": "Falar no WhatsApp com a criadora", en: "Chat with the breeder on WhatsApp", es: "Hablar con la criadora por WhatsApp" }[language]}
       data-wa-cta="true"
       data-wa-placement="floating_button"
       className={[

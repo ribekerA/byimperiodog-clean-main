@@ -37,6 +37,16 @@ export const GOOGLE_REVIEWS_URL =
 export const GOOGLE_MAPS_PROFILE_URL =
   "https://www.google.com/maps?cid=4619021699972964157";
 
+// YouTube confirmado em 10/11/2026. TikTok, Facebook e Pinterest foram
+// confirmados pela responsável em 17/11/2026.
+export const SOCIAL_PROFILE_URLS = {
+  instagram: "https://www.instagram.com/byimperiodog",
+  tiktok: "https://www.tiktok.com/@byimperiodogs",
+  youtube: "https://youtube.com/@byimperiodog",
+  facebook: "https://www.facebook.com/byimperiodog",
+  pinterest: "https://www.pinterest.com/byimperiodog",
+} as const;
+
 /**
  * Não existe constante de "famílias atendidas" — e não deve passar a existir.
  *
@@ -117,19 +127,15 @@ export const BRAND = {
       "socialização de filhotes",
     ],
     sameAs: [
-      "https://www.instagram.com/byimperiodog",
+      SOCIAL_PROFILE_URLS.instagram,
       // Os dois apontam para o mesmo Perfil da Empresa: o primeiro e o
       // identificador da entidade no Google, o segundo e a ficha no Maps.
       GOOGLE_BUSINESS_PROFILE_URL,
       GOOGLE_MAPS_PROFILE_URL,
-      // Canal confirmado como oficial pela responsavel em 10/11/2026. E o mesmo
-      // endereco que /contato ja publica.
-      "https://youtube.com/@byimperiodog",
-      // Perfis informados pelo usuário em 17/11/2026.
-      "https://www.tiktok.com/@byimperiodogs",
-      "https://www.facebook.com/byimperiodog",
-      // Confirmado como oficial pelo usuário em 17/11/2026 (aparece na página do Facebook).
-      "https://www.pinterest.com/byimperiodog",
+      SOCIAL_PROFILE_URLS.youtube,
+      SOCIAL_PROFILE_URLS.tiktok,
+      SOCIAL_PROFILE_URLS.facebook,
+      SOCIAL_PROFILE_URLS.pinterest,
     ],
   },
 } as const;

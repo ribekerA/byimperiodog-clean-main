@@ -1,5 +1,6 @@
 import { BRAND } from "@/domain/config";
 import type { PixelEnvironmentConfig } from "@/lib/pixels";
+import { SITE_LANGUAGES } from "@/lib/site-language";
 
 type TrackingEvent = "page_view" | "view_form" | "submit_start" | "submit_success" | "submit_error";
 
@@ -165,7 +166,7 @@ export function buildWebsiteLD(_siteUrl: string) {
     description:
       "Site da By Imperio Dog com conteúdos e filhotes de Spitz Alemão Anão (Lulu da Pomerânia).",
     url: `${clean}/`,
-    inLanguage: "pt-BR",
+    inLanguage: SITE_LANGUAGES,
     publisher: { "@id": `${clean}/#business` },
     // Sem potentialAction nem speakable.
     //
