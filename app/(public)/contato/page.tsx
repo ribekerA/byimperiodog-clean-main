@@ -1,18 +1,25 @@
 import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Facebook,
   Instagram,
   Mail,
   MapPin,
+  Music2,
   Phone,
+  Pin,
   Youtube,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { WhatsAppIcon as WAIcon } from "@/components/icons/WhatsAppIcon";
 import LeadForm from "@/components/LeadForm";
 import TrustBar from "@/components/TrustBar";
 import ViewEventTracker from "@/components/ViewEventTracker";
-import { BRAND, GOOGLE_MAPS_PROFILE_URL, GOOGLE_REVIEWS_URL } from "@/domain/config";
+import { BRAND, GOOGLE_MAPS_PROFILE_URL, GOOGLE_REVIEWS_URL, SOCIAL_PROFILE_URLS } from "@/domain/config";
 import { REGRA_DE_ENTREGA } from "@/domain/public-truth";
 import { routes } from "@/lib/route";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -22,7 +29,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://byimperiodog.com.br").replace(/\/$/, "");
 
 // Phone normalization — priority to env vars
-const RAW_FULL = (process.env.NEXT_PUBLIC_WA_PHONE || "5511968633239").replace(/\D/g, "");
+const RAW_FULL = (process.env.NEXT_PUBLIC_WA_PHONE || BRAND.contact.whatsapp).replace(/\D/g, "");
 const RAW_LOCAL = RAW_FULL.startsWith("55") ? RAW_FULL.slice(2) : RAW_FULL;
 
 function formatDisplayPhone(p: string): string {
@@ -35,21 +42,27 @@ function formatDisplayPhone(p: string): string {
 }
 
 const DISPLAY_PHONE = process.env.NEXT_PUBLIC_WA_DISPLAY || formatDisplayPhone(RAW_LOCAL);
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "byimperiodog@gmail.com";
-const INSTAGRAM_URL = process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://instagram.com/byimperiodog";
-const YOUTUBE_URL = process.env.NEXT_PUBLIC_YOUTUBE_URL ?? "https://youtube.com/@byimperiodog";
+const PHONE_LINK = `tel:${BRAND.contact.phone.replace(/[^\d+]/g, "")}`;
+const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? BRAND.contact.email;
+const SOCIAL_LINKS = [
+  { name: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? SOCIAL_PROFILE_URLS.instagram, Icon: Instagram },
+  { name: "TikTok", href: SOCIAL_PROFILE_URLS.tiktok, Icon: Music2 },
+  { name: "YouTube", href: process.env.NEXT_PUBLIC_YOUTUBE_URL ?? SOCIAL_PROFILE_URLS.youtube, Icon: Youtube },
+  { name: "Facebook", href: SOCIAL_PROFILE_URLS.facebook, Icon: Facebook },
+  { name: "Pinterest", href: SOCIAL_PROFILE_URLS.pinterest, Icon: Pin },
+] as const;
 
 export const metadata: Metadata = {
   title: "Contato — Fale direto com a criadora",
   description:
-    "Fale com a By Imperio Dog pelo WhatsApp, e-mail ou formulário. Criadora do Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, SP.",
+    "Fale com a By Imperio Dog pelo WhatsApp, telefone, e-mail ou formulário. Criadora do Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, SP.",
   alternates: { canonical: `${SITE_URL}/contato` },
   openGraph: {
     images: [OG_DEFAULT_IMAGE],
     type: "website",
     url: `${SITE_URL}/contato`,
     title: "Contato | By Imperio Dog",
-    description: "Fale diretamente com a criadora. WhatsApp, e-mail ou formulário — você escolhe.",
+    description: "Fale diretamente com a criadora. WhatsApp, telefone, e-mail ou formulário.",
   },
 };
 
@@ -82,7 +95,7 @@ export default function ContatoPage() {
   // Era um segundo Organization, sem @id e com outro formato de telefone,
   // concorrendo com o LocalBusiness único (#business) que o layout emite em
   // toda página. Desde 17/11/2026 a página só se declara ContactPage e aponta
-  // para esse nó, onde ficam telefone, e-mail e horário.
+  // para esse nó, onde ficam telefone e e-mail.
   const contactPageLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -109,7 +122,7 @@ export default function ContatoPage() {
       <ViewEventTracker tipo="contato" />
 
       {/* ── Hero ─────────────────────────────────────────────────────────────── */}
-      <section className="faixa-topo relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-zinc-900 px-5 py-20 sm:py-28">
+      <section className="faixa-topo faixa-topo-lado relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-zinc-900 px-5 py-10 sm:py-14">
         <div
           className="pointer-events-none absolute inset-0 opacity-20"
           style={{
@@ -118,211 +131,185 @@ export default function ContatoPage() {
           }}
           aria-hidden
         />
-        <div className="relative mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Fala comigo diretamente
-          </h1>
-          <p className="mt-5 text-lg text-zinc-300">
-            Fale diretamente pelo WhatsApp ou, se preferir, envie seus dados
-            pelo formulário abaixo.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href={waMainLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 transition px-8 py-3.5 text-sm font-bold text-white shadow-xl"
-            >
-              <WAIcon size={20} aria-hidden />
-              Abrir WhatsApp agora
-            </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-600 hover:border-emerald-500 transition px-8 py-3.5 text-sm font-semibold text-zinc-300 hover:text-white"
-            >
-              <Mail className="h-4 w-4" aria-hidden />
-              Enviar e-mail
-            </a>
-          </div>
-          <TrustBar className="mt-6" variant="dark" />
-        </div>
-      </section>
-
-      {/* ── Cards de contato ─────────────────────────────────────────────────── */}
-      <section className="bg-white px-5 py-16">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="sr-only">Canais de contato</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {/* WhatsApp */}
-            <a
-              href={waMainLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col gap-4 rounded-2xl border border-emerald-100 bg-emerald-50 p-6 transition hover:border-emerald-400 hover:shadow-md"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-white group-hover:bg-emerald-500 transition">
-                <WAIcon size={24} aria-hidden />
-              </div>
-              <div>
-                <p className="font-bold text-zinc-900">WhatsApp</p>
-                <p className="mt-1 text-sm text-zinc-500">
-                  Atendimento direto com a criadora
-                </p>
-                <p className="mt-2 text-sm font-semibold text-emerald-700">{DISPLAY_PHONE}</p>
-              </div>
-              <span className="mt-auto text-xs font-semibold text-emerald-700 group-hover:underline">
-                Abrir conversa →
-              </span>
-            </a>
-
-            {/* Instagram */}
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col gap-4 rounded-2xl border border-emerald-100 bg-emerald-50 p-6 transition hover:border-emerald-400 hover:shadow-md"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-700 text-white">
-                <Instagram className="h-6 w-6" aria-hidden />
-              </div>
-              <div>
-                <p className="font-bold text-zinc-900">Instagram</p>
-                <p className="mt-1 text-sm text-zinc-500">
-                  Fotos e vídeos dos filhotes
-                </p>
-                <p className="mt-2 text-sm font-semibold text-emerald-700">@byimperiodog</p>
-              </div>
-              <span className="mt-auto text-xs font-semibold text-emerald-700 group-hover:underline">
-                Ver perfil →
-              </span>
-            </a>
-
-            {/* E-mail */}
-            <a
-              href={`mailto:${EMAIL}`}
-              className="group flex flex-col gap-4 rounded-2xl border border-emerald-100 bg-emerald-50 p-6 transition hover:border-emerald-400 hover:shadow-md"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-700 text-white">
-                <Mail className="h-6 w-6" aria-hidden />
-              </div>
-              <div>
-                <p className="font-bold text-zinc-900">E-mail</p>
-                <p className="mt-1 text-sm text-zinc-500">
-                  Para dúvidas não urgentes e documentação
-                </p>
-                <p className="mt-2 text-sm font-semibold text-emerald-700 break-all">{EMAIL}</p>
-              </div>
-              <span className="mt-auto text-xs font-semibold text-emerald-700 group-hover:underline">
-                Enviar e-mail →
-              </span>
-            </a>
-
-            {/* Endereço */}
-            <div className="flex flex-col gap-4 rounded-2xl border border-zinc-100 bg-zinc-50 p-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-700 text-white">
-                <MapPin className="h-6 w-6" aria-hidden />
-              </div>
-              <div>
-                <p className="font-bold text-zinc-900">Localização</p>
-                <p className="mt-1 text-sm text-zinc-500">
-                  Bragança Paulista, SP
-                </p>
-                {/* Sem horário desde 26/11/2026, a pedido do usuário: o Google
-                    Meu Negócio passou a 24 horas e o site não repete horário. */}
-                <p className="mt-2 text-sm text-zinc-600">
-                  Visitas com horário agendado
-                </p>
-              </div>
+        <div className="relative mx-auto grid max-w-xl items-center gap-7 lg:max-w-6xl lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
+          <div className="min-w-0">
+            <h1 className="font-bold tracking-tight text-white" style={{ fontSize: "clamp(25px, 4.4vw, 40px)" }}>
+              Fale diretamente pelo WhatsApp ou, se preferir, envie seus dados pelo formulário abaixo.
+            </h1>
+            <p className="mt-5 text-lg text-zinc-300">
+              Tire suas dúvidas e consulte as opções atuais de filhotes.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-2.5">
               <a
-                href={GOOGLE_REVIEWS_URL}
+                href={waMainLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto text-xs font-semibold text-zinc-600 hover:text-emerald-700 hover:underline transition"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 transition px-5 py-3.5 text-sm font-bold text-white shadow-xl"
               >
-                Ver perfil e avaliações no Google →
+                <WAIcon size={20} aria-hidden />
+                Falar no WhatsApp
+              </a>
+              <a
+                href={PHONE_LINK}
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-600 px-5 py-3.5 text-sm font-semibold text-zinc-300 transition hover:border-emerald-500 hover:text-white"
+              >
+                <Phone className="h-4 w-4" aria-hidden />
+                Ligar agora
+              </a>
+              <a
+                href="#formulario-contato"
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-600 hover:border-emerald-500 transition px-5 py-3.5 text-sm font-semibold text-zinc-300 hover:text-white"
+              >
+                <ArrowDown className="h-4 w-4" aria-hidden />
+                Ir para o formulário
               </a>
             </div>
+            <TrustBar className="mt-6" variant="dark" />
           </div>
+          <figure className="min-w-0">
+            <Image
+              src="/images/contato/familia-com-spitz.webp"
+              alt="Família sentada no sofá com um filhote de Spitz Alemão Anão no colo"
+              width={1200}
+              height={800}
+              sizes="(min-width: 1192px) 530px, (min-width: 1024px) 45vw, (min-width: 616px) 576px, calc(100vw - 40px)"
+              loading="eager"
+              fetchPriority="high"
+              className="h-auto w-full rounded-3xl border border-amber-200/40"
+            />
+          </figure>
         </div>
       </section>
 
-      {/* ── Formulário + social ───────────────────────────────────────────────── */}
-      <section className="bg-white px-5 py-16">
-        <div className="mx-auto max-w-6xl grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <div>
-            <h2 className="text-2xl font-bold text-zinc-900">Prefere escrever?</h2>
-            <p className="mt-2 text-zinc-500">
-              Preencha o formulário e respondemos com prioridade. Quanto mais detalhes, melhor!
+      <section aria-labelledby="redes-sociais-titulo" className="bg-white px-5 pt-8 sm:pt-12">
+        <div className="mx-auto max-w-6xl rounded-3xl border border-emerald-100 bg-emerald-50 p-4 sm:p-6">
+          <h2 id="redes-sociais-titulo" className="text-xl font-bold text-zinc-900">
+            Redes sociais
+          </h2>
+          <ul className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-5 md:gap-3">
+            {SOCIAL_LINKS.map(({ name, href, Icon }) => (
+              <li key={name} className="min-w-0 last:col-span-2 md:last:col-span-1">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-12 items-center gap-1.5 rounded-xl border border-emerald-100 bg-white px-2 py-2 text-sm font-semibold text-zinc-900 transition hover:border-emerald-500 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 lg:gap-2.5 lg:px-4"
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-emerald-700 lg:h-5 lg:w-5" aria-hidden />
+                  <span>{name}</span>
+                  <ArrowUpRight className="ml-auto h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div className="bg-white px-5 py-8 sm:py-12">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-start">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            <section aria-labelledby="atendimento-titulo" className="min-w-0 rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
+              <h2 id="atendimento-titulo" className="text-lg font-bold text-zinc-900">
+                Atendimento direto
+              </h2>
+              <ul className="mt-3 space-y-2">
+                <li>
+                  <a
+                    href={waMainLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-1 text-zinc-900 hover:bg-white focus-visible:outline-2 focus-visible:outline-emerald-700"
+                  >
+                    <WAIcon size={20} className="shrink-0 text-emerald-700" aria-hidden />
+                    <span>
+                      <span className="block text-sm font-semibold">WhatsApp</span>
+                      <span className="block text-sm text-zinc-600">{DISPLAY_PHONE}</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={PHONE_LINK}
+                    className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-1 text-zinc-900 hover:bg-white focus-visible:outline-2 focus-visible:outline-emerald-700"
+                  >
+                    <Phone className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden />
+                    <span>
+                      <span className="block text-sm font-semibold">Telefone</span>
+                      <span className="block text-sm text-zinc-600">{BRAND.contact.phoneDisplay}</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-1 text-zinc-900 hover:bg-white focus-visible:outline-2 focus-visible:outline-emerald-700"
+                  >
+                    <Mail className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold">E-mail</span>
+                      <span className="block text-sm text-zinc-600 [overflow-wrap:anywhere]">{EMAIL}</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="localizacao-titulo" className="min-w-0 rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
+              <h2 id="localizacao-titulo" className="flex items-center gap-2 text-lg font-bold text-zinc-900">
+                <MapPin className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden />
+                Localização
+              </h2>
+              <p className="mt-3 text-sm font-semibold text-zinc-900">
+                {BRAND.headquarters.city}, {BRAND.headquarters.state}
+              </p>
+              <p className="mt-1 text-sm text-zinc-600">Visitas com horário agendado.</p>
+              <ul className="mt-2">
+                <li>
+                  <a
+                    href={GOOGLE_MAPS_PROFILE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-emerald-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  >
+                    Abrir no Google Maps
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={GOOGLE_REVIEWS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-emerald-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  >
+                    Ver avaliações no Google
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <section id="formulario-contato" aria-labelledby="formulario-titulo" tabIndex={-1} className="min-w-0 scroll-mt-28">
+            <h2 id="formulario-titulo" className="text-2xl font-bold text-zinc-900">
+              Formulário de contato
+            </h2>
+            <p className="mt-2 text-zinc-600">
+              Informe seu WhatsApp para receber a resposta.
             </p>
-            <div className="mt-6">
+            <div className="mt-5">
               <LeadForm />
             </div>
-          </div>
-
-          <aside className="space-y-5">
-            {/* YouTube */}
-            <a
-              href={YOUTUBE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-2xl border border-emerald-100 bg-emerald-50 px-5 py-4 transition hover:border-emerald-400 hover:shadow-sm"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white">
-                <Youtube className="h-5 w-5" aria-hidden />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold text-zinc-900">YouTube</p>
-                <p className="text-xs text-zinc-500 truncate">Vídeos dos filhotes e do canil</p>
-              </div>
-              <span className="text-xs text-emerald-700 group-hover:underline shrink-0">Ver canal →</span>
-            </a>
-
-            {/* Phone */}
-            <div className="flex items-center gap-4 rounded-2xl border border-zinc-100 bg-zinc-50 px-5 py-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-700 text-white">
-                <Phone className="h-5 w-5" aria-hidden />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-zinc-900">Telefone</p>
-                <p className="text-sm text-zinc-600">{DISPLAY_PHONE}</p>
-              </div>
-            </div>
-
-            {/* Endereço card */}
-            <div className="rounded-2xl border border-zinc-100 bg-zinc-50 px-5 py-5">
-              <div className="flex items-center gap-2 mb-3">
-                <MapPin className="h-4 w-4 text-emerald-600" aria-hidden />
-                <span className="text-sm font-bold text-zinc-900">Como nos encontrar</span>
-              </div>
-              <p className="text-sm text-zinc-600">
-                Bragança Paulista, SP<br />
-                Região Bragantina · Interior de São Paulo<br />
-                <span className="text-zinc-500">Visitas com horário agendado</span>
-              </p>
-              <a
-                href={GOOGLE_MAPS_PROFILE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-block text-xs font-semibold text-emerald-700 hover:underline"
-              >
-                Abrir Perfil da Empresa no Google →
-              </a>
-            </div>
-          </aside>
+          </section>
         </div>
-      </section>
+      </div>
 
       {/* ── FAQ accordion ────────────────────────────────────────────────────── */}
       <section className="bg-zinc-50 px-5 py-16">
         <div className="mx-auto max-w-3xl">
-          <div className="mb-8 text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-600">
-              Perguntas frequentes
-            </span>
-            <h2 className="mt-2 text-2xl font-bold text-zinc-900 sm:text-3xl">
-              Dúvidas antes do primeiro contato
-            </h2>
-          </div>
+          <h2 className="mb-8 text-center text-2xl font-bold text-zinc-900 sm:text-3xl">
+            Perguntas frequentes
+          </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item) => (
               <details
@@ -341,36 +328,13 @@ export default function ContatoPage() {
               </details>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── CTA final ────────────────────────────────────────────────────────── */}
-      <section className="bg-gradient-to-br from-emerald-600 to-emerald-800 px-5 py-20 text-center text-white">
-        <div className="mx-auto max-w-xl">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Pronto para dar o primeiro passo?
-          </h2>
-          <p className="mt-4 text-emerald-100">
-            Uma conversa rápida já ajuda a entender se um Spitz Alemão Anão (Lulu da Pomerânia)
-            da By Imperio Dog combina com a rotina da sua família.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href={waMainLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3 text-sm font-bold text-emerald-800 hover:bg-emerald-50 transition shadow-lg"
-            >
-              <WAIcon size={18} aria-hidden />
-              Falar no WhatsApp
-            </a>
-            <Link
-              href={routes.filhotes}
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-8 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition"
-            >
-              Ver filhotes
-            </Link>
-          </div>
+          <Link
+            href={routes.filhotes}
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-emerald-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+          >
+            Ver filhotes
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
       </section>
     </div>
