@@ -159,6 +159,8 @@ export default function Header({ language = "pt-BR" }: { language?: SiteLanguage
                 href={link.href}
                 hrefLang={link.language}
                 lang={link.language}
+                aria-label={link.homeLabel}
+                title={link.homeLabel}
                 className="inline-flex min-h-6 items-center rounded px-1 font-semibold text-[#f4cf7a] underline underline-offset-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-amber-200"
               >
                 {link.label}
