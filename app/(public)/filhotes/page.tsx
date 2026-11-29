@@ -6,6 +6,7 @@ import VitrineFilhotes from "@/components/catalog/VitrineFilhotes";
 import { SearchTopicDirectory } from "@/components/common/SearchTopicDirectory";
 import { puppiesPublicados } from "@/content/puppies-static";
 import { RESPOSTA_MACHO_VS_FEMEA } from "@/domain/pricing";
+import { localizedAlternates } from "@/lib/site-language";
 import { buildItemListLD, buildBreadcrumbLD, buildCollectionPageLD } from "@/lib/structured-data";
 
 // Refeita a cada hora para a foto do topo trocar sozinha no Natal (VitrineTopo).
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
   // 226 caracteres: o Google cortava antes da entrega em todo o Brasil, que é
   // o que diferencia esta página para quem busca de fora de SP. Reescrita em 156.
   description: "Compare fotos e preços de filhotes Spitz Alemão Anão (Lulu da Pomerânia) por cor e sexo. Consulte opções atuais com a By Imperio Dog em Bragança Paulista.",
-  alternates: { canonical: "/filhotes" },
+  alternates: localizedAlternates("puppies", "pt-BR"),
   openGraph: {
     title:       "Filhotes de Spitz Alemão Anão (Lulu da Pomerânia) — By Imperio Dog",
     description: "Vitrine de filhotes com registro oficial, consulta veterinária e hemograma completo. Bragança Paulista, SP.",

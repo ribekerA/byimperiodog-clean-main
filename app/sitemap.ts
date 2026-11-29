@@ -9,6 +9,7 @@ import { lastmodFor } from "@/lib/_generated-lastmod";
 import { generatedPosts } from "@/lib/_generated-posts";
 import { isPublishableSupabasePost } from "@/lib/blog/publishable";
 import { ALL_COLORS, ALL_SEXES } from "@/lib/catalog-utils";
+import { LOCALIZED_PAGES } from "@/lib/site-language";
 import { supabaseAnon } from "@/lib/supabaseAnon";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://byimperiodog.com.br").replace(/\/$/, "");
@@ -51,6 +52,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(DISPONIVEIS.length > 0 ? [entrada("/disponiveis", "daily", 0.9)] : []),
     entrada("/sobre",               "monthly", 0.80),
     entrada("/contato",             "monthly", 0.75),
+    ...Object.values(LOCALIZED_PAGES).flatMap(({ en, es }) => [
+      entrada(en, "weekly", 0.75),
+      entrada(es, "weekly", 0.75),
+    ]),
     entrada("/faq-do-tutor",        "monthly", 0.80),
     entrada("/blog",                "daily",   0.90),
     entrada("/guias",               "weekly",  0.85),

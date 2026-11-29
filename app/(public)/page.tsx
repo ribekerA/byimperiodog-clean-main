@@ -20,6 +20,7 @@ import { BRAND, FOUNDING_YEAR } from "@/domain/config";
 import { PISOS_POR_SEXO, formatarPreco, partesDoPrecoNoPix, pisoPorSexo } from "@/domain/pricing";
 import { REGRA_DE_ENTREGA } from "@/domain/public-truth";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
+import { localizedAlternates } from "@/lib/site-language";
 import { buildFaqPageLD } from "@/lib/structured-data";
 import { faseDoNatal } from "@/lib/temporada";
 
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   // falta de espaço, mas é o nome pelo qual a raça é de fato pesquisada.
   description:
     "Canil de Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, SP. Veja fotos, preços, documentação e como combinar a retirada ou a entrega.",
-  alternates: { canonical: "/" },
+  alternates: localizedAlternates("home", "pt-BR"),
   openGraph: {
     type: "website",
     url: "/",

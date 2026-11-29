@@ -3,6 +3,7 @@ import { FAIXA_PUBLICA, formatarPreco } from "@/domain/pricing";
 import { lastmodFor } from "@/lib/_generated-lastmod";
 import type { CatalogItem } from "@/lib/catalog-utils";
 import { descricaoDoFilhote } from "@/lib/nome-do-filhote";
+import type { SiteLanguage } from "@/lib/site-language";
 
 const SITE_URL = BRAND.urls.site;
 
@@ -38,7 +39,11 @@ export const BUSINESS_ID = `${SITE_URL}/#business`;
  * mas o markup segue válido em schema.org e é lido por buscadores e IAs. Só
  * entra pergunta visível na mesma página, com a resposta igual à da tela.
  */
-export function buildFaqPageLD(path: string, itens: ReadonlyArray<{ question: string; answer: string }>) {
+export function buildFaqPageLD(
+  path: string,
+  itens: ReadonlyArray<{ question: string; answer: string }>,
+  language: SiteLanguage = "pt-BR",
+) {
   const caminho = path.startsWith("/") ? path : `/${path}`;
   const url = `${SITE_URL}${caminho === "/" ? "" : caminho}`;
   return {
@@ -46,7 +51,7 @@ export function buildFaqPageLD(path: string, itens: ReadonlyArray<{ question: st
     "@type": "FAQPage",
     "@id": `${url}#faq`,
     url,
-    inLanguage: "pt-BR",
+    inLanguage: language,
     mainEntity: itens.map((item) => ({
       "@type": "Question",
       name: item.question,

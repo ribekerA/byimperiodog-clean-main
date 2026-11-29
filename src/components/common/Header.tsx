@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown, Globe, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,6 +10,7 @@ import { useMemo, useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
 import { routes, type AppRoutes } from "@/lib/route";
+import { alternateLanguagePages, INTERNATIONAL_WHATSAPP_MESSAGES, LOCALIZED_PAGES, type SiteLanguage } from "@/lib/site-language";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 // Links simples da nav principal
@@ -22,6 +23,55 @@ const NAV_LINKS: { label: string; href: AppRoutes | string }[] = [
   { label: "FAQ",       href: "/faq-do-tutor" },
   { label: "Contato",   href: routes.contato },
 ];
+
+const INTERNATIONAL_NAV_LINKS = {
+  en: [
+    { label: "Home", href: LOCALIZED_PAGES.home.en },
+    { label: "Puppies", href: LOCALIZED_PAGES.puppies.en },
+    { label: "Contact", href: LOCALIZED_PAGES.contact.en },
+  ],
+  es: [
+    { label: "Inicio", href: LOCALIZED_PAGES.home.es },
+    { label: "Cachorros", href: LOCALIZED_PAGES.puppies.es },
+    { label: "Contacto", href: LOCALIZED_PAGES.contact.es },
+  ],
+};
+
+const HEADER_COPY = {
+  "pt-BR": {
+    visits: "Visitas com horário agendado",
+    whatsapp: "Conversar no WhatsApp",
+    primary: "Conversar agora",
+    navigation: "Navegação principal",
+    open: "Abrir menu de navegação",
+    menu: "Menu de navegação",
+    close: "Fechar menu",
+    mobile: "Navegação mobile",
+    languages: "Idioma do site",
+  },
+  en: {
+    visits: "Visits by appointment",
+    whatsapp: "Chat on WhatsApp",
+    primary: "Chat on WhatsApp",
+    navigation: "Main navigation",
+    open: "Open navigation menu",
+    menu: "Navigation menu",
+    close: "Close menu",
+    mobile: "Mobile navigation",
+    languages: "Site language",
+  },
+  es: {
+    visits: "Visitas con cita previa",
+    whatsapp: "Hablar por WhatsApp",
+    primary: "Hablar por WhatsApp",
+    navigation: "Navegación principal",
+    open: "Abrir menú de navegación",
+    menu: "Menú de navegación",
+    close: "Cerrar menú",
+    mobile: "Navegación móvil",
+    languages: "Idioma del sitio",
+  },
+};
 
 // Dropdown "Raça" — páginas informacionais e de intenção
 const RACA_LINKS = [
@@ -36,8 +86,13 @@ const RACA_LINKS = [
   { label: "Criador Confiável",        href: "/criador-spitz-confiavel",   desc: "Como identificar procedência" },
 ] as const;
 
-export default function Header() {
-  const pathname = usePathname() || "/";
+export default function Header({ language = "pt-BR" }: { language?: SiteLanguage }) {
+  const homeHref = LOCALIZED_PAGES.home[language];
+  const pathname = usePathname() || homeHref;
+  const inPortuguese = language === "pt-BR";
+  const navLinks = inPortuguese ? NAV_LINKS : INTERNATIONAL_NAV_LINKS[language];
+  const languageLinks = alternateLanguagePages(pathname, language);
+  const copy = HEADER_COPY[language];
   // Na home o cabeçalho é o do print: sobre a fotografia, sem fundo.
   const ehHome = pathname === "/";
   // Todas as outras usam o da vitrine, aprovado em 06/11/2026: marca à esquerda,
@@ -60,18 +115,20 @@ export default function Header() {
   const baseWhatsAppLink = useMemo(
     () =>
       buildWhatsAppLink({
-        message: "Olá! Quero conversar sobre a disponibilidade dos Spitz Alemão Anão (Lulu da Pomerânia) da By Imperio Dog.",
+        message: language === "pt-BR"
+          ? "Olá! Quero conversar sobre a disponibilidade dos Spitz Alemão Anão (Lulu da Pomerânia) da By Imperio Dog."
+          : INTERNATIONAL_WHATSAPP_MESSAGES[language],
         utmSource: "site",
         utmMedium: "header",
         utmCampaign: "header_whatsapp",
         utmContent: "hero_nav",
       }),
-    []
+    [language]
   );
   const whatsappLink = useWhatsAppLink(baseWhatsAppLink);
 
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
+    if (href === homeHref) return pathname === homeHref;
     return pathname.startsWith(href);
   };
 
@@ -79,21 +136,35 @@ export default function Header() {
 
   return (
     <>
-      <a
+      {inPortuguese && <a
         href="#conteudo-principal"
         className="fixed left-4 top-4 z-[100] -translate-y-20 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white shadow-lg transition focus:translate-y-0 focus:outline-none"
       >
         Ir para o conteúdo
-      </a>
+      </a>}
 
       <header className={`hm-cabecalho${ehHome ? "" : " vt-cabecalho"}${ehHome || ehVitrine ? "" : " pg-cabecalho"}`} role="banner">
         {/* Faixa de visita e cidade. O horário "8h às 22h" saiu em 26/11/2026, a
             pedido do usuário: o Google Meu Negócio passou a 24 horas e o site não
             publica horário, para não divergir. No celular a cidade sai. */}
         <p className="hm-horario">
-          <span>Visitas com horário agendado</span>
+          <span>{copy.visits}</span>
           <span aria-hidden="true" className="hm-horario-ponto hm-horario-larga">·</span>
           <span className="hm-horario-larga">Bragança Paulista/SP</span>
+          <span role="group" aria-label={copy.languages} className="inline-flex items-center gap-0.5 border-l border-amber-200/35 pl-1">
+            <Globe className="h-3 w-3 shrink-0" aria-hidden="true" />
+            {languageLinks.map((link) => (
+              <a
+                key={link.language}
+                href={link.href}
+                hrefLang={link.language}
+                lang={link.language}
+                className="inline-flex min-h-6 items-center rounded px-1 font-semibold text-[#f4cf7a] underline underline-offset-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-amber-200"
+              >
+                {link.label}
+              </a>
+            ))}
+          </span>
         </p>
         <div className="hm-cabecalho-miolo mx-auto flex w-full max-w-7xl items-center justify-between gap-2 sm:gap-4">
 
@@ -103,12 +174,12 @@ export default function Header() {
               precisa conter o texto visível, e não continha. Sem o atributo, o
               nome passa a ser o próprio conteúdo do link. */}
           <Link
-            href={routes.home}
+            href={homeHref}
             className="hm-logo order-2 flex min-h-[48px] items-center gap-2 rounded-full px-2 text-base font-semibold tracking-tight text-[var(--text-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-dark)] lg:order-1"
           >
             <span>
               <span className="hm-marca">By Imperio Dog<sup>®</sup></span>{" "}
-              <span className="hm-lema">Sementinhas de Amor</span>
+              <span className="hm-lema" lang="pt-BR">Sementinhas de Amor</span>
             </span>
           </Link>
 
@@ -123,12 +194,12 @@ export default function Header() {
           ) : null}
 
           {/* Desktop nav */}
-          <nav className="order-4 hidden items-center gap-1 lg:order-2 lg:flex" aria-label="Navegação principal">
+          <nav className="order-4 hidden items-center gap-1 lg:order-2 lg:flex" aria-label={copy.navigation}>
 
             {/* Dropdown Raça */}
             {/* Hover apenas mantém o menu aberto; o botão abaixo oferece toda a interação por teclado. */}
             {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
-            <div
+            {inPortuguese && <div
               ref={dropdownRef}
               className="relative"
               onMouseEnter={handleRacaEnter}
@@ -175,10 +246,10 @@ export default function Header() {
                   ))}
                 </div>
               )}
-            </div>
+            </div>}
 
             {/* Links simples */}
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -209,7 +280,7 @@ export default function Header() {
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full border-2 border-[#e3bb64] bg-[linear-gradient(180deg,#17663d,#0a3f25)] px-5 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3bb64] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-dark)]"
             >
               <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
-              Conversar agora
+              {copy.primary}
             </a>
           </div>
 
@@ -223,7 +294,7 @@ export default function Header() {
             <a
               href={whatsappLink}
               data-wa-placement="header"
-              aria-label="Conversar no WhatsApp"
+              aria-label={copy.whatsapp}
               className="hm-wa focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-dark)] lg:hidden"
             >
               <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
@@ -236,7 +307,7 @@ export default function Header() {
               <button
                 type="button"
                 className="hm-menu order-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-dark)] lg:hidden"
-                aria-label="Abrir menu de navegação"
+                aria-label={copy.open}
                 aria-expanded={mobileOpen}
               >
                 <span aria-hidden="true" />
@@ -249,21 +320,21 @@ export default function Header() {
               <Dialog.Overlay className="fixed inset-0 z-40 bg-black/60" aria-hidden="true" />
               <Dialog.Content
                 className="fixed inset-x-0 top-0 z-50 max-h-[90dvh] overflow-y-auto rounded-b-3xl border-b border-emerald-100 bg-white px-5 pb-6 pt-4 shadow-2xl"
-                aria-label="Menu de navegação"
+                aria-label={copy.menu}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-zinc-700">Menu</span>
+                  <Dialog.Title asChild><span className="text-sm font-semibold text-zinc-700">{copy.menu}</span></Dialog.Title>
                   <Dialog.Close
                     className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-emerald-200 bg-white text-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                    aria-label="Fechar menu"
+                    aria-label={copy.close}
                   >
                     <X className="h-5 w-5" aria-hidden="true" />
                   </Dialog.Close>
                 </div>
 
-                <nav className="mt-4 space-y-1.5" aria-label="Navegação mobile">
+                <nav className="mt-4 space-y-1.5" aria-label={copy.mobile}>
                   {/* Links simples */}
-                  {NAV_LINKS.map((link) => (
+                  {navLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
@@ -280,7 +351,7 @@ export default function Header() {
                   ))}
 
                   {/* Seção Raça expansível */}
-                  <div>
+                  {inPortuguese && <div>
                     <button
                       type="button"
                       onClick={() => setMobileRacaOpen((v) => !v)}
@@ -316,7 +387,7 @@ export default function Header() {
                         ))}
                       </div>
                     )}
-                  </div>
+                  </div>}
                 </nav>
 
                 <div className="mt-5">
@@ -327,7 +398,7 @@ export default function Header() {
                     className="inline-flex w-full min-h-[52px] items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
                   >
                     <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
-                    Conversar no WhatsApp
+                    {copy.whatsapp}
                   </a>
                 </div>
               </Dialog.Content>
