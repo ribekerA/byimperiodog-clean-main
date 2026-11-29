@@ -177,9 +177,6 @@ export default function ContatoPage() {
               fetchPriority="high"
               className="h-auto w-full rounded-3xl border border-amber-200/40"
             />
-            <figcaption className="mt-2 text-center text-xs text-emerald-100/85 lg:text-right">
-              Imagem ilustrativa
-            </figcaption>
           </figure>
         </div>
       </section>
