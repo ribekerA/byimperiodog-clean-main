@@ -515,23 +515,6 @@ body.admin-shell [data-site-shell="cta"] {
   .hm > * { --u: calc(min(100cqw, 1180px) / 1024); }
   .hm-miolo { width: calc(1024 * var(--u)); margin-inline: auto; }
 
-  /* Topo */
-  .hm-topo-texto { padding: max(12px, calc(18 * var(--u))) 12px 0; text-align: center; }
-  .hm-titulo {
-    font-family: var(--font-display); font-weight: 700; font-size: clamp(23px, calc(36 * var(--u)), 42px); line-height: 1.1;
-    background: linear-gradient(180deg, #fff0bd 12%, #f7d98c 55%, #e0ad4e 90%);
-    -webkit-background-clip: text; background-clip: text; color: #f3cf7c; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(30, 16, 0, 0.75));
-  }
-  .hm-titulo-lulu { display: block; font-size: clamp(15px, calc(22 * var(--u)), 25px); line-height: 1.2; }
-  .hm-exclusivos {
-    display: flex; align-items: center; justify-content: center; gap: max(6px, calc(8 * var(--u))); margin-top: max(6px, calc(8 * var(--u)));
-    font-family: var(--font-playfair-italica), Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(16px, calc(25 * var(--u)), 28px); line-height: 1.15;
-    color: #fbe9bd; text-shadow: 0 1px calc(3 * var(--u)) rgba(0, 0, 0, 0.6);
-  }
-  .hm-exclusivos img { width: clamp(14px, calc(23 * var(--u)), 26px); height: auto; }
-  .hm-chamada { font-size: clamp(13px, calc(17 * var(--u)), 19px); line-height: 1.3; margin-top: 4px; color: #fff; }
-
   .hm-corpo { padding-bottom: calc(22 * var(--u)); }
 
   /* Pílulas */

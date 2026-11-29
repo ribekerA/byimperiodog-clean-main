@@ -93,7 +93,7 @@ export default function Header({ language = "pt-BR" }: { language?: SiteLanguage
   const navLinks = inPortuguese ? NAV_LINKS : INTERNATIONAL_NAV_LINKS[language];
   const languageLinks = alternateLanguagePages(pathname, language);
   const copy = HEADER_COPY[language];
-  // Na home o cabeçalho é o do print: sobre a fotografia, sem fundo.
+  // A home em português mantém o cabeçalho do mockup.
   const ehHome = pathname === "/";
   // Todas as outras usam o da vitrine, aprovado em 06/11/2026: marca à esquerda,
   // menu dourado à direita. Em /filhotes ele fica sobre a foto; nas demais, fixo.
@@ -170,18 +170,14 @@ export default function Header({ language = "pt-BR" }: { language?: SiteLanguage
         </p>
         <div className="hm-cabecalho-miolo mx-auto flex w-full max-w-7xl items-center justify-between gap-2 sm:gap-4">
 
-          {/* Logo — sem aria-label de propósito. O rótulo anterior ("By Imperio
-              Dog — página inicial") substituía o texto visível do link, que
-              inclui "Sementinhas de Amor"; por WCAG 2.5.3 o nome acessível
-              precisa conter o texto visível, e não continha. Sem o atributo, o
-              nome passa a ser o próprio conteúdo do link. */}
+          {/* O nome acessível do link vem do texto visível da marca. */}
           <Link
             href={homeHref}
             className="hm-logo order-2 flex min-h-[48px] items-center gap-2 rounded-full px-2 text-base font-semibold tracking-tight text-[var(--text-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-dark)] lg:order-1"
           >
             <span>
               <span className="hm-marca">By Imperio Dog<sup>®</sup></span>{" "}
-              <span className="hm-lema" lang="pt-BR">Sementinhas de Amor</span>
+              {pathname !== homeHref && <span className="hm-lema" lang="pt-BR">Sementinhas de Amor</span>}
             </span>
           </Link>
 

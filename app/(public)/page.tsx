@@ -160,6 +160,7 @@ export default function HomePage() {
         <div className="hm">
 
           <section className="hm-topo" aria-labelledby="hero-heading">
+            <h1 id="hero-heading" className="sr-only">Canil Spitz Alemão Anão (Lulu da Pomerânia)</h1>
             <div className="relative">
               <Image
                 src={heroSpitz}
@@ -170,19 +171,6 @@ export default function HomePage() {
                 className="mx-auto h-auto w-full max-w-[1180px]"
               />
               <span className="neve-natal" aria-hidden="true" />
-            </div>
-            <div className="hm-topo-texto">
-              <h1 id="hero-heading" className="hm-titulo">
-                Canil Spitz Alemão Anão
-                {" "}<span className="hm-titulo-lulu">(Lulu da Pomerânia)</span>
-              </h1>
-              <p className="hm-exclusivos">
-                <Image src="/images/home/pata-esq.webp" alt="" width={88} height={76} unoptimized loading="eager" />
-                <span>Filhotes Exclusivos</span>
-                <Image src="/images/home/pata-dir.webp" alt="" width={88} height={76} unoptimized loading="eager" />
-              </p>
-              <p className="hm-chamada so-fora-do-natal">Escolha o seu novo companheiro hoje mesmo!</p>
-              <p className="hm-chamada so-no-natal">Família nova: escolha o seu Lulu da Pomerânia!</p>
             </div>
           </section>
 
