@@ -175,9 +175,7 @@ export default async function PublicDocument({ children, language }: { children:
 
         <div className="flex min-h-screen flex-col">
           <FaixaSazonal language={language} />
-          {/* O cabeçalho é absolute sobre a foto do topo. Este bloco relative faz
-              ele se medir daqui, logo abaixo da faixa de Natal, e não do alto da
-              página; sem a faixa a posição é a mesma de antes. */}
+          {/* Na vitrine, este bloco ancora o cabeçalho absoluto abaixo da faixa de Natal. */}
           <div className="relative flex flex-1 flex-col">
           <Header language={language} />
           {/* Este é o ÚNICO <main> do site público, e o alvo do skip link.

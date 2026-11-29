@@ -606,7 +606,7 @@ body.admin-shell [data-site-shell="cta"] {
 
   .hm-avaliacoes { width: calc(968 * var(--u)); margin: calc(14 * var(--u)) auto 0; }
 
-  /* Cabeçalho da home, sobre a foto. Fica fora de `.hm`: mede pela tela. */
+  /* Cabeçalho público. Fica fora de `.hm`: mede pela tela. */
   .hm-cabecalho { --u: calc(min(100vw, 1180px) / 1024); position: absolute; inset: 0 0 auto; z-index: 50; color: #fff; }
   .hm-cabecalho-miolo { min-height: calc(96 * var(--u)); padding-inline: calc(22 * var(--u)) calc(16 * var(--u)); }
   .hm-marca { display: block; text-align: center; font-family: var(--font-display); font-weight: 600; color: #fff; font-size: max(16px, calc(50 * var(--u))); line-height: 1.1; white-space: nowrap; }
@@ -964,6 +964,9 @@ body.admin-shell [data-site-shell="cta"] {
   .faixa-topo-lado .flex { justify-content: flex-start; }
 }
 
+/* A arte da home começa abaixo do cabeçalho e de sua faixa de visita. */
+.hm-cabecalho:not(.vt-cabecalho) { position: relative; inset: auto; background: #04200f; }
+
 /* Cabeçalho das demais páginas: o mesmo da vitrine, fixo e com fundo próprio. */
 .pg-cabecalho { position: sticky; top: 0; background: #04200f; }
 .pg-cabecalho .hm-cabecalho-miolo { min-height: 64px; }
@@ -983,11 +986,9 @@ body.admin-shell [data-site-shell="cta"] {
   .hm-horario-curta { display: none; }
 }
 .pg-cabecalho { top: -28px; }
-/* Na home e na vitrine o cabeçalho flutua sobre a foto. Dentro dele a faixa
-   empurrava a marca 28 px para cima das cabeças dos filhotes: ali ela fica
-   acima da foto, a página desce os mesmos 28 px e o desenho aprovado não muda. */
-.hm-cabecalho:not(.pg-cabecalho) .hm-horario { position: absolute; inset: -28px 0 auto; }
-body:has(.hm-cabecalho:not(.pg-cabecalho)) { padding-top: 28px; }
+/* Na vitrine em português, a faixa fica acima do cabeçalho que sobrepõe a foto. */
+.vt-cabecalho:not(.pg-cabecalho) .hm-horario { position: absolute; inset: -28px 0 auto; }
+body:has(.vt-cabecalho:not(.pg-cabecalho)) { padding-top: 28px; }
 
 /* ── Rodapé ───────────────────────────────────────────────────────────────────── */
 .rp { color: #d9d2bb; background: #04200f; }
