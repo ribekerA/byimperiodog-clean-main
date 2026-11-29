@@ -169,9 +169,9 @@ export default function ContatoPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-12 items-center gap-1.5 rounded-xl border border-emerald-100 bg-white px-2 py-2 text-sm font-semibold text-zinc-900 transition hover:border-emerald-500 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 sm:gap-2.5 sm:px-4"
+                  className="flex min-h-12 items-center gap-1.5 rounded-xl border border-emerald-100 bg-white px-2 py-2 text-sm font-semibold text-zinc-900 transition hover:border-emerald-500 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 lg:gap-2.5 lg:px-4"
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-emerald-700 sm:h-5 sm:w-5" aria-hidden />
+                  <Icon className="h-4 w-4 shrink-0 text-emerald-700 lg:h-5 lg:w-5" aria-hidden />
                   <span>{name}</span>
                   <ArrowUpRight className="ml-auto h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden />
                 </a>
