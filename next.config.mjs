@@ -25,6 +25,7 @@ const nextConfig = {
   // "Creating an optimized production build". Com NEXT_DIST_DIR=.next-build dá
   // para validar o build sem derrubar o servidor de desenvolvimento.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  output: process.env.NEXT_STANDALONE_BUILD === "1" ? "standalone" : undefined,
   // Há outro package-lock.json acima deste repositório. Mantém o tracing do
   // servidor preso ao projeto certo e evita que o Next infira C:\\Users\\byimp.
   outputFileTracingRoot: process.cwd(),

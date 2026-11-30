@@ -1,0 +1,24 @@
+{
+  "name": "imperio-site-completo",
+  "main": "deploy/cloudflare/worker.mjs",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "rules": [{ "type": "Text", "globs": ["**/netlify.toml"], "fallthrough": true }],
+  "containers": [
+    {
+      "class_name": "ImperioSite",
+      "image": "./deploy/cloudflare/Dockerfile",
+      "image_build_context": ".",
+      "instance_type": "basic",
+      "max_instances": 1,
+      "ssh": { "enabled": false }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "SITE_CONTAINER", "class_name": "ImperioSite" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ImperioSite"] }],
+  "triggers": { "crons": ["*/15 * * * *"] }
+}
