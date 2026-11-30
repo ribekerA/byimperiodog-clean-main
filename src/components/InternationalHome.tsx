@@ -1,17 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import HomeHeroImages from "@/components/sections/HomeHeroImages";
 import TrustBar from "@/components/TrustBar";
 import { FOUNDING_YEAR } from "@/domain/config";
 import { formatarPreco, formatarPrecoEmIngles, PISOS_POR_SEXO } from "@/domain/pricing";
 import { LOCALIZED_PAGES, type InternationalLanguage } from "@/lib/site-language";
-import heroSpitz from "@/public/images/home/hero-spitz-ninhada.webp";
 
 const COPY = {
   en: {
     title: "Pomeranians raised in Bragança Paulista",
     intro: "Get to know the puppies, compare prices in Brazilian reais, and talk directly with the breeder.",
-    photo: "By Imperio Dog banner featuring Pomeranians in a variety of coat colors",
+    photo: "Four Pomeranian puppies with white, orange, black and cream coats",
+    christmasPhoto: "Four Pomeranian puppies wearing Santa hats",
     puppies: "See the puppies",
     contact: "Contact the breeder",
     priceTitle: "Starting prices by Pix",
@@ -29,7 +29,8 @@ const COPY = {
   es: {
     title: "Pomeranias criados en Bragança Paulista",
     intro: "Conoce a los cachorros, compara los precios en reales brasileños y habla directamente con la criadora.",
-    photo: "Imagen de By Imperio Dog con pomeranias de distintos colores",
+    photo: "Cuatro cachorros de pomerania de color blanco, naranja, negro y crema",
+    christmasPhoto: "Cuatro cachorros de pomerania con gorros de Papá Noel",
     puppies: "Ver cachorros",
     contact: "Contactar con la criadora",
     priceTitle: "Precios desde, con Pix",
@@ -53,14 +54,7 @@ export default function InternationalHome({ language }: { language: Internationa
   return (
     <div>
       <section className="faixa-topo faixa-topo-lado overflow-hidden bg-emerald-950">
-        <Image
-          src={heroSpitz}
-          alt={copy.photo}
-          sizes="(min-width: 1180px) 1180px, 100vw"
-          className="mx-auto h-auto w-full max-w-[1180px]"
-          loading="eager"
-          fetchPriority="high"
-        />
+        <HomeHeroImages regularAlt={copy.photo} christmasAlt={copy.christmasPhoto} />
         <div className="mx-auto max-w-6xl px-5 py-8 sm:py-10">
           <div className="min-w-0">
             <h1 className="font-bold text-white">{copy.title}</h1>

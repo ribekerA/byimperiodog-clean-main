@@ -5,11 +5,12 @@ import { describe, expect, it } from "vitest";
 import { SCRIPT_DO_TEMA, faseDoNatal, faseNoDia } from "@/lib/temporada";
 
 // Roda o script do <head> num ambiente falso, com o relógio e a URL dados.
-function rodarScript(dataIso: string, busca = "") {
+function iniciarScript(dataIso: string, busca = "") {
   const attrs: Record<string, string> = {};
-  const guardado: Record<string, string> = {};
   const RealDate = Date;
-  const agora = new RealDate(dataIso);
+  let agora = new RealDate(dataIso);
+  let callback: (() => void) | undefined;
+  let atraso = 0;
   class DataFixa extends RealDate {
     constructor(...a: unknown[]) {
       if (a.length === 0) super(agora.getTime());
@@ -21,13 +22,29 @@ function rodarScript(dataIso: string, busca = "") {
     Intl,
     URLSearchParams,
     location: { search: busca },
-    sessionStorage: {
-      getItem: (k: string) => guardado[k] ?? null,
-      setItem: (k: string, v: string) => { guardado[k] = v; },
+    setTimeout: (fn: () => void, ms: number) => { callback = fn; atraso = ms; },
+    clearTimeout: () => { callback = undefined; },
+    document: {
+      addEventListener: () => {},
+      documentElement: {
+        setAttribute: (k: string, v: string) => { attrs[k] = v; },
+        removeAttribute: (k: string) => { delete attrs[k]; },
+      },
     },
-    document: { documentElement: { setAttribute: (k: string, v: string) => { attrs[k] = v; } } },
+    window: { addEventListener: () => {} },
   });
-  return attrs;
+  return {
+    attrs,
+    get atraso() { return atraso; },
+    avancar(data: string) {
+      agora = new RealDate(data);
+      callback?.();
+    },
+  };
+}
+
+function rodarScript(dataIso: string, busca = "") {
+  return iniciarScript(dataIso, busca).attrs;
 }
 
 describe("tema de Natal", () => {
@@ -67,5 +84,19 @@ describe("tema de Natal", () => {
     expect(rodarScript("2026-11-17T15:00:00Z", "?tema=natal")["data-natal-fase"]).toBe("familia");
     expect(rodarScript("2026-11-17T15:00:00Z", "?tema=festas")["data-natal-fase"]).toBe("festas");
     expect(rodarScript("2026-12-10T15:00:00Z", "?tema=normal")["data-tema"]).toBeUndefined();
+  });
+
+  it("troca o tema na virada sem recarregar uma aba aberta", () => {
+    const dezembro = iniciarScript("2026-12-01T02:59:59.500Z");
+    expect(dezembro.attrs["data-tema"]).toBeUndefined();
+    expect(dezembro.atraso).toBe(525);
+    dezembro.avancar("2026-12-01T03:00:00.025Z");
+    expect(dezembro.attrs["data-natal-fase"]).toBe("familia");
+
+    const janeiro = iniciarScript("2027-01-01T02:59:59.500Z");
+    expect(janeiro.attrs["data-natal-fase"]).toBe("festas");
+    expect(janeiro.atraso).toBe(525);
+    janeiro.avancar("2027-01-01T03:00:00.025Z");
+    expect(janeiro.attrs).toEqual({});
   });
 });

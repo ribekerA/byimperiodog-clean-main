@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 
 import BlogCard from "@/components/blog/BlogCard";
+import Festao from "@/components/common/Festao";
 import { FOUNDING_YEAR } from "@/domain/config";
 import { BLOG_CATEGORIES, filterBlogPosts, type BlogListPost } from "@/lib/blog/categories";
 
@@ -139,6 +140,7 @@ export default function BlogFilterShell({
         </div>
       </section>
 
+      <Festao />
       <div className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
         {/* Category tabs */}
         <div className="sticky top-0 z-30 -mx-4 bg-white/95 backdrop-blur-sm sm:-mx-6 lg:-mx-8">

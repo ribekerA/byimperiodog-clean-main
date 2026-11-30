@@ -249,6 +249,9 @@ export default async function PuppyPage(props: Props) {
               waLink={waLink}
               slug={puppy.slug}
             />
+            <p className="natal-chegada so-no-natal">
+              Quer planejar a chegada do filhote nas festas? Combine as datas de retirada ou entrega pelo WhatsApp.
+            </p>
           </div>
 
           {/* Painel de detalhes */}

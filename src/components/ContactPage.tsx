@@ -14,6 +14,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 
+import Festao from "@/components/common/Festao";
 import { WhatsAppIcon as WAIcon } from "@/components/icons/WhatsAppIcon";
 import LeadForm from "@/components/LeadForm";
 import TrustBar from "@/components/TrustBar";
@@ -249,6 +250,7 @@ export default function ContactPage({ language }: { language: SiteLanguage }) {
         </div>
       </section>
 
+      <Festao />
       <section aria-labelledby="redes-sociais-titulo" className="bg-white px-5 pt-8 sm:pt-12">
         <div className="mx-auto max-w-6xl rounded-3xl border border-emerald-100 bg-emerald-50 p-4 sm:p-6">
           <h2 id="redes-sociais-titulo" className="text-xl font-bold text-zinc-900">

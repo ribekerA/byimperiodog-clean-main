@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import FaixaDePrecoDaVitrine from "@/components/catalog/FaixaDePrecoDaVitrine";
 import VitrineFilhotes from "@/components/catalog/VitrineFilhotes";
+import Festao from "@/components/common/Festao";
 import { SearchTopicDirectory } from "@/components/common/SearchTopicDirectory";
 import { puppiesPublicados } from "@/content/puppies-static";
 import { RESPOSTA_MACHO_VS_FEMEA } from "@/domain/pricing";
@@ -86,6 +87,7 @@ export default function FilhotesPage() {
 
       <VitrineFilhotes puppies={puppiesPublicados as any[]} faixaDePreco={<FaixaDePrecoDaVitrine />} />
 
+      <Festao />
       <div className="mx-auto max-w-6xl px-5 pb-12 pt-14 sm:px-8">
         <SearchTopicDirectory clusters={["compra", "escolha"]} currentPath="/filhotes" variante="lista" />
         <Link href="/guias" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-700 underline underline-offset-4">

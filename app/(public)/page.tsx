@@ -11,6 +11,7 @@ import {
   ClientOnlyTestimonials,
 } from "@/components/sections/HomeClientOnly";
 import HomeFAQ from "@/components/sections/HomeFAQ";
+import HomeHeroImages from "@/components/sections/HomeHeroImages";
 import NinhadaAlert from "@/components/sections/NinhadaAlert";
 import PriceTransparency from "@/components/sections/PriceTransparency";
 import TextTestimonials from "@/components/sections/TextTestimonials";
@@ -22,7 +23,6 @@ import { REGRA_DE_ENTREGA } from "@/domain/public-truth";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
 import { localizedAlternates } from "@/lib/site-language";
 import { buildFaqPageLD } from "@/lib/structured-data";
-import heroSpitz from "@/public/images/home/hero-spitz-ninhada.webp";
 
 export const revalidate = 3600;
 
@@ -160,18 +160,14 @@ export default function HomePage() {
         <div className="hm">
 
           <section className="hm-topo" aria-labelledby="hero-heading">
-            <h1 id="hero-heading" className="sr-only">Canil Spitz Alemão Anão (Lulu da Pomerânia)</h1>
-            <div className="relative">
-              <Image
-                src={heroSpitz}
-                alt="By Imperio Dog: Sementinhas de Amor. Arte com Spitz Alemão Anão de várias cores."
-                loading="eager"
-                fetchPriority="high"
-                sizes="(min-width: 1180px) 1180px, 100vw"
-                className="mx-auto h-auto w-full max-w-[1180px]"
-              />
-              <span className="neve-natal" aria-hidden="true" />
-            </div>
+            <HomeHeroImages
+              regularAlt="Quatro filhotes de Spitz Alemão Anão: branco, laranja, preto e creme."
+              christmasAlt="Quatro filhotes de Spitz Alemão Anão com gorros de Papai Noel."
+            />
+            <h1 id="hero-heading" className="hm-topo-titulo">
+              Canil Spitz Alemão Anão{" "}
+              <span>(Lulu da Pomerânia)</span>
+            </h1>
           </section>
 
           <div className="hm-corpo">
@@ -227,6 +223,10 @@ export default function HomePage() {
         </div>
 
         <Festao />
+        <div className="natal-guia so-no-natal">
+          <p>Vai receber um filhote nas festas? Prepare a casa com antecedência.</p>
+          <Link href="/blog/spitz-alemao-anao-filhote-primeiros-dias">Leia o guia dos primeiros dias com o filhote</Link>
+        </div>
 
         {/* Os seis diferenciais explicam por extenso o que os cinco selos do topo
             dizem em duas palavras. Ficaram aqui, logo depois da composição do
