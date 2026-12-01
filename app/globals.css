@@ -1200,8 +1200,11 @@ html[data-natal-fase="festas"] .faixa-natal-festas { display: flex; }
 .faixa-natal a:hover { text-decoration: underline; text-decoration-color: #f6dc9a; }
 .faixa-natal a:focus-visible { outline: 2px solid #f6dc9a; outline-offset: 3px; border-radius: 4px; }
 .faixa-natal-estrela { width: 0.9rem; height: 0.9rem; flex: none; color: #f6dc9a; }
+.faixa-natal-papai-noel { width: 2.25rem; height: 2.25rem; flex: none; filter: drop-shadow(0 1px 2px #30081180); }
+.faixa-natal a, .faixa-natal p > span { min-width: 0; }
 @media (min-width: 768px) { html[data-tema="natal"] .faixa-natal { font-size: 0.9375rem; } }
 @media (max-width: 479px) { .faixa-natal-estrela { display: none; } }
+@media (max-width: 359px) { .faixa-natal-papai-noel:last-child { display: none; } }
 
 html[data-tema="natal"] .hm-cabecalho:not(.vt-cabecalho),
 html[data-tema="natal"] .pg-cabecalho {
