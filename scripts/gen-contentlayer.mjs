@@ -79,6 +79,7 @@ function buildPost(filename) {
     description: data.description ?? null,
     excerpt:     data.description ?? null,
     cover:       data.cover       ?? null,
+    coverAlt:    data.cover_alt   ?? null,
     // O fallback `new Date()` aqui é a última linha de defesa, não o normal:
     // um artigo sem `date` receberia o horário do build e sairia no sitemap e
     // no datePublished do schema como publicado "agora", mudando a cada deploy.

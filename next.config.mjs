@@ -4,12 +4,12 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com https://static.hotjar.com https://www.clarity.ms https://s.pinimg.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com https://static.hotjar.com https://www.clarity.ms https://s.pinimg.com https://static.cloudflareinsights.com https://www.googleadservices.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://placehold.co https://dummyimage.com https://www.google.com https://www.facebook.com https://*.google-analytics.com https://*.googletagmanager.com https://analytics.tiktok.com https://*.pinimg.com https://*.clarity.ms https://*.hotjar.com",
+  "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://placehold.co https://dummyimage.com https://www.google.com https://www.facebook.com https://*.google-analytics.com https://*.googletagmanager.com https://analytics.tiktok.com https://*.pinimg.com https://*.clarity.ms https://*.hotjar.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net",
   "media-src 'self' blob: https://*.supabase.co",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.facebook.com https://connect.facebook.net https://analytics.tiktok.com https://*.hotjar.com wss://*.hotjar.com https://*.clarity.ms https://*.pinimg.com",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.facebook.com https://connect.facebook.net https://analytics.tiktok.com https://*.hotjar.com wss://*.hotjar.com https://*.clarity.ms https://*.pinimg.com https://cloudflareinsights.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://googleads.g.doubleclick.net",
   "frame-src 'none'",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
@@ -25,6 +25,7 @@ const nextConfig = {
   // "Creating an optimized production build". Com NEXT_DIST_DIR=.next-build dá
   // para validar o build sem derrubar o servidor de desenvolvimento.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  output: process.env.NEXT_STANDALONE_BUILD === "1" ? "standalone" : undefined,
   // Há outro package-lock.json acima deste repositório. Mantém o tracing do
   // servidor preso ao projeto certo e evita que o Next infira C:\\Users\\byimp.
   outputFileTracingRoot: process.cwd(),
@@ -77,6 +78,13 @@ const nextConfig = {
       { protocol: "https", hostname: "*.supabase.co" },
       { protocol: "https", hostname: "dummyimage.com" },
     ],
+  },
+
+  // /web-stories nunca teve página de índice (só /web-stories/[slug]) e o
+  // Search Console listava o endereço como 404. Leva para a galeria, que é o
+  // conteúdo visual equivalente. As stories individuais seguem como estão.
+  async redirects() {
+    return [{ source: "/web-stories", destination: "/galeria", permanent: true }];
   },
 
   // ============================================================================

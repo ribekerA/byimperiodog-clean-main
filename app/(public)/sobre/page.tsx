@@ -5,12 +5,14 @@ import {
   Users,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { SeloDeRegistro } from "@/components/brand/SeloDeRegistro";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon as WAIcon } from "@/components/icons/WhatsAppIcon";
 import TextTestimonials from "@/components/sections/TextTestimonials";
-import { BRAND, FOUNDING_YEAR } from "@/domain/config";
+import { BRAND, FOUNDING_YEAR, SPITZ_DESDE } from "@/domain/config";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
 import { buildWebPageLD } from "@/lib/structured-data";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -22,59 +24,52 @@ export const metadata: Metadata = {
   // usado e o sinonimo, nao o termo principal, porque /sobre disputa consulta
   // de marca e nao a de raca — essa e a /spitz-alemao. Assim o titulo cabe
   // inteiro sem separar "Spitz Alemão Anão" de "Lulu da Pomerânia".
-  title: `Sobre o canil — Lulu da Pomerânia desde ${FOUNDING_YEAR}`,
+  title: `Sobre o canil — Lulu da Pomerânia desde ${SPITZ_DESDE}`,
   description:
     // 202 caracteres. Reescrita em 152, e o ano deixa de ser literal: passa a
     // vir do FOUNDING_YEAR como no resto do site.
-    `By Imperio Dog: desde ${FOUNDING_YEAR} dedicada ao Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, SP, com atendimento especializado e registro oficial.`,
+    `By Imperio Dog: desde ${SPITZ_DESDE} dedicada ao Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, SP, com atendimento especializado e registro oficial.`,
   alternates: { canonical: `${SITE_URL}/sobre` },
   openGraph: {
     images: [OG_DEFAULT_IMAGE],
     type: "website",
     url: `${SITE_URL}/sobre`,
-    title: `Sobre a By Imperio Dog — especialistas em Spitz Alemão Anão (Lulu da Pomerânia) desde ${FOUNDING_YEAR}`,
+    title: `Sobre a By Imperio Dog — especialistas em Spitz Alemão Anão (Lulu da Pomerânia) desde ${SPITZ_DESDE}`,
     description:
-      `Especialistas em Spitz Alemão Anão (Lulu da Pomerânia) desde ${FOUNDING_YEAR}. Acompanhamento veterinário, registro oficial e mentoria pós-venda.`,
+      `Especialistas em Spitz Alemão Anão (Lulu da Pomerânia) desde ${SPITZ_DESDE}. Acompanhamento veterinário, registro oficial e mentoria pós-venda.`,
   },
 };
 
+// 11/12/2026: linha do tempo reescrita com a história contada pela
+// responsável. A pedido dela, o site usa só o ano de 2013 (sem 2015).
 const TIMELINE = [
   {
     year: String(FOUNDING_YEAR),
-    title: "O primeiro Spitz chegou",
+    title: "Romeu e Julieta, meus Chow Chow",
     description:
-      "Por puro amor à raça, a família Imperio recebeu a primeira fêmea de Spitz Alemão Anão (Lulu da Pomerânia) e começou um longo estudo sobre genética, saúde e padrões da raça.",
-    emoji: "🐾",
+      "O começo de tudo foi o meu primeiro casal de Chow Chow. Foi com eles que eu aprendi a cuidar de uma ninhada.",
+    emoji: "🐻",
   },
   {
-    year: "2015",
-    title: "Primeira ninhada registrada",
+    year: "Os primeiros Spitz",
+    title: "Empresa aberta, registro na CBKC e os primeiros Spitz",
     description:
-      "A primeira ninhada com registro oficial saiu da By Imperio Dog. Um marco que estabeleceu o compromisso com a rastreabilidade e o acompanhamento veterinário.",
+      "Chegaram a Matilda, uma fêmea preta que eu trouxe da Espanha, e o Paul David, um macho laranja. Meus primeiros Spitz Alemão Anão (Lulu da Pomerânia).",
     emoji: "📋",
   },
-  // O marco de 2018 dizia "100 familias atendidas" e "Atingimos a marca de
-  // 100 familias em todo o Brasil". Nao existe registro do numero nem da data
-  // em que ele teria sido alcancado, e contagem de clientes publicada sem
-  // fonte e exatamente o tipo de numero que ninguem consegue defender depois.
-  // Nao da para reescrever o item com outro acontecimento: nenhum outro esta
-  // documentado para 2018, e inventar um seria trocar um numero sem lastro
-  // por uma data sem lastro. Mesmo tratamento dado ao marco de 2022 abaixo.
-  // O marco de 2022 anunciava "maternidade monitorada com cameras, ambiente
-  // climatizado e espaco de socializacao sensorial". Nao existe estrutura
-  // nenhuma desse tipo — a responsavel confirmou. Nao da para reescrever o
-  // item, porque nao ha outro acontecimento verificavel para ocupar 2022, e
-  // inventar um seria trocar uma mentira por outra. A linha do tempo segue
-  // com os marcos que se sustentam.
   {
-    // Ultimo item da linha do tempo nao e um marco datado: e o estado atual --
-    // a propria descricao comeca com "Hoje". Estava escrito "2026", entao na
-    // virada do ano a linha do tempo passaria a anunciar que o ultimo
-    // acontecimento do canil foi no ano passado. "Hoje" nao envelhece.
-    year: "Hoje",
-    title: "Famílias atendidas",
+    year: "Os primeiros bebês",
+    title: "Raymond Reddington, Elizabeth Keen e Dembe Zuma",
     description:
-      "Hoje, muitas famílias confiam na By Imperio Dog para escolher seu Spitz Alemão Anão (Lulu da Pomerânia). E cada uma recebe mentoria pós-venda.",
+      "A primeira ninhada da Matilda com o Paul David. Os nomes são uma homenagem à série The Blacklist. Depois deles, eu não parei mais.",
+    emoji: "🍼",
+  },
+  {
+    // "Hoje" não envelhece na virada do ano.
+    year: "Hoje",
+    title: "Só Spitz, com o mesmo amor do começo",
+    description:
+      "Hoje eu crio somente o Spitz Alemão Anão (Lulu da Pomerânia) e acompanho cada família depois da entrega, com mentoria pós-venda.",
     emoji: "💚",
   },
 ] as const;
@@ -171,7 +166,7 @@ export default function SobrePage() {
   const webPageLd = buildWebPageLD({
     path: "/sobre",
     name: "Sobre a By Imperio Dog",
-    description: `Especialistas em Spitz Alemão Anão (Lulu da Pomerânia) desde ${FOUNDING_YEAR}. Acompanhamento veterinário, registro oficial e mentoria pós-venda em Bragança Paulista.`,
+    description: `Especialistas em Spitz Alemão Anão (Lulu da Pomerânia) desde ${SPITZ_DESDE}. Acompanhamento veterinário, registro oficial e mentoria pós-venda em Bragança Paulista.`,
   });
 
 
@@ -190,37 +185,38 @@ export default function SobrePage() {
           }}
           aria-hidden
         />
-        <div className="relative mx-auto flex max-w-5xl flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-3xl">
+        <div className="relative mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-5xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-700/50 bg-emerald-900/40 px-4 py-1 text-xs font-bold uppercase tracking-widest text-emerald-300">
             Nossa história
           </span>
-          <h1 className="mt-5 max-w-2xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Comecei em {FOUNDING_YEAR} por amor à raça.
+          <h1 className="mt-5 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Comecei em {FOUNDING_YEAR}, com um casal de Chow Chow.
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-zinc-300 sm:text-xl">
+          <p className="mt-4 max-w-5xl text-xl text-zinc-300 sm:text-2xl">
             Hoje, cada filhote que apresentamos conta com{" "}
             <strong className="text-emerald-400">mais de uma década de aprendizado</strong>,
             afeto e responsabilidade.
           </p>
-          <p className="mt-4 max-w-xl text-zinc-400 leading-relaxed">
+          <p className="mt-4 max-w-5xl text-lg text-zinc-300 leading-relaxed sm:text-xl">
             A By Imperio Dog nasceu em Bragança Paulista, SP, de uma paixão genuína pelo
             Spitz Alemão Anão (Lulu da Pomerânia). Não somos uma fábrica de filhotes —
             somos uma família que escolheu fazer isso com seriedade.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="pt-ctas pt-ctas-esquerda mt-8">
             <a
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 transition px-6 py-3 text-sm font-semibold text-white shadow-lg"
+              className="pt-cta pt-cta-wa"
             >
               <WAIcon size={18} aria-hidden />
               Vamos conversar sobre o seu novo amor
             </a>
+            <BotaoLigar formato="numero" local="sobre_hero" className="pt-cta pt-cta-tel" />
             <Link
               href="/filhotes"
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-600 hover:border-emerald-600 transition px-6 py-3 text-sm font-semibold text-zinc-300 hover:text-white"
+              className="pt-cta pt-cta-ver"
             >
               Ver a vitrine de filhotes
             </Link>
@@ -228,6 +224,58 @@ export default function SobrePage() {
           </div>
           {/* A assinatura do site: o registro como carimbo (SeloDeRegistro). */}
           <SeloDeRegistro tom="escuro" tamanho={168} className="shrink-0 self-center" />
+        </div>
+      </section>
+
+      {/* ── Foto enviada pela responsável em 08/12/2026, só a foto, sem nome. */}
+      <section className="bg-[#fbf6ec] px-5 py-12 sm:py-16">
+        <figure className="sobre-criadora-moldura mx-auto max-w-7xl">
+          <Image
+            src="/images/sobre/criadora-com-filhotes-1600.webp"
+            alt="Filhotes no jardim do canil By Imperio Dog"
+            width={1600}
+            height={832}
+            sizes="(min-width: 1280px) 1280px, 100vw"
+            className="h-auto w-full rounded-[18px]"
+          />
+        </figure>
+      </section>
+
+      {/* ── Como tudo começou: história contada pela responsável em 11/12/2026,
+          em primeira pessoa, sem nome. Fotos dos Chow Chow ainda não enviadas. */}
+      <section className="bg-[#fbf6ec] px-5 pb-16 sm:pb-20" aria-labelledby="sobre-comeco">
+        <div className="mx-auto max-w-6xl">
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">Como tudo começou</span>
+          <h2 id="sobre-comeco" className="mt-3 max-w-4xl text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+            Eu achei que era um filhote de Chow Chow. Era um Lulu.
+          </h2>
+          <div className="mt-8 grid gap-6 text-lg leading-relaxed text-zinc-700 lg:grid-cols-2 lg:gap-x-12">
+            <p>
+              Eu sou apaixonada por Chow Chow. Em {FOUNDING_YEAR} comecei a criar com o meu
+              primeiro casal, o <strong>Romeu</strong> e a <strong>Julieta</strong>, e foi com eles
+              que eu aprendi o que é cuidar de verdade de uma ninhada.
+            </p>
+            <p>
+              Um dia eu vi um cachorrinho todo peludo e perguntei para a senhora que estava com ele
+              se era um filhote de Chow Chow. Ela disse que não: era um Lulu da Pomerânia, o Spitz
+              Alemão. Os dois parecem mesmo uns ursinhos. Foi ali que tudo mudou.
+            </p>
+            <p>
+              Depois abri a minha empresa, registrei o canil na CBKC e comecei a criar o
+              Spitz Alemão Anão (Lulu da Pomerânia). Os meus primeiros foram a <strong>Matilda</strong>,
+              uma fêmea preta que eu trouxe da Espanha, e o <strong>Paul David</strong>, um macho laranja.
+            </p>
+            <p>
+              Deles nasceram os meus três primeiros bebês: <strong>Raymond Reddington</strong>,{" "}
+              <strong>Elizabeth Keen</strong> e <strong>Dembe Zuma</strong>, uma homenagem à série
+              The Blacklist. Depois deles, eu não parei mais.
+            </p>
+            <p className="lg:col-span-2">
+              Os meus Chow Chow viveram muitos anos ao meu lado: 13, 15, 16 e 18 anos. Hoje eu crio
+              somente o Spitz, mas foi com eles que aprendi que um cachorro é família a vida inteira.
+              É isso que eu quero para cada filhote que sai daqui.
+            </p>
+          </div>
         </div>
       </section>
 

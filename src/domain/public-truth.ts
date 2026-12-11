@@ -73,7 +73,13 @@ export const FATOS_PUBLICOS: readonly FatoPublico[] = [
     id: "inicio",
     status: "CONFIRMADO",
     texto: "Atuação desde 2013",
-    nota: "O ano vive em domain/config (FOUNDING_YEAR) e é calculado, nunca escrito por extenso.",
+    nota: "O ano vive em domain/config (FOUNDING_YEAR) e é calculado, nunca escrito por extenso. Em 2013 a criação começou com Chow Chow.",
+  },
+  {
+    id: "spitz-desde",
+    status: "CONFIRMADO",
+    texto: "Spitz Alemão Anão (Lulu da Pomerânia) desde 2013, com registro na CBKC",
+    nota: "A responsável pediu em 11/12/2026 um ano só, 2013. Vive em domain/config (SPITZ_DESDE = FOUNDING_YEAR).",
   },
   {
     id: "raca",

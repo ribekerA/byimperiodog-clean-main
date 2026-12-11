@@ -26,6 +26,7 @@ import Image from "next/image";
 import { type ComponentProps, type ComponentType, useCallback, useEffect, useMemo, useState } from "react";
 
 import StaticPuppyCard from "@/components/catalog/StaticPuppyCard";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { PawConfettiButton } from "@/components/motion/PawConfetti";
 import { puppiesPublicados } from "@/content/puppies-static";
@@ -225,7 +226,7 @@ function VitrineAoVivo({ filhotes }: { filhotes: Filhote[] }) {
                     alt=""
                     fill
                     sizes="48px"
-                    quality={50}
+                    quality={45}
                     className="object-cover"
                     style={capaDoCartao(foto) ? undefined : { objectPosition: focoDaFoto(foto) }}
                   />
@@ -432,7 +433,7 @@ export default function TesteDeAfinidade() {
                             alt=""
                             fill
                             sizes="(min-width: 640px) 200px, 45vw"
-                            quality={60}
+                            quality={75}
                             className="object-cover transition duration-500 group-hover:scale-105"
                           />
                         </span>
@@ -558,6 +559,7 @@ export default function TesteDeAfinidade() {
                   <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
                   Enviar meu perfil no WhatsApp
                 </PawConfettiButton>
+                <BotaoLigar formato="numero" local="teste_afinidade" className="min-h-[54px] rounded-full px-7 text-base" />
                 <p className="max-w-md text-center text-xs text-white/65">
                   A mensagem já vai pronta com as suas respostas sobre o Lulu da Pomerânia; a equipe confirma o
                   que existe hoje.

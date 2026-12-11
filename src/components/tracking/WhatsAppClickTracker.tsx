@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 import { trackWhatsAppClick, type WhatsAppPlacement } from "@/lib/events";
 import { WHATSAPP_LINK, WHATSAPP_NUMBER } from "@/lib/whatsapp";
-import { anexarRefAoLink } from "@/lib/whatsapp-ref";
+import { anexarRefAoLink, hrefComOrigem, rotuloDaPagina } from "@/lib/whatsapp-ref";
 
 /**
  * Mede o clique em WhatsApp com UM ouvinte delegado, montado uma única vez.
@@ -151,6 +151,14 @@ function lerPuppySlug(elemento: Element): string | null {
   return naRota ? naRota[1] : null;
 }
 
+/** "Mel · Branco · Fêmea · pág. /filhotes" ou só "pág. /blog/artigo". */
+function lerRotuloDeOrigem(elemento: Element, puppySlug: string | null): string {
+  const anotado = elemento.closest<HTMLElement>("[data-wa-ref]")?.dataset.waRef?.trim();
+  const filhote = puppySlug ? `filhote ${puppySlug}` : "";
+  const pagina = `pág. ${rotuloDaPagina(window.location.pathname)}`;
+  return [anotado, filhote, pagina].filter(Boolean).join(" · ").slice(0, 200);
+}
+
 export default function WhatsAppClickTracker() {
   useEffect(() => {
     function anotarGatilho(gatilho: HTMLElement) {
@@ -194,6 +202,17 @@ export default function WhatsAppClickTracker() {
       const puppySlug = lerPuppySlug(gatilho);
 
       if (gatilho instanceof HTMLAnchorElement) {
+        try {
+          // Código de origem para todo clique: qual filhote, cor, sexo, página.
+          // Parte sempre do href original: o link do menu sobrevive à troca de
+          // página e precisaria do código da página nova, não da primeira.
+          const original = gatilho.dataset.waHrefOriginal ?? gatilho.href;
+          gatilho.dataset.waHrefOriginal = original;
+          const comOrigem = hrefComOrigem(original, lerRotuloDeOrigem(gatilho, puppySlug));
+          if (comOrigem) gatilho.setAttribute("href", comOrigem);
+        } catch {
+          // Sem código de origem o WhatsApp abre com a mensagem de sempre.
+        }
         try {
           anexarRefAoLink(gatilho, puppySlug);
         } catch {

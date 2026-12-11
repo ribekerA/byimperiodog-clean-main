@@ -63,5 +63,85 @@
     "width": 720,
     "height": 1280,
     "duration": "PT15S"
+  },
+  "branco-femea-jardim-20260926-01": {
+    "width": 478,
+    "height": 850,
+    "duration": "PT23S"
+  },
+  "branco-femea-jardim-20260926-02": {
+    "width": 478,
+    "height": 850,
+    "duration": "PT59S"
+  },
+  "branco-femea-jardim-20260926-03": {
+    "width": 478,
+    "height": 850,
+    "duration": "PT7S"
+  },
+  "branco-femea-jardim-20260926-04": {
+    "width": 476,
+    "height": 848,
+    "duration": "PT15S"
+  },
+  "branco-femea-jardim-20260926-05": {
+    "width": 476,
+    "height": 848,
+    "duration": "PT64S"
+  },
+  "branco-femea-coracoes-20260912-01": {
+    "width": 478,
+    "height": 850,
+    "duration": "PT59S"
+  },
+  "branco-femea-coracoes-20260912-02": {
+    "width": 478,
+    "height": 850,
+    "duration": "PT7S"
+  },
+  "branco-femea-coracoes-20260912-03": {
+    "width": 476,
+    "height": 848,
+    "duration": "PT15S"
+  },
+  "branco-femea-coracoes-20260912-04": {
+    "width": 476,
+    "height": 848,
+    "duration": "PT64S"
+  },
+  "preto-femea-jardim-20260926-01": {
+    "width": 478,
+    "height": 850,
+    "duration": "PT11S"
+  },
+  "preto-femea-jardim-20260926-02": {
+    "width": 478,
+    "height": 850,
+    "duration": "PT30S"
+  },
+  "preto-femea-jardim-20260926-03": {
+    "width": 478,
+    "height": 850,
+    "duration": "PT36S"
+  },
+  "preto-femea-jardim-20260926-04": {
+    "width": 478,
+    "height": 850,
+    "duration": "PT27S"
+  },
+  "preto-femea-flores-rosas-20260912-01": {
+    "width": 472,
+    "height": 848,
+    "duration": "PT71S"
+  },
+  "preto-femea-flores-rosas-20260912-02": {
+    "width": 472,
+    "height": 848,
+    "duration": "PT28S"
+  },
+  "preto-femea-flores-rosas-20260912-03": {
+    "width": 476,
+    "height": 848,
+    "duration": "PT27S"
   }
 }

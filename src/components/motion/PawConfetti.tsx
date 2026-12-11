@@ -56,6 +56,8 @@ interface PawConfettiButtonProps {
    */
   "data-wa-placement"?: string;
   "data-wa-puppy"?: string;
+  /** Rótulo legível do código na mensagem: "Mel · Branco · Fêmea". */
+  "data-wa-ref"?: string;
 }
 
 // ─── Paleta e configuração ────────────────────────────────────────────────────
@@ -118,6 +120,7 @@ export function PawConfettiButton({
   "aria-label": ariaLabel,
   "data-wa-placement": waPlacement,
   "data-wa-puppy": waPuppy,
+  "data-wa-ref": waRef,
 }: PawConfettiButtonProps) {
   const [particles, setParticles] = useState<Particle[]>([]);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -150,6 +153,7 @@ export function PawConfettiButton({
             className={className}
             data-wa-placement={waPlacement}
             data-wa-puppy={waPuppy}
+            data-wa-ref={waRef}
             onClick={burst}
             {...(interactive ? { whileHover: springHover, whileTap: springTap } : {})}
           >
@@ -163,6 +167,7 @@ export function PawConfettiButton({
             className={className}
             data-wa-placement={waPlacement}
             data-wa-puppy={waPuppy}
+            data-wa-ref={waRef}
             onClick={burst}
             {...(interactive ? { whileHover: springHover, whileTap: springTap } : {})}
           >

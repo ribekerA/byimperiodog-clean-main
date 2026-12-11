@@ -6,7 +6,7 @@
 // funcao: funcao nao atravessa a fronteira servidor/cliente como prop. Como
 // modulo, os dois lados importam a mesma regra em vez de duplicar.
 
-import { FOUNDING_YEAR } from "@/domain/config";
+import { SPITZ_DESDE } from "@/domain/config";
 
 /** Forma minima que o filtro precisa — serializavel, sem `content_mdx`. */
 export type BlogListPost = {
@@ -82,7 +82,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     title: "Raça",
     description:
       "Tudo sobre o Spitz Alemão Anão (Lulu da Pomerânia): características, padrão e história da raça.",
-    highlight: `Guias completos escritos pela criadora, que cria a raça desde ${FOUNDING_YEAR}.`,
+    highlight: `Guias completos escritos pela criadora, que cria a raça desde ${SPITZ_DESDE}.`,
     color: "bg-emerald-50 border-emerald-200 text-emerald-700",
     keywords: ["raca", "spitz", "pomerani", "historico", "caracteristica"],
     cta: { label: "Conhecer a raça", href: "/spitz-alemao" },

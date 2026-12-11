@@ -111,14 +111,14 @@ export const GALLERY_VIDEOS: readonly GalleryVideo[] = [
   ),
   definir(
     "ninhada-jun22-01",
-    "Ninhada de Lulu da Pomerânia — junho de 2022, parte 1",
-    "Primeiro vídeo da ninhada de Spitz Alemão Anão (Lulu da Pomerânia) registrada em junho de 2022.",
+    "Ninhada de Lulu da Pomerânia, vídeo 1",
+    "Primeiro vídeo de uma ninhada de Spitz Alemão Anão (Lulu da Pomerânia) da By Imperio Dog.",
     "ninhada"
   ),
   definir(
     "ninhada-jun22-02",
-    "Ninhada de Lulu da Pomerânia — junho de 2022, parte 2",
-    "Segundo vídeo da ninhada de Spitz Alemão Anão (Lulu da Pomerânia) registrada em junho de 2022.",
+    "Ninhada de Lulu da Pomerânia, vídeo 2",
+    "Segundo vídeo de uma ninhada de Spitz Alemão Anão (Lulu da Pomerânia) da By Imperio Dog.",
     "ninhada"
   ),
   definir(
@@ -150,6 +150,120 @@ export const GALLERY_VIDEOS: readonly GalleryVideo[] = [
     "Lulu da Pomerânia laranja macho em movimento",
     "Veja de perto um macho laranja de Spitz Alemão Anão (Lulu da Pomerânia) em um vídeo real da By Imperio Dog.",
     "laranja"
+  ),
+  // Lote de setembro de 2026: arquivos que já estavam em public/filhotes/videos
+  // sem watch page nem entrada no sitemap de vídeos. A data vem do nome do arquivo.
+  definir(
+    "branco-femea-jardim-20260926-01",
+    "Lulu da Pomerânia branca fêmea no jardim (vídeo 1 de 5)",
+    "Uma fêmea branca de Spitz Alemão Anão (Lulu da Pomerânia) filmada no jardim da By Imperio Dog, em luz natural.",
+    "branco",
+    "2026-09-26"
+  ),
+  definir(
+    "branco-femea-jardim-20260926-02",
+    "Lulu da Pomerânia branca fêmea no jardim (vídeo 2 de 5)",
+    "Uma fêmea branca de Spitz Alemão Anão (Lulu da Pomerânia) filmada no jardim da By Imperio Dog, em luz natural.",
+    "branco",
+    "2026-09-26"
+  ),
+  definir(
+    "branco-femea-jardim-20260926-03",
+    "Lulu da Pomerânia branca fêmea no jardim (vídeo 3 de 5)",
+    "Uma fêmea branca de Spitz Alemão Anão (Lulu da Pomerânia) filmada no jardim da By Imperio Dog, em luz natural.",
+    "branco",
+    "2026-09-26"
+  ),
+  definir(
+    "branco-femea-jardim-20260926-04",
+    "Lulu da Pomerânia branca fêmea no jardim (vídeo 4 de 5)",
+    "Uma fêmea branca de Spitz Alemão Anão (Lulu da Pomerânia) filmada no jardim da By Imperio Dog, em luz natural.",
+    "branco",
+    "2026-09-26"
+  ),
+  definir(
+    "branco-femea-jardim-20260926-05",
+    "Lulu da Pomerânia branca fêmea no jardim (vídeo 5 de 5)",
+    "Uma fêmea branca de Spitz Alemão Anão (Lulu da Pomerânia) filmada no jardim da By Imperio Dog, em luz natural.",
+    "branco",
+    "2026-09-26"
+  ),
+  definir(
+    "branco-femea-coracoes-20260912-01",
+    "Lulu da Pomerânia branca fêmea passeando na grama (vídeo 1 de 4)",
+    "Uma fêmea branca de Spitz Alemão Anão (Lulu da Pomerânia) filmada passeando na grama pela By Imperio Dog, em luz natural.",
+    "branco",
+    "2026-09-12"
+  ),
+  definir(
+    "branco-femea-coracoes-20260912-02",
+    "Lulu da Pomerânia branca fêmea passeando na grama (vídeo 2 de 4)",
+    "Uma fêmea branca de Spitz Alemão Anão (Lulu da Pomerânia) filmada passeando na grama pela By Imperio Dog, em luz natural.",
+    "branco",
+    "2026-09-12"
+  ),
+  definir(
+    "branco-femea-coracoes-20260912-03",
+    "Lulu da Pomerânia branca fêmea passeando na grama (vídeo 3 de 4)",
+    "Uma fêmea branca de Spitz Alemão Anão (Lulu da Pomerânia) filmada passeando na grama pela By Imperio Dog, em luz natural.",
+    "branco",
+    "2026-09-12"
+  ),
+  definir(
+    "branco-femea-coracoes-20260912-04",
+    "Lulu da Pomerânia branca fêmea passeando na grama (vídeo 4 de 4)",
+    "Uma fêmea branca de Spitz Alemão Anão (Lulu da Pomerânia) filmada passeando na grama pela By Imperio Dog, em luz natural.",
+    "branco",
+    "2026-09-12"
+  ),
+  definir(
+    "preto-femea-jardim-20260926-01",
+    "Lulu da Pomerânia preta fêmea no jardim (vídeo 1 de 4)",
+    "Uma fêmea preta de Spitz Alemão Anão (Lulu da Pomerânia) filmada no jardim da By Imperio Dog, em luz natural.",
+    "raça",
+    "2026-09-26"
+  ),
+  definir(
+    "preto-femea-jardim-20260926-02",
+    "Lulu da Pomerânia preta fêmea no jardim (vídeo 2 de 4)",
+    "Uma fêmea preta de Spitz Alemão Anão (Lulu da Pomerânia) filmada no jardim da By Imperio Dog, em luz natural.",
+    "raça",
+    "2026-09-26"
+  ),
+  definir(
+    "preto-femea-jardim-20260926-03",
+    "Lulu da Pomerânia preta fêmea no jardim (vídeo 3 de 4)",
+    "Uma fêmea preta de Spitz Alemão Anão (Lulu da Pomerânia) filmada no jardim da By Imperio Dog, em luz natural.",
+    "raça",
+    "2026-09-26"
+  ),
+  definir(
+    "preto-femea-jardim-20260926-04",
+    "Lulu da Pomerânia preta fêmea no jardim (vídeo 4 de 4)",
+    "Uma fêmea preta de Spitz Alemão Anão (Lulu da Pomerânia) filmada no jardim da By Imperio Dog, em luz natural.",
+    "raça",
+    "2026-09-26"
+  ),
+  definir(
+    "preto-femea-flores-rosas-20260912-01",
+    "Lulu da Pomerânia preta fêmea de perto (vídeo 1 de 3)",
+    "Uma fêmea preta de Spitz Alemão Anão (Lulu da Pomerânia) filmada de perto pela By Imperio Dog, mostrando a pelagem preta e volumosa.",
+    "raça",
+    "2026-09-12"
+  ),
+  definir(
+    "preto-femea-flores-rosas-20260912-02",
+    "Lulu da Pomerânia preta fêmea de perto (vídeo 2 de 3)",
+    "Uma fêmea preta de Spitz Alemão Anão (Lulu da Pomerânia) filmada de perto pela By Imperio Dog, mostrando a pelagem preta e volumosa.",
+    "raça",
+    "2026-09-12"
+  ),
+  definir(
+    "preto-femea-flores-rosas-20260912-03",
+    "Lulu da Pomerânia preta fêmea de perto (vídeo 3 de 3)",
+    "Uma fêmea preta de Spitz Alemão Anão (Lulu da Pomerânia) filmada de perto pela By Imperio Dog, mostrando a pelagem preta e volumosa.",
+    "raça",
+    "2026-09-12"
   ),
   // O video da femea branca (spitz-femea-branco.mp4) estava aqui e saiu: o
   // arquivo desapareceu de public/filhotes/videos/ antes do commit e nao existe

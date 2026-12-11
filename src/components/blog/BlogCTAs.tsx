@@ -100,7 +100,7 @@ export default function BlogCTAs({ postTitle, category }: BlogCTAsProps) {
       </div>
 
       {/* Content cards */}
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-3 sb-md3">
         {highlightCards.map((item) => (
           <article
             key={item.href}

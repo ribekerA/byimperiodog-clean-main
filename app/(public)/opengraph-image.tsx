@@ -12,7 +12,7 @@
 
 import { ImageResponse } from "next/og";
 
-import { FOUNDING_YEAR } from "@/domain/config";
+import { SPITZ_DESDE } from "@/domain/config";
 
 export const runtime = "nodejs";
 
@@ -98,7 +98,7 @@ export default function Image() {
             letterSpacing: "0.01em",
           }}
         >
-          {`Especialistas desde ${FOUNDING_YEAR} · Bragança Paulista, SP`}
+          {`Especialistas desde ${SPITZ_DESDE} · Bragança Paulista, SP`}
         </div>
 
         {/* Trust pills */}

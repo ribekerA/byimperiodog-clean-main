@@ -80,6 +80,11 @@ export function formatarPreco(cents: number): string {
   return `R$ ${Math.round(cents / 100).toLocaleString("pt-BR")}`;
 }
 
+export function formatarPrecoEmIngles(cents: number, comCentavos = false): string {
+  const casas = comCentavos ? 2 : 0;
+  return `R$ ${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: casas, maximumFractionDigits: casas })}`;
+}
+
 /** Preço de uma combinação cor/sexo, em centavos. */
 export function precoDe(cor: CorDivulgada, sexo: Sexo): number {
   return TABELA_DE_PRECOS[cor][sexo];
@@ -242,24 +247,27 @@ export function textoAPartirDeNoPix(cents: number): string {
  * informado com clareza. O total do parcelado não é publicado, por decisão do
  * usuário em 25/11/2026 (o CDC, art. 52, pede esse total; ficou registrado).
  *
- * Taxa em centésimos de ponto percentual (1339 = 13,39%), por número de
- * parcelas, tiradas do simulador da maquininha em 25/11/2026 (recebimento no
- * mesmo dia; R$ 6.500 a receber → 1x R$ 6.781,42 … 12x R$ 7.504,90). Vale a
- * mesma taxa para qualquer valor de filhote. `null` = parcela não oferecida.
+ * Taxa em centésimos de ponto percentual (1195 = 11,95%), por número de
+ * parcelas. Desde 08/12/2026 são as taxas públicas da Ton (ton.com.br,
+ * Visa e Mastercard, faixa "De R$ 10 mil a R$ 30 mil" por mês, recebimento
+ * na hora), conferidas no site da Ton nesse dia, inclusive no 1x (3,05%):
+ * o preço sem taxa é só no PIX. Antes valiam as do simulador da
+ * maquininha de 25/11/2026 (1x 4,15% … 12x 13,39%). Vale a mesma taxa para
+ * qualquer valor de filhote. `null` = parcela não oferecida.
  */
 export const TAXAS_CARTAO: Readonly<Record<number, number | null>> = {
-  1: 415,
-  2: 663,
-  3: 719,
-  4: 799,
-  5: 899,
-  6: 999,
-  7: 1059,
-  8: 1099,
-  9: 1199,
-  10: 1249,
-  11: 1335,
-  12: 1339,
+  1: 305,
+  2: 659,
+  3: 819,
+  4: 889,
+  5: 976,
+  6: 1110,
+  7: 1168,
+  8: 1173,
+  9: 1178,
+  10: 1183,
+  11: 1188,
+  12: 1195,
 };
 
 export type OpcaoNoCartao = {
@@ -303,12 +311,27 @@ export function opcoesNoCartao(cents: number): OpcaoNoCartao[] {
 
 /** "12x de R$ 625,40" ou "12x (1x de R$ 625,50 e 11x de R$ 625,40)". */
 export function textoDasParcelas(opcao: OpcaoNoCartao): string {
+  return formatarParcelas(opcao, "pt-BR");
+}
+
+export function textoDasParcelasEmIngles(opcao: OpcaoNoCartao): string {
+  return formatarParcelas(opcao, "en");
+}
+
+export function textoDasParcelasEmEspanhol(opcao: OpcaoNoCartao): string {
+  return formatarParcelas(opcao, "es");
+}
+
+function formatarParcelas(opcao: OpcaoNoCartao, idioma: "pt-BR" | "en" | "es"): string {
   const { parcelas, primeiraCents, demaisCents } = opcao;
-  if (parcelas === 1) return `1x de ${formatarPrecoComCentavos(primeiraCents)}`;
-  if (primeiraCents === demaisCents) return `${parcelas}x de ${formatarPrecoComCentavos(demaisCents)}`;
-  return `${parcelas}x (1x de ${formatarPrecoComCentavos(primeiraCents)} e ${parcelas - 1}x de ${formatarPrecoComCentavos(
-    demaisCents,
-  )})`;
+  const emIngles = idioma === "en";
+  const de = emIngles ? "of" : "de";
+  const e = { "pt-BR": "e", en: "and", es: "y" }[idioma];
+  const primeira = emIngles ? formatarPrecoEmIngles(primeiraCents, true) : formatarPrecoComCentavos(primeiraCents);
+  const demais = emIngles ? formatarPrecoEmIngles(demaisCents, true) : formatarPrecoComCentavos(demaisCents);
+  if (parcelas === 1) return `1x ${de} ${primeira}`;
+  if (primeiraCents === demaisCents) return `${parcelas}x ${de} ${demais}`;
+  return `${parcelas}x (1x ${de} ${primeira} ${e} ${parcelas - 1}x ${de} ${demais})`;
 }
 
 /**

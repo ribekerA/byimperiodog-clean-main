@@ -125,3 +125,38 @@ function enviarRef(dados: Record<string, string | null>) {
     // Perder o registro não pode atrapalhar o WhatsApp.
   }
 }
+
+/**
+ * Código de origem legível, para TODO clique (pedido do canil em 12/2026):
+ * "[ref: Branco · Fêmea · filhote mel-branca · pág. /filhotes]". Diz qual filhote, cor,
+ * sexo ou página levou a pessoa ao WhatsApp, mesmo quando ela apaga o texto
+ * e escreve só "oi". Não leva dado pessoal nem identificador de anúncio.
+ * Mensagem que já tem "[ref:" (cartão "Não encontrou o seu?") fica como está.
+ */
+export function rotuloDaPagina(pathname: string): string {
+  const limpo = (pathname || "/").replace(/\/+$/, "") || "/";
+  return limpo === "/" ? "home" : limpo;
+}
+
+export function textoComOrigem(texto: string, rotulo: string): string {
+  if (!rotulo || texto.includes("[ref:")) return texto;
+  return texto ? `${texto} [ref: ${rotulo}]` : `[ref: ${rotulo}]`;
+}
+
+/** Acrescenta o código de origem ao texto de um link wa.me / api.whatsapp.com. */
+export function hrefComOrigem(href: string, rotulo: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return null;
+  }
+  const texto = url.searchParams.get("text") ?? "";
+  const novoTexto = textoComOrigem(texto, rotulo);
+  if (novoTexto === texto) return href;
+  const outros = [...url.searchParams]
+    .filter(([chave]) => chave !== "text")
+    .map(([chave, valor]) => `${encodeURIComponent(chave)}=${encodeURIComponent(valor)}`);
+  url.search = [...outros, `text=${encodeURIComponent(novoTexto)}`].join("&");
+  return url.toString();
+}

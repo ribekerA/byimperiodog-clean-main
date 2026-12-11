@@ -165,7 +165,7 @@ export default function TextTestimonials() {
     <section aria-labelledby="family-stories-heading" className="relative overflow-hidden border-y border-[var(--border)] bg-[var(--bg-2)] py-10 sm:py-14">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
         <div className="mb-8 border-b border-[var(--border)] pb-6 sm:mb-9">
-          <p className="text-sm text-[var(--text-muted)]">By Imperio Dog</p>
+          <p className="text-sm text-[var(--text-muted)]">By Imperio Dog<span className="block text-xs italic text-[var(--accent-ink)] [font-family:var(--font-display)]">Sementinhas de Amor</span></p>
           <h2 id="family-stories-heading" className="mt-2 scroll-mt-24 text-3xl font-semibold leading-tight tracking-tight text-[var(--text)] sm:text-4xl">Avaliações de quem já nos conhece</h2>
           <p className="mt-3 text-sm text-[var(--text-muted)]">Avaliações publicadas no Google e experiências compartilhadas pelas famílias.</p>
         </div>

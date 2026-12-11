@@ -1,4 +1,4 @@
-import { BRAND, FOUNDING_YEAR } from "../../domain/config";
+import { BRAND, SPITZ_DESDE } from "../../domain/config";
 
 /**
  * Quem assina os artigos do blog.
@@ -20,11 +20,10 @@ export interface AutorDoBlog {
   daEquipe: true;
 }
 
-const APRESENTACAO = `Cria o Spitz Alemão Anão (Lulu da Pomerânia) desde ${FOUNDING_YEAR} na ${BRAND.name}, com amor e carinho.`;
+const APRESENTACAO = `Cria o Spitz Alemão Anão (Lulu da Pomerânia) desde ${SPITZ_DESDE} na ${BRAND.name}, com amor e carinho.`;
 
 export const AUTORES_DO_BLOG: readonly AutorDoBlog[] = [
   { name: "Karen Cristina", description: APRESENTACAO, daEquipe: true },
-  { name: "Arthur Ribeker", description: APRESENTACAO, daEquipe: true },
 ];
 
 export function autorDoBlog(nome: string | null | undefined): AutorDoBlog | null {

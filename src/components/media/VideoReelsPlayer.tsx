@@ -22,6 +22,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Play, Volume2, VolumeX, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { MediaLikeButton } from "@/components/media/MediaLikeButton";
 import type { MediaContextoTipo } from "@/domain/media-registry";
@@ -280,6 +281,7 @@ function ReelSlide({
             <WhatsAppIcon size={18} aria-hidden />
             {ctaLabel}
           </a>
+          <BotaoLigar local="reels" className="min-h-[48px] w-12 shrink-0 rounded-full" />
           <button
             type="button"
             onClick={onClose}

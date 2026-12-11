@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import NatalCartao from "@/components/common/NatalCartao";
 import { GALLERY_VIDEOS } from "@/domain/gallery-videos";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
 
@@ -110,6 +111,13 @@ export default function GaleriaPage() {
             </div>
           </div>
         </section>
+
+        <NatalCartao
+          personagem="papai-noel"
+          className="natal-cartao-galeria"
+          titulo="Os filhotes em vídeo, prontos para o Natal"
+          frase="Veja cada Lulu da Pomerânia de pertinho e escolha o presente que vai alegrar a sua família nestas festas."
+        />
 
         {/* Video grid */}
         <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">

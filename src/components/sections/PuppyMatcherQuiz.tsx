@@ -3,6 +3,7 @@
 import { type ComponentProps, useState } from "react";
 
 import StaticPuppyCard from "@/components/catalog/StaticPuppyCard";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { puppiesPublicados } from "@/content/puppies-static";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
@@ -225,6 +226,7 @@ export default function PuppyMatcherQuiz() {
               <p className="mb-4 text-sm text-zinc-600">
                 Ainda não há foto de <strong>{corLabel}</strong> publicada nesse recorte da vitrine. Fale com a equipe para conhecer as opções atuais.
               </p>
+              <div className="flex flex-wrap items-center gap-3">
               <a
                 href={waLink}
                 target="_blank"
@@ -234,6 +236,8 @@ export default function PuppyMatcherQuiz() {
                 <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
                 Consultar opções atuais
               </a>
+              <BotaoLigar formato="numero" local="quiz" className="min-h-[48px] rounded-xl px-6 text-sm" />
+              </div>
             </div>
           )}
 

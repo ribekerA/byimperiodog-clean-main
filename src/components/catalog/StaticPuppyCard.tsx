@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 
 import { SimuladorDeParcelas } from "@/components/catalog/SimuladorDeParcelas";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { PixIcon } from "@/components/icons/PixIcon";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { HeartBurstButton } from "@/components/motion/HeartBurst";
@@ -170,6 +171,9 @@ export default function StaticPuppyCard({
           <div className="cartao-filhote-coracao">
             <HeartBurstButton puppyId={id} size={20} />
           </div>
+          {/* Selo dourado (11/12/2026, "mais tentador sem perder o luxo"):
+              só afirma o que a vitrine já garante, fotos reais do filhote. */}
+          <span className="cartao-filhote-selo-real" aria-hidden="true">Fotos reais</span>
         </div>
 
         <div className="cartao-filhote-painel">
@@ -194,11 +198,21 @@ export default function StaticPuppyCard({
           )}
           {price ? <SimuladorDeParcelas priceCents={price} className="cartao-filhote-parcelas" rotulo={name} /> : null}
 
+          {/* O que acompanha a entrega, dito no site inteiro (REGRA da entrega:
+              registro oficial, consulta veterinária e hemograma completo). */}
+          <ul className="cartao-filhote-inclui" aria-label="Acompanha o filhote">
+            <li>Registro oficial</li>
+            <li>Consulta veterinária</li>
+            <li>Hemograma</li>
+          </ul>
+
           {/* CTA — sempre o mesmo: quem informa o que existe hoje e o atendimento */}
+          <div className="cartao-filhote-acoes-linha">
           <PawConfettiButton
             href={waLink}
             data-wa-placement={waPlacement}
             data-wa-puppy={slug}
+            data-wa-ref={[corLabel, sexLabel].filter(Boolean).join(" · ")}
             rel="noreferrer"
             target="_blank"
             wrapperClassName="cartao-filhote-acao-caixa"
@@ -212,6 +226,8 @@ export default function StaticPuppyCard({
                 (crítica de design de 17/11/2026). */}
             <span className="cartao-filhote-acao-texto">{perguntarPeloFilhote(corLabel, sexLabel)}</span>
           </PawConfettiButton>
+          <BotaoLigar formato="so-numero" local="puppy_card" className="cartao-filhote-ligar" />
+          </div>
 
           {/* Botão para abrir a ficha (fotos, vídeos, temperamento e valor), pedido
               pelo usuário em 26/11/2026: só a foto e o título levavam até ela. */}

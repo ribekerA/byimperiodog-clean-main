@@ -50,7 +50,7 @@ export function SearchTopicDirectory({
               ))}
             </ul>
           ) : (
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 sb-sm2 sb-lg3">
               {topicsForCluster(group.id).filter((topic) => topic.href !== currentPath).map((topic) => (
                 <li key={topic.id}>
                   <Link href={topic.href} prefetch={false} className="group block h-full rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">

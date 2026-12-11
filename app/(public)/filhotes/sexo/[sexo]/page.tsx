@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import type { ComponentProps } from "react";
 
 import AvisoDeNinhada from "@/components/catalog/AvisoDeNinhada";
+import CartaoDeFechamento from "@/components/catalog/CartaoDeFechamento";
 import StaticPuppyCard from "@/components/catalog/StaticPuppyCard";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ALL_SEXES, getPuppiesBySex, SEX_SEO } from "@/lib/catalog-utils";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -81,15 +83,18 @@ export default async function SexLandingPage(props: Props) {
           <h1 className="text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl">{seo.h1}</h1>
           <p className="mt-4 text-lg leading-relaxed text-zinc-600">{seo.intro}</p>
 
+          <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
             href={waLink}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 inline-flex min-h-[52px] items-center gap-2.5 rounded-xl bg-emerald-600 px-6 text-base font-semibold text-white shadow-lg transition hover:bg-emerald-700"
+            className="inline-flex min-h-[52px] items-center gap-2.5 rounded-xl bg-emerald-600 px-6 text-base font-semibold text-white shadow-lg transition hover:bg-emerald-700"
           >
             <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
             Consultar opções atuais
           </a>
+          <BotaoLigar formato="numero" local="sexo_topo" className="min-h-[52px] rounded-xl px-6 text-base" />
+          </div>
         </header>
         </div>
 
@@ -134,6 +139,7 @@ export default async function SexLandingPage(props: Props) {
                   />
                 </li>
               ))}
+              <CartaoDeFechamento origem="pagina-sexo" />
             </ul>
           ) : (
             <div className="rounded-2xl border border-zinc-100 bg-zinc-50 p-8 text-center">
@@ -143,15 +149,18 @@ export default async function SexLandingPage(props: Props) {
                   publicada deste recorte. */}
               <p className="text-zinc-700">Ainda sem fotos publicadas neste recorte da vitrine.</p>
               <p className="mt-2 text-sm text-zinc-500">Fale com a equipe para conhecer as opções atuais no atendimento.</p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href={waLink}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
               >
                 <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
                 Falar pelo WhatsApp
               </a>
+              <BotaoLigar formato="numero" local="sexo_vazio" className="rounded-xl px-5 py-3 text-sm" />
+              </div>
             </div>
           )}
         </section>
@@ -189,7 +198,7 @@ export default async function SexLandingPage(props: Props) {
         <div className="mt-10 text-center">
           <Link
             href="/filhotes"
-            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 transition hover:text-emerald-700 hover:underline"
+            className="inline-flex min-h-6 items-center gap-2 text-sm font-medium text-zinc-500 transition hover:text-emerald-700 hover:underline"
           >
             ← Ver todos os filhotes
           </Link>

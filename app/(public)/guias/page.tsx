@@ -87,7 +87,7 @@ export default function GuiasIndexPage() {
           </nav>
           <SearchTopicDirectory />
           <h2 className="mb-6 mt-14 text-2xl font-bold text-zinc-900">Guias passo a passo</h2>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sb-sm2 sb-lg3">
             {guides.map((guide) => {
               const meta = GUIDE_META[guide.slug] ?? {
                 icon: "📖",

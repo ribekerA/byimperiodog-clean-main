@@ -11,7 +11,7 @@
 // as estáticas. Sem script (ou fora da data), o site fica como sempre foi.
 //
 // Prévia fora da data: abra qualquer página com `?tema=natal` (ou `?tema=festas`).
-// A escolha vale até fechar a aba; `?tema=normal` desfaz.
+// A prévia vale no endereço que contém `?tema=`; o endereço normal segue o calendário.
 
 export const NATAL_INICIO = { mes: 12, dia: 1 } as const;
 /** Último dia com tema. Em 1º/1 o site já amanhece sem a faixa. */
@@ -21,6 +21,7 @@ export const NATAL_VIRADA = { mes: 12, dia: 25 } as const;
 
 export type FaseDoNatal = "familia" | "festas" | null;
 
+const FUSO = "America/Sao_Paulo";
 const md = (d: { mes: number; dia: number }) => d.mes * 100 + d.dia;
 const INICIO = md(NATAL_INICIO);
 const FIM = md(NATAL_FIM);
@@ -39,7 +40,7 @@ export function faseNoDia(mmdd: number): FaseDoNatal {
 /** Fase do Natal agora, no horário de Brasília. */
 export function faseDoNatal(agora: Date = new Date()): FaseDoNatal {
   const partes = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Sao_Paulo",
+    timeZone: FUSO,
     month: "numeric",
     day: "numeric",
   }).formatToParts(agora);
@@ -51,4 +52,43 @@ export function faseDoNatal(agora: Date = new Date()): FaseDoNatal {
 // A mesma regra de faseNoDia, em JavaScript puro, para rodar no <head>.
 // `faseNoDia` e este texto precisam concordar: o teste em
 // tests/unit/temporada.test.ts executa os dois e compara dia a dia.
-export const SCRIPT_DO_TEMA = `try{var k='tema-sazonal',f=null,q=null;try{q=new URLSearchParams(location.search).get('tema');if(q==='natal'||q==='familia'||q==='festas'||q==='normal'){sessionStorage.setItem(k,q==='natal'?'familia':q)}f=sessionStorage.getItem(k)}catch(e){}if(!f){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;for(var i=0;i<p.length;i++){if(p[i].type==='month')m=+p[i].value;if(p[i].type==='day')d=+p[i].value}var n=m*100+d;f=(n>=${INICIO}&&n<=${VIRADA})?'familia':(${FIM >= INICIO ? `n>${VIRADA}&&n<=${FIM}` : `n>${VIRADA}||n<=${FIM}`})?'festas':'normal'}if(f==='familia'||f==='festas'){var h=document.documentElement;h.setAttribute('data-tema','natal');h.setAttribute('data-natal-fase',f)}}catch(e){}`;
+export const SCRIPT_DO_TEMA = `(() => {
+  const relogio = new Intl.DateTimeFormat("en-US", {
+    timeZone: "${FUSO}", month: "numeric", day: "numeric",
+    hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23",
+  });
+  const html = document.documentElement;
+  let timer;
+
+  function atualizar() {
+    clearTimeout(timer);
+    const agora = new Date();
+    const { month, day, hour, minute, second } = Object.fromEntries(
+      relogio.formatToParts(agora).map(({ type, value }) => [type, Number(value)])
+    );
+    const n = month * 100 + day;
+    const fase = n >= ${INICIO} && n <= ${VIRADA} ? "familia"
+      : (${FIM >= INICIO ? `n > ${VIRADA} && n <= ${FIM}` : `n > ${VIRADA} || n <= ${FIM}`}) ? "festas" : "normal";
+    const previa = new URLSearchParams(location.search).get("tema");
+    const tema = previa === "natal" ? "familia"
+      : ["familia", "festas", "normal"].includes(previa) ? previa : fase;
+
+    if (tema === "normal") {
+      html.removeAttribute("data-tema");
+      html.removeAttribute("data-natal-fase");
+    } else {
+      html.setAttribute("data-tema", "natal");
+      html.setAttribute("data-natal-fase", tema);
+    }
+
+    const decorrido = ((hour * 60 + minute) * 60 + second) * 1000 + agora.getMilliseconds();
+    timer = setTimeout(atualizar, 86_400_000 - decorrido + 25);
+  }
+
+  atualizar();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) atualizar();
+  });
+  window.addEventListener("pageshow", atualizar);
+  window.addEventListener("popstate", atualizar);
+})();`;

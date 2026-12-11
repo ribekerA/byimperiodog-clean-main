@@ -31,6 +31,17 @@ const CAPAS = [
   { foto: "public/filhotes/laranja/laranja-macho-02.jpg", x: 77, y: 150, lado: 900 },
   { foto: "public/filhotes/preto/preto-00.jpeg", x: 170, y: 340, lado: 1000 },
   { foto: "public/filhotes/preto/preto-femea-jardim-20260926-01.jpg", x: 278, y: 515, lado: 900 },
+  // Capas escolhidas no álbum em 11/12/2026: a melhor foto de cada filhote
+  // (de frente, inteiro, expressivo), não necessariamente a primeira.
+  { foto: "public/filhotes/chocolate/chocotan-macho-20261120-04.jpg", x: 0, y: 760, lado: 2252 },
+  { foto: "public/filhotes/particolor/particolor-chocolate-macho-20261120-08.jpg", x: 0, y: 371, lado: 720 },
+  { foto: "public/filhotes/merle/merle-femea-20261120-05.jpg", x: 0, y: 680, lado: 2252 },
+  { foto: "public/filhotes/branco/branco-macho-20261105-02.jpg", x: 0, y: 243, lado: 720 },
+  { foto: "public/filhotes/branco/branco-femea-jardim-20260926-02.jpg", x: 0, y: 250, lado: 1243 },
+  { foto: "public/filhotes/creme/creme-femea-flores-03.jpg", x: 0, y: 150, lado: 1058 },
+  { foto: "public/filhotes/laranja/laranja-femea-brinquedos-03.jpg", x: 0, y: 100, lado: 1071 },
+  { foto: "public/filhotes/branco/branco-femea-20261106-02.jpg", x: 0, y: 218, lado: 720 },
+  { foto: "public/filhotes/preto/preto-filhote-flores-01.jpg", x: -48, y: 230, lado: 700 },
 ];
 
 /** Alfa que some em direcao as bordas onde existe faixa, para nao marcar emenda. */
@@ -93,7 +104,8 @@ async function gerar({ foto, x, y, lado }) {
 }
 
 await mkdir(SAIDA, { recursive: true });
-for (const capa of CAPAS) {
+// SO=trecho-do-nome gera só as capas cujo arquivo contém o trecho.
+for (const capa of CAPAS.filter((c) => !process.env.SO || process.env.SO.split(",").some((t) => c.foto.includes(t)))) {
   const { nome, faixas } = await gerar(capa);
   console.log(nome, JSON.stringify(faixas));
 }

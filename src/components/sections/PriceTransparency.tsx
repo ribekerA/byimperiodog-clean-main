@@ -1,3 +1,4 @@
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
@@ -42,7 +43,7 @@ export default function PriceTransparency() {
       {/* Incluído */}
       <div className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
         <h3 className="mb-6 text-center text-base font-semibold text-zinc-500 uppercase tracking-widest">Incluído em todos os filhotes</h3>
-        <ul data-wa-safe-zone className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul data-wa-safe-zone className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 sb-sm2 sb-lg4">
           {INCLUDED.map((item) => (
             <li key={item.title} className="flex items-start gap-2.5 rounded-xl bg-zinc-50 p-3 sm:p-4">
               <span className="mt-0.5 text-xl leading-none" aria-hidden="true">{item.icon}</span>
@@ -59,15 +60,18 @@ export default function PriceTransparency() {
 
       {/* CTA */}
       <div className="mt-10 text-center">
+        <div className="pt-ctas">
         <a
           href={waLink}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-[52px] items-center gap-2.5 rounded-xl bg-emerald-600 px-8 text-base font-semibold text-white shadow-lg transition hover:bg-emerald-700"
+          className="pt-cta pt-cta-wa"
         >
           <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
           Conhecer a vitrine de filhotes
         </a>
+        <BotaoLigar formato="numero" local="price_transparency" className="pt-cta pt-cta-tel" />
+        </div>
         <p className="mt-3 text-xs text-zinc-500">Atendimento todos os dias.</p>
       </div>
     </section>

@@ -139,7 +139,7 @@ async function fetchMdxPost(slug: string): Promise<Post | null> {
       excerpt:         mdx.excerpt ?? null,
       content_mdx:     mdx.bodyRaw ?? null,
       cover_url:       mdx.cover ?? null,
-      cover_alt:       mdx.title,
+      cover_alt:       mdx.coverAlt ?? mdx.title,
       published_at:    mdx.date ?? new Date().toISOString(),
       created_at:      mdx.date ?? new Date().toISOString(),
       updated_at:      mdx.updated ?? mdx.date ?? null,
@@ -308,7 +308,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                     <span className="font-medium text-text-muted">{author.name}</span>
                   </span>
                 ) : (
-                  <Link href="/sobre" className="font-medium text-text-muted underline-offset-2 hover:underline">
+                  <Link href="/sobre" className="inline-flex min-h-6 items-center font-medium text-text-muted underline-offset-2 hover:underline">
                     {post.author_name || BRAND.name}
                   </Link>
                 )}

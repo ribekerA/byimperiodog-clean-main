@@ -17,6 +17,7 @@ import { Play } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { MediaLikeButton } from "@/components/media/MediaLikeButton";
 import { VideoLightbox } from "@/components/media/VideoLightbox";
@@ -223,6 +224,7 @@ function VideoCard({
             <WhatsAppIcon size={14} aria-hidden />
             Quero conhecer os filhotes
           </a>
+          <BotaoLigar formato="numero" local="gallery" className="rounded-full px-3 py-2 text-xs" />
         </div>
       </div>
     </article>
@@ -304,7 +306,9 @@ export default function GaleriaClient({ videos }: Props) {
 
       {/* Card vertical pede coluna estreita: com três colunas de 9:16 o card
           passaria de 700px de altura no desktop. */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5">
+      {/* Flex centralizado: a última fileira fica no meio, sem esticar vídeo
+          vertical nem deixar buraco no canto. */}
+      <div className="flex flex-wrap justify-center gap-3 sm:gap-5 [&>*]:w-[calc(50%-0.375rem)] sm:[&>*]:w-[calc(33.333%-0.834rem)] lg:[&>*]:w-[calc(25%-0.9375rem)] xl:[&>*]:w-[calc(20%-1rem)]">
         {videos.map((video, index) => (
           <VideoCard
             key={video.src}

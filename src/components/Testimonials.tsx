@@ -157,12 +157,13 @@ export default function Testimonials({
   return (
     <section aria-label={title} className="relative py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <header className="mb-8">
-          <h2 className="text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">{title}</h2>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">
-            <span className="so-fora-do-natal">Histórias reais de famílias e seus Spitz.</span>
-            <span className="so-no-natal">Histórias reais de famílias e seus Lulu da Pomerânia, para inspirar o seu Natal.</span>
-          </p>
+        {/* 11/12/2026, a pedido: o nome do álbum vira a etiqueta pequena e a
+            frase da marca ganha o destaque grande. */}
+        <header className="mb-10 text-center">
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[var(--text-muted)]">{title}</p>
+          <h2 className="mt-3 text-4xl font-bold tracking-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
+            Transmitindo Sementinhas de Amor
+          </h2>
         </header>
 
         {/* Mosaico em colunas (`columns`), não grid: numa grade de células de

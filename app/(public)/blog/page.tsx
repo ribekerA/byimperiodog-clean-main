@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import BlogCard from "@/components/blog/BlogCard";
 import SeoJsonLd from "@/components/SeoJsonLd";
-import { FOUNDING_YEAR } from "@/domain/config";
+import { SPITZ_DESDE } from "@/domain/config";
 import { autorDoBlog } from "@/lib/blog/autores";
 import {
   BLOG_CATEGORIES,
@@ -19,7 +19,6 @@ import { TAG_LISTAGEM_BLOG } from "@/lib/blog/revalidate";
 import { listPublishableSupabasePosts } from "@/lib/blog/service";
 import { getAllPosts } from "@/lib/content";
 import { BLUR_DATA_URL } from "@/lib/placeholders";
-import { OG_DEFAULT_IMAGE } from "@/lib/seo";
 
 import BlogFilterShell from "./BlogFilterShell";
 
@@ -62,7 +61,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Blog | Guia do Spitz Alemão Anão (Lulu da Pomerânia)",
   description:
-    `Guias escritos pela criadora, que cria a raça desde ${FOUNDING_YEAR}, sobre Spitz Alemão Anão (Lulu da Pomerânia): cuidados, rotina, comportamento, saúde preventiva e preços.`,
+    `Guias escritos pela criadora, que cria a raça desde ${SPITZ_DESDE}, sobre Spitz Alemão Anão (Lulu da Pomerânia): cuidados, rotina, comportamento, saúde preventiva e preços.`,
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     type: "website",
@@ -73,7 +72,16 @@ export const metadata: Metadata = {
     // Sem `images` aqui o Next 14 não herda o opengraph-image do segmento: a
     // página saía com og:title e nenhum og:image. Era a única URL do sitemap
     // ainda sem imagem de compartilhamento.
-    images: [OG_DEFAULT_IMAGE],
+    // Banner editorial do blog (11/12/2026): 1536 px de largura, acima dos
+    // 1200 px que o Discover pede para a imagem grande.
+    images: [
+      {
+        url: "/images/blog/blog-banner-spitz-cores.jpg",
+        width: 1536,
+        height: 1024,
+        alt: "Sete filhotes de Spitz Alemão Anão (Lulu da Pomerânia) de cores diferentes numa sala verde e marfim",
+      },
+    ],
   },
 };
 
@@ -103,7 +111,7 @@ export default async function BlogListPage() {
 
   const metaTitleStr = "Blog | By Imperio Dog — Tudo sobre o Spitz Alemão Anão (Lulu da Pomerânia)";
   const metaDescStr =
-    `Guias escritos pela criadora, que cria a raça desde ${FOUNDING_YEAR}, sobre Spitz Alemão Anão (Lulu da Pomerânia).`;
+    `Guias escritos pela criadora, que cria a raça desde ${SPITZ_DESDE}, sobre Spitz Alemão Anão (Lulu da Pomerânia).`;
 
   const blogSchema = buildBlogSchema({
     url: siteBase,
@@ -260,7 +268,7 @@ function CategorySection({
         </Link>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 sb-sm2 sb-lg4">
         {posts.slice(0, ARTIGOS_A_MOSTRA).map((post) => (
           <BlogCard key={post.id} post={post} />
         ))}
@@ -270,7 +278,7 @@ function CategorySection({
           <summary className="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-zinc-200 px-5 text-sm font-semibold text-zinc-700 transition hover:border-emerald-500 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 group-open:hidden">
             Ver mais {posts.length - ARTIGOS_A_MOSTRA} {posts.length - ARTIGOS_A_MOSTRA === 1 ? "artigo" : "artigos"} de {definition.title.toLowerCase()}
           </summary>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 sb-sm2 sb-lg4">
             {posts.slice(ARTIGOS_A_MOSTRA).map((post) => (
               <BlogCard key={post.id} post={post} />
             ))}
@@ -322,7 +330,7 @@ function BlogFooterSection() {
       <section className="rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-800 p-8 text-center text-white sm:p-10">
         <h2 className="text-2xl font-bold">Pronto para conhecer um filhote?</h2>
         <p className="mt-3 text-emerald-100">
-          Especialistas em Spitz Alemão Anão (Lulu da Pomerânia) desde {FOUNDING_YEAR}, com registro oficial, consulta veterinária, hemograma completo e mentoria pós-venda.
+          Especialistas em Spitz Alemão Anão (Lulu da Pomerânia) desde {SPITZ_DESDE}, com registro oficial, consulta veterinária, hemograma completo e mentoria pós-venda.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
@@ -411,7 +419,7 @@ async function fetchFromContentlayer(): Promise<PublicPost[]> {
       title: p.title,
       excerpt: p.excerpt || null,
       cover_url: p.cover || null,
-      cover_alt: p.title,
+      cover_alt: p.coverAlt ?? p.title,
       published_at: p.date || null,
       updated_at: p.updated || null,
       content_mdx: null,

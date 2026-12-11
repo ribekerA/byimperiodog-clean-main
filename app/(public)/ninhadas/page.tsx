@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { RelatedPages } from "@/components/common/RelatedPages";
@@ -56,6 +57,21 @@ export default function NinhadasPage() {
         <h1 className="text-3xl font-bold">Ninhadas e lista de interesse</h1>
         <p className="text-zinc-600">Entre na lista de interesse para receber aviso por WhatsApp sobre as próximas ninhadas.</p>
       </header>
+
+      {/* Foto que saía no painel de aviso das vitrines; o responsável pediu
+          (11/12/2026) que ela fosse para outro lugar, e mãe com filhotes é o
+          assunto desta página. Inteira, sem corte. */}
+      <figure className="mt-8">
+        <Image
+          src="/images/home/mae-com-filhotes.webp"
+          alt="Ilustração: mãe Lulu da Pomerânia creme deitada com quatro filhotes, creme, laranja, preto e branco"
+          width={1536}
+          height={1024}
+          sizes="(min-width: 896px) 856px, calc(100vw - 40px)"
+          priority
+          className="h-auto w-full rounded-3xl border border-amber-200/60 shadow-lg"
+        />
+      </figure>
 
       <section className="mt-8 space-y-6">
         <p className="text-zinc-600">

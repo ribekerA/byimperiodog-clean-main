@@ -22,7 +22,7 @@ export default function Breadcrumbs({
           return (
             <li key={`${it.label}-${i}`} className="flex items-center gap-2">
               {it.href && !isLast ? (
-                <Link href={it.href} className="hover:underline text-zinc-700">
+                <Link href={it.href} className="inline-flex min-h-6 items-center hover:underline text-zinc-700">
                   {it.label}
                 </Link>
               ) : (

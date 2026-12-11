@@ -18,6 +18,7 @@
  * dispara — quem pediu aviso de ninhada não pediu abordagem de venda agora.
  */
 
+import Image from "next/image";
 import { useEffect, useId, useState } from "react";
 
 import { CORES_DIVULGADAS } from "@/domain/pricing";
@@ -126,13 +127,31 @@ export default function AvisoDeNinhada({ cor, sexo, origem, className }: Props) 
     }
   };
 
+  // Painel editorial de 11/12/2026: foto de mãe com filhotes à esquerda (em
+  // cima no celular) e o formulário compacto à direita. O título visível é
+  // emocional; o nome da seção para leitores de tela e buscadores continua
+  // "Avise-me da próxima ninhada de Lulu da Pomerânia".
   return (
-    <section
-      aria-labelledby={idTitulo}
-      className={`rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5 sm:p-6 ${className ?? ""}`}
-    >
-      <h2 id={idTitulo} className="titulo-editorial text-xl text-[var(--text)] sm:text-2xl">
-        Avise-me da próxima ninhada de Lulu da Pomerânia
+    <section aria-labelledby={idTitulo} className={`aviso-ninhada ${className ?? ""}`}>
+      {/* Foto de 11/12/2026, a pedido do responsável: os sete filhotes nas
+          sete cores divulgadas, no mesmo cenário da foto anterior (que foi
+          para /ninhadas). É ilustração de cores, não oferta: o alt diz isso.
+          A foto aparece inteira (3:2), sem corte, no celular e no PC. */}
+      <div className="aviso-ninhada-foto">
+        <Image
+          src="/images/home/sete-cores-lulu.webp"
+          alt="Ilustração: sete filhotes de Lulu da Pomerânia, um de cada cor, particolor, laranja, creme, preto, branco, chocolate e merle"
+          fill
+          sizes="(min-width: 1024px) 560px, 100vw"
+          quality={78}
+          className="object-contain"
+        />
+      </div>
+      <div className="aviso-ninhada-miolo">
+      <p className="aviso-ninhada-selo">Próximas ninhadas de Lulu da Pomerânia</p>
+      <h2 id={idTitulo} className="aviso-ninhada-titulo">
+        <span className="sr-only">Avise-me da próxima ninhada de Lulu da Pomerânia: </span>
+        Seu próximo grande amor começa aqui.
       </h2>
 
       {etapa === "sucesso" ? (
@@ -141,10 +160,9 @@ export default function AvisoDeNinhada({ cor, sexo, origem, className }: Props) 
           {combinacao ? ` com a combinação ${combinacao}` : ""}, a equipe chama você no WhatsApp.
         </p>
       ) : (
-        <form onSubmit={enviar} className="mt-3 space-y-4" noValidate>
-          <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-            Escolha a cor e o sexo do Lulu da Pomerânia que você procura e deixe seu WhatsApp: quando nascer uma
-            ninhada de Lulu da Pomerânia com essa combinação, a equipe chama você.
+        <form onSubmit={enviar} className="aviso-ninhada-form" noValidate>
+          <p className="aviso-ninhada-sub">
+            Receba um aviso quando nascer um filhote com as características que você procura.
           </p>
 
           <fieldset>
@@ -218,6 +236,7 @@ export default function AvisoDeNinhada({ cor, sexo, origem, className }: Props) 
           </p>
         </form>
       )}
+      </div>
     </section>
   );
 }

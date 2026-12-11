@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ConsultaFilhotes } from "@/components/blog/CommercialPricing";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { RelatedPages } from "@/components/common/RelatedPages";
-import { FOUNDING_YEAR } from "@/domain/config";
+import { SPITZ_DESDE } from "@/domain/config";
 import { RESPOSTA_QUANTO_CUSTA } from "@/domain/pricing";
 import { buildArticleLD } from "@/lib/schema";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -54,7 +55,7 @@ const FAQS = [
   {
     question: "Como encontrar um Pomeranian com registro oficial no Brasil?",
     answer:
-      `A By Imperio Dog é criadora responsável de Pomeranian (Lulu da Pomerânia / Spitz Alemão Anão) em Bragança Paulista, SP, desde ${FOUNDING_YEAR}. Todos os filhotes têm registro oficial (com emissão e entrega conforme o prazo da entidade responsável), consulta veterinária, hemograma completo e contrato de venda. A identificação do animal segue os requisitos exigidos pela legislação aplicável.`,
+      `A By Imperio Dog é criadora responsável de Pomeranian (Lulu da Pomerânia / Spitz Alemão Anão) em Bragança Paulista, SP, desde ${SPITZ_DESDE}. Todos os filhotes têm registro oficial (com emissão e entrega conforme o prazo da entidade responsável), consulta veterinária, hemograma completo e contrato de venda. A identificação do animal segue os requisitos exigidos pela legislação aplicável.`,
   },
 ];
 
@@ -112,7 +113,7 @@ export default function PomeranianPage() {
         <h2 id="caracteristicas-pom-heading" className="text-2xl font-bold text-zinc-900">
           Características do Pomeranian
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 sb-sm2 sb-lg4">
           {[
             { label: "Peso adulto (referência prática)", value: "1,5 – 3,5 kg" },
             { label: "Altura na cernelha",   value: "21 cm ± 3 cm (FCI nº 97)" },
@@ -184,6 +185,7 @@ export default function PomeranianPage() {
               Vamos conversar sobre o seu novo amor
             </a>
           )}
+          <BotaoLigar formato="numero" language="en" local="content" className="min-h-[48px] rounded-full px-6 text-sm" />
         </div>
       </section>
 

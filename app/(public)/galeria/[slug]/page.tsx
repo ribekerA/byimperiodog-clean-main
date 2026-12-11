@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import BotaoLigar from "@/components/common/BotaoLigar";
 import {
   GALLERY_VIDEOS,
   medidaDoVideo,
@@ -21,6 +22,20 @@ export function generateStaticParams() {
   return GALLERY_VIDEOS.map((video) => ({ slug: video.slug }));
 }
 
+/**
+ * Vídeos da mesma série (mesma filmagem, partes 1, 2, 3...) dividiam a mesma
+ * descrição, e o Google lê isso como página repetida. A descrição de busca
+ * ganha "Vídeo X de Y" só quando há irmãos com o texto igual.
+ */
+function descricaoUnica(video: { slug: string; description: string }) {
+  const irmaos = GALLERY_VIDEOS.filter((v) => v.description === video.description)
+    .map((v) => v.slug)
+    .sort();
+  if (irmaos.length < 2) return video.description;
+  const posicao = irmaos.indexOf(video.slug) + 1;
+  return `${video.description.trim()} Vídeo ${posicao} de ${irmaos.length} desta série.`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const video = videoDaGaleria(slug);
@@ -33,13 +48,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // O layout global acrescenta a marca a strings simples; aqui o título já
     // é descritivo e precisa caber inteiro no resultado de busca.
     title: { absolute: video.title },
-    description: video.description,
+    description: descricaoUnica(video),
     alternates: { canonical },
     openGraph: {
       type: "video.other",
       url: canonical,
       title: `${video.title} | By Imperio Dog`,
-      description: video.description,
+      description: descricaoUnica(video),
       images: [
         {
           url: `${SITE_URL}${video.poster}`,
@@ -181,16 +196,19 @@ export default async function GaleriaVideoPage({ params }: Props) {
               Fale diretamente com a criadora para consultar opções, valores e como funciona a reserva.
             </p>
           </div>
+          <div className="mt-5 flex shrink-0 flex-wrap gap-3">
           <a
             href={whatsappUrl}
             data-wa-placement="gallery"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 text-sm font-bold text-white transition hover:bg-emerald-500 sm:mt-0"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 text-sm font-bold text-white transition hover:bg-emerald-500 sm:mt-0"
           >
             <MessageCircleMore className="h-5 w-5" aria-hidden />
             Quero conhecer os filhotes
           </a>
+          <BotaoLigar formato="numero" local="gallery_video" className="min-h-12 rounded-full px-6 text-sm" />
+          </div>
         </section>
       </article>
     </div>

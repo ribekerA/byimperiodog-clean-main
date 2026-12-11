@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import type { ComponentProps } from "react";
 
 import AvisoDeNinhada from "@/components/catalog/AvisoDeNinhada";
+import CartaoDeFechamento from "@/components/catalog/CartaoDeFechamento";
 import PuppyCinematicGallery from "@/components/catalog/PuppyCinematicGallery";
 import { ClientOnlyPuppyStickyFloatingCTA } from "@/components/catalog/PuppyClientOnly";
 import PuppyDetailPanel from "@/components/catalog/PuppyDetailPanel";
 import StaticPuppyCard from "@/components/catalog/StaticPuppyCard";
+import NatalCartao from "@/components/common/NatalCartao";
 import { RelatedPages } from "@/components/common/RelatedPages";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import ViewEventTracker from "@/components/ViewEventTracker";
@@ -224,7 +226,7 @@ export default async function PuppyPage(props: Props) {
           </div>
 
           {/* Galeria cinematográfica */}
-          <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:row-span-3">
+          <div className="natal-presente min-w-0 lg:col-start-1 lg:row-start-1 lg:row-span-3">
           <PuppyCinematicGallery
             images={puppy.images ?? []}
             puppyName={puppy.name}
@@ -235,7 +237,7 @@ export default async function PuppyPage(props: Props) {
           </div>
 
           {/* Preço e WhatsApp */}
-          <div className="min-w-0 lg:col-start-2 lg:row-start-2">
+          <div className="natal-oferta min-w-0 lg:col-start-2 lg:row-start-2">
             <PuppyDetailPanel
               parte="oferta"
               name={puppy.name}
@@ -248,6 +250,13 @@ export default async function PuppyPage(props: Props) {
               description={description}
               waLink={waLink}
               slug={puppy.slug}
+            />
+            <NatalCartao
+              personagem="rena"
+              className="natal-cartao-ficha"
+              titulo="Este pode ser o presente de Natal da sua família"
+              frase="Quer planejar a chegada do filhote nas festas? Combine a data de retirada ou entrega pelo WhatsApp."
+              cta={{ href: waLink, label: "Combinar pelo WhatsApp", externo: true }}
             />
           </div>
 
@@ -323,6 +332,7 @@ export default async function PuppyPage(props: Props) {
                   rel="noreferrer"
                   data-wa-placement="product_detail"
                   data-wa-puppy={puppy.slug}
+                  data-wa-ref={[corLabel, sexLabel].filter(Boolean).join(" · ")}
                   className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                 >
                   {perguntarPeloFilhote(corLabel, sexLabel)} no WhatsApp
@@ -369,6 +379,7 @@ export default async function PuppyPage(props: Props) {
                   />
                 </li>
               ))}
+              <CartaoDeFechamento origem="filhote-relacionados" />
             </ul>
           </section>
         )}

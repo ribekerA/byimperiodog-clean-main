@@ -3,10 +3,10 @@
  * O total do perfil não é a contagem desta amostra. Sem atualização automática.
  */
 export const googleReviewSnapshot = {
-  checkedAt: "2026-11-03",
-  checkedAtLabel: "03/11/2026",
+  checkedAt: "2026-12-11",
+  checkedAtLabel: "11/12/2026",
   rating: 4.9,
-  total: 35,
+  total: 41,
   sourceUrl: "https://share.google/kwfewUnCk1vm2IPmw",
 } as const;
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { RelatedPages } from "@/components/common/RelatedPages";
-import { FOUNDING_YEAR } from "@/domain/config";
+import { SPITZ_DESDE } from "@/domain/config";
 import { REGRA_DE_ENTREGA } from "@/domain/public-truth";
 import { buildArticleLD } from "@/lib/schema";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
   description:
     // 222 caracteres, com "Bragança Paulista" duas vezes. Reescrita em 144, e o
     // ano deixa de ser literal: passa a vir do FOUNDING_YEAR como no resto do site.
-    `Canil de Lulu da Pomerânia em Bragança Paulista, SP. Especialistas desde ${FOUNDING_YEAR}, com registro oficial, consulta veterinária e hemograma completo.`,
+    `Canil de Lulu da Pomerânia em Bragança Paulista, SP. Especialistas desde ${SPITZ_DESDE}, com registro oficial, consulta veterinária e hemograma completo.`,
   alternates: { canonical: "/lulu-da-pomerania-braganca-paulista" },
   openGraph: {
     images: [OG_DEFAULT_IMAGE],
     title: "Lulu da Pomerânia em Bragança Paulista SP — By Imperio Dog",
-    description: `Especialistas em Spitz Alemão Anão (Lulu da Pomerânia) desde ${FOUNDING_YEAR}. Retirada ou entrega combinadas antes da reserva.`,
+    description: `Especialistas em Spitz Alemão Anão (Lulu da Pomerânia) desde ${SPITZ_DESDE}. Retirada ou entrega combinadas antes da reserva.`,
     type: "website",
   },
 };
@@ -51,7 +51,7 @@ const FAQS = [
   {
     question: "Bragança Paulista tem outros canis de Spitz Alemão (Lulu da Pomerânia)?",
     answer:
-      `Existem outros criadores na região. A By Imperio Dog cria a raça desde ${FOUNDING_YEAR} e entrega os filhotes com registro oficial, consulta veterinária, hemograma completo, carteira de vacinação assinada pelo médico-veterinário e mentoria pós-venda. Compare esses itens com o que cada criador oferece antes de decidir.`,
+      `Existem outros criadores na região. A By Imperio Dog cria a raça desde ${SPITZ_DESDE} e entrega os filhotes com registro oficial, consulta veterinária, hemograma completo, carteira de vacinação assinada pelo médico-veterinário e mentoria pós-venda. Compare esses itens com o que cada criador oferece antes de decidir.`,
   },
 ];
 
@@ -78,7 +78,7 @@ export default function LuluBragancaPage() {
           Lulu da Pomerânia em Bragança Paulista, SP
         </h1>
         <p className="text-base text-zinc-600 sm:text-lg">
-          A By Imperio Dog é um canil familiar especializado em Spitz Alemão Anão (Lulu da Pomerânia) localizado em Bragança Paulista, SP. Atuamos com a raça desde {FOUNDING_YEAR} e atendemos famílias pelo WhatsApp, com retirada ou entrega combinadas antes da reserva.
+          A By Imperio Dog é um canil familiar especializado em Spitz Alemão Anão (Lulu da Pomerânia) localizado em Bragança Paulista, SP. Atuamos com a raça desde {SPITZ_DESDE} e atendemos famílias pelo WhatsApp, com retirada ou entrega combinadas antes da reserva.
         </p>
       </header>
 
@@ -94,7 +94,7 @@ export default function LuluBragancaPage() {
             { label: "Atendimento", value: "Pelo WhatsApp, direto com a criadora" },
             { label: "Distância de SP Capital", value: "≈ 100 km / 1h30" },
             { label: "Visitas", value: "Por agendamento (WhatsApp)" },
-            { label: "Desde", value: String(FOUNDING_YEAR) },
+            { label: "Spitz desde", value: String(SPITZ_DESDE) },
             { label: "Retirada ou entrega", value: "Combinadas antes" },
           ].map((info) => (
             <div key={info.label} className="rounded-xl bg-white border border-zinc-200 p-4">

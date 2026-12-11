@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 
+import CartaoDeFechamento from "@/components/catalog/CartaoDeFechamento";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import AvaliacoesRotativas from "@/components/reviews/AvaliacoesRotativas";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
@@ -212,6 +214,7 @@ export default function StaticCatalog({ puppies }: Props) {
               />
             </li>
           ))}
+          <CartaoDeFechamento origem="catalogo" />
         </ul>
       ) : (
         <div className="flex flex-col items-center gap-5 rounded-2xl border border-dashed border-[var(--border)] py-16 text-center">
@@ -239,6 +242,7 @@ export default function StaticCatalog({ puppies }: Props) {
               <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
               Vamos conversar sobre o seu novo amor
             </a>
+            <BotaoLigar formato="numero" local="catalog_empty" className="rounded-full px-5 py-2.5 text-sm" />
           </div>
         </div>
       )}

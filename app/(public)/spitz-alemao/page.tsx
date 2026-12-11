@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   // 76 caracteres com o sufixo da marca. "Características" é a palavra mais
   // cara do título e a que menos gente digita — sai ela, ficam raça, preço e
   // cuidados, que são as três consultas reais. O H1 da página não muda.
-  title: "Spitz Alemão Anão (Lulu da Pomerânia) — Características, Porte e Cuidados",
+  title: "Spitz Alemão Anão (Lulu da Pomerânia): tudo sobre a raça",
   description:
     // 184 caracteres, e sem o sinônimo pelo qual a raça é mais pesquisada.
     // Reescrita em 150, agora com "Lulu da Pomerânia".
@@ -183,7 +183,7 @@ export default function SpitzAlemaoPage() {
             { t: "Banho", b: "Frequência conforme rotina e condições da pele, com produtos próprios para cães e secagem cuidadosa. Alterações na pele exigem orientação veterinária." },
             { t: "Alimentação", b: "Ração premium para raças pequenas ou miniaturas, com ajuste por fase de vida (filhote, adulto, sênior). A By Imperio Dog orienta sobre a alimentação por fase no acompanhamento pós-venda." },
             { t: "Exercício", b: "2 passeios curtos por dia (15–20 min cada) são suficientes. Não suporta calor intenso — evite saídas no pico do calor." },
-            { t: "Dentes", b: "Raças pequenas são propensas a tartaro. Escovação 2–3× por semana + petiscos dentais. Consulta veterinária anual para limpeza profissional." },
+            { t: "Dentes", b: "Raças pequenas são propensas a tártaro. Escovação 2–3× por semana + petiscos dentais. Consulta veterinária anual para limpeza profissional." },
             { t: "Veterinário", b: "Consulta anual de rotina, calendário de reforços vacinais em dia conforme a prescrição do médico-veterinário e avaliação cardiológica a partir dos 3 anos (raça com predisposição a sopro cardíaco)." },
           ].map((item) => (
             <li key={item.t} className="flex items-start gap-3">
@@ -197,7 +197,7 @@ export default function SpitzAlemaoPage() {
       {/* Cores */}
       <section aria-labelledby="cores-heading" className="space-y-4">
         <h2 id="cores-heading" className="text-2xl font-bold text-zinc-900">Cores do Spitz Alemão Anão (Lulu da Pomerânia) na By Imperio Dog</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 sb-sm2">
           {[
             { cor: "Branco",     slug: "branco",     desc: "Pelagem de aparência branca e uniforme. Fotos em luz natural ajudam a diferenciar do creme claro." },
             { cor: "Laranja",    slug: "laranja",    desc: "A cor mais icônica e tradicional da raça. Tonalidades que vão do dourado ao alaranjado intenso." },

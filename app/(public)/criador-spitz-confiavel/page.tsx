@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { RelatedPages } from "@/components/common/RelatedPages";
 import PageViewPing from "@/components/PageViewPing";
-import { FOUNDING_YEAR } from "@/domain/config";
+import { FOUNDING_YEAR, SPITZ_DESDE } from "@/domain/config";
 import { REGRA_DE_ENTREGA } from "@/domain/public-truth";
 import { buildArticleLD, buildBreadcrumbLD } from "@/lib/schema";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     // 256 caracteres: o Google mostra ~160 e cortava a frase no meio. Reescrita
     // em 153 sem perder nenhum termo de busca — só a repetição do que já está
     // no title e no H1.
-    `Como escolher um criador confiável de Spitz Alemão Anão (Lulu da Pomerânia): o que exigir, como evitar golpes e o que a By Imperio Dog entrega desde ${FOUNDING_YEAR}.`,
+    `Como escolher um criador confiável de Spitz Alemão Anão (Lulu da Pomerânia): o que exigir, como evitar golpes e o que a By Imperio Dog entrega desde ${SPITZ_DESDE}.`,
   alternates: { canonical: "/criador-spitz-confiavel" },
   openGraph: {
     images: [OG_DEFAULT_IMAGE],
     title: "Criador Confiável de Spitz Alemão Anão (Lulu da Pomerânia) — By Imperio Dog, Bragança Paulista SP",
     description:
-      `Criadora especializada desde ${FOUNDING_YEAR}, com registro oficial, consulta veterinária e hemograma completo. Saiba como identificar um criador confiável.`,
+      `Criadora especializada desde ${SPITZ_DESDE}, com registro oficial, consulta veterinária e hemograma completo. Saiba como identificar um criador confiável.`,
     type: "article",
   },
 };
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 // Sem "Avaliação 5.0 ★": não existe plataforma pública de avaliações
 // verificadas do canil, então qualquer média exibida aqui seria inventada.
 const CREDENTIALS = [
-  { label: "Desde",        value: String(FOUNDING_YEAR), note: "Criação especializada em Spitz Alemão Anão (Lulu da Pomerânia)" },
+  { label: "Desde",        value: String(SPITZ_DESDE), note: "Criação especializada em Spitz Alemão Anão (Lulu da Pomerânia)" },
   { label: "Atendimento",  value: "Pelo WhatsApp", note: "Retirada ou entrega combinadas antes da reserva" },
   { label: "Registro",     value: "Incluso", note: "Emissão e entrega conforme o prazo da entidade responsável" },
   { label: "Mentoria",     value: "Pós-venda", note: "Suporte direto com a criadora após a entrega" },
@@ -77,7 +77,7 @@ const PAGE_FAQS = [
   {
     question: "Qual o melhor canil de Spitz Alemão Anão (Lulu da Pomerânia) no interior de SP?",
     answer:
-      `Não existe um ranking oficial de canis — o que dá para comparar é o que cada criador entrega por escrito. A By Imperio Dog fica em Bragança Paulista, SP, atua com Spitz Alemão Anão (Lulu da Pomerânia) desde ${FOUNDING_YEAR} e entrega registro oficial, consulta veterinária, hemograma completo, carteira de vacinação assinada pelo médico-veterinário, contrato e mentoria pós-venda. Peça essa mesma lista a qualquer criador antes de decidir.`,
+      `Não existe um ranking oficial de canis — o que dá para comparar é o que cada criador entrega por escrito. A By Imperio Dog fica em Bragança Paulista, SP, atua com Spitz Alemão Anão (Lulu da Pomerânia) desde ${SPITZ_DESDE} e entrega registro oficial, consulta veterinária, hemograma completo, carteira de vacinação assinada pelo médico-veterinário, contrato e mentoria pós-venda. Peça essa mesma lista a qualquer criador antes de decidir.`,
   },
   {
     question: "Como saber se um criador de Spitz Alemão Anão (Lulu da Pomerânia) é confiável?",
@@ -92,7 +92,7 @@ const PAGE_FAQS = [
   {
     question: "Quantos anos de experiência tem a By Imperio Dog?",
     answer:
-      `A By Imperio Dog iniciou a criação de Spitz Alemão Anão (Lulu da Pomerânia) em ${FOUNDING_YEAR} e se dedica exclusivamente à raça desde então. Ao longo desse período, atendeu famílias com filhotes documentados e com suporte pós-venda.`,
+      `A By Imperio Dog iniciou a criação de Spitz Alemão Anão (Lulu da Pomerânia) em ${SPITZ_DESDE} e se dedica exclusivamente à raça desde então. Ao longo desse período, atendeu famílias com filhotes documentados e com suporte pós-venda.`,
   },
   {
     question: "Qual a diferença entre um canil e um criador responsável?",
@@ -126,7 +126,7 @@ export default function CriadorConfiavelPage() {
 
       {/* ── HERO ── */}
       <header className="faixa-topo space-y-4">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-600">Especialistas desde {FOUNDING_YEAR}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-600">Especialistas desde {SPITZ_DESDE}</p>
         <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
           Criador de Spitz Alemão Anão (Lulu da Pomerânia) confiável em SP
         </h1>
@@ -176,7 +176,7 @@ export default function CriadorConfiavelPage() {
           By Imperio Dog — atendimento especializado em Bragança Paulista, SP
         </h2>
         <p className="text-sm text-zinc-700 sm:text-base">
-          Fundada em {FOUNDING_YEAR} pela família Imperio, somos especializados exclusivamente em Spitz Alemão Anão (Lulu da Pomerânia). Os filhotes da By Imperio Dog são acompanhados por médico-veterinário e entregues com a documentação descrita em contrato. O atendimento é individual, direto com a criadora.
+          Fundada em {FOUNDING_YEAR} pela família Imperio e dedicada ao Spitz desde {SPITZ_DESDE}, somos especializados exclusivamente em Spitz Alemão Anão (Lulu da Pomerânia). Os filhotes da By Imperio Dog são acompanhados por médico-veterinário e entregues com a documentação descrita em contrato. O atendimento é individual, direto com a criadora.
         </p>
         <ul className="grid gap-2 sm:grid-cols-2">
           {[
@@ -184,7 +184,7 @@ export default function CriadorConfiavelPage() {
             // (nao existe estrutura) e "Rede de veterinarios, comportamentalista
             // e groomer parceiros" (nao existem parceiros). No lugar entrou o
             // que a entrega comprova: exame, contrato e atendimento direto.
-            `Criação especializada desde ${FOUNDING_YEAR}`,
+            `Criação especializada desde ${SPITZ_DESDE}`,
             "Hemograma e acompanhamento veterinário antes da entrega",
             "Socialização com crianças, sons e rotina doméstica",
             "Contrato assinado antes da entrega, com as condições por escrito",
