@@ -122,11 +122,17 @@ describe("sitemap de imagens", () => {
 
     const slugs = new Set(puppiesPublicados.map((p) => p.slug));
     const videoSlugs = new Set(GALLERY_VIDEOS.map((video) => video.slug));
+    const { generatedPosts } = await import("../../src/lib/_generated-posts");
+    const postSlugs = new Set(generatedPosts.map((p) => p.slug));
     for (const loc of todos(xml, /<loc>([^<]+)<\/loc>/g)) {
       const rota = loc.replace(SITE, "");
       if (rota === "/galeria") continue;
       if (rota.startsWith("/galeria/")) {
         expect(videoSlugs.has(rota.replace("/galeria/", ""))).toBe(true);
+        continue;
+      }
+      if (rota.startsWith("/blog/")) {
+        expect(postSlugs.has(rota.replace("/blog/", ""))).toBe(true);
         continue;
       }
       const slug = rota.replace("/filhotes/", "");

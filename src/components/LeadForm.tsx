@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { LEAD_FORM_COPY } from "@/components/lead-form-copy";
 import { buttonVariants } from "@/components/ui/button";
 import { getFirstTouch, getLastTouch } from "@/lib/attribution";
 import { cn } from "@/lib/cn";
@@ -13,6 +14,7 @@ import { publicarTelefoneParaConversao } from "@/lib/enhanced-conversions";
 import { trackLeadFormSubmit } from "@/lib/events";
 import { getClickId } from "@/lib/gclid";
 import { confirmedLeadId } from "@/lib/lead-confirmation";
+import type { SiteLanguage } from "@/lib/site-language";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 type LeadFormContext = {
@@ -26,43 +28,46 @@ type LeadFormContext = {
 type Props = {
   context?: LeadFormContext;
   className?: string;
+  language?: SiteLanguage;
 };
 
 // Validação do formulário (LGPD + campos de qualificação)
-const schema = z.object({
-  nome: z.string().min(2, "Informe seu nome completo"),
+const buildSchema = (copy: (typeof LEAD_FORM_COPY)[SiteLanguage]) => z.object({
+  nome: z.string().min(2, copy.nameError),
   telefone: z
     .string()
-    .min(10, "Informe um WhatsApp válido com DDD")
-    .regex(/^\d{10,11}$/, "Use apenas números (DDD + telefone)"),
-  cidade: z.union([z.string().min(2, "Informe ao menos 2 caracteres"), z.literal("")]).optional(),
+    .min(10, copy.phoneError)
+    .regex(/^\d{10,11}$/, copy.digitsError),
+  cidade: z.union([z.string().min(2, copy.cityError), z.literal("")]).optional(),
   estado: z.union([
     z.enum(["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"]),
     z.literal(""),
   ]).optional(),
   sexo_preferido: z
     .enum(["macho", "femea", "tanto_faz"], {
-      error: "Selecione uma preferência",
+      error: copy.sexError,
     })
     .optional().or(z.literal("")).transform((value) => value || undefined),
   cor_preferida: z.string().optional(),
   prazo_aquisicao: z
     .enum(["imediato", "1_mes", "2_3_meses", "3_mais"], {
-      error: "Selecione um prazo",
+      error: copy.timeframeError,
     })
     .optional().or(z.literal("")).transform((value) => value || undefined),
   mensagem: z.string().optional(),
   gclid: z.string().optional(),
   consent_lgpd: z.literal(true, {
-    error: "É necessário aceitar a Política de Privacidade",
+    error: copy.consentError,
   }),
 });
 
-type FormValues = z.infer<typeof schema>;
-type FormInput = z.input<typeof schema>;
+type FormValues = z.infer<ReturnType<typeof buildSchema>>;
+type FormInput = z.input<ReturnType<typeof buildSchema>>;
 type SubmitStatus = "idle" | "success" | "error";
 
-export default function LeadForm({ context, className }: Props) {
+export default function LeadForm({ context, className, language = "pt-BR" }: Props) {
+  const copy = LEAD_FORM_COPY[language];
+  const schema = useMemo(() => buildSchema(copy), [copy]);
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -130,10 +135,7 @@ export default function LeadForm({ context, className }: Props) {
 
       if (!response.ok) {
         const payloadError = await response.json().catch(() => ({}));
-        const errorMsg =
-          payloadError?.error ||
-          "Não foi possível enviar agora. Verifique os dados ou tente novamente em instantes.";
-        throw new Error(errorMsg);
+        throw new Error(language !== "pt-BR" ? copy.retry : payloadError?.error || copy.retry);
       }
 
       // Este é o momento em que o lead existe de verdade — e por isso o único
@@ -153,9 +155,13 @@ export default function LeadForm({ context, className }: Props) {
       reset();
 
       setTimeout(() => {
-        const mensagemWhatsApp = `Olá! Acabei de preencher o formulário no site. Meu nome é *${data.nome}* e estou interessado(a) em conhecer as opções atuais.${
-          data.mensagem ? `\n\nMinhas observações: ${data.mensagem}` : ""
-        }`;
+        const initialMessage = {
+          "pt-BR": `Olá! Acabei de preencher o formulário no site. Meu nome é *${data.nome}* e estou interessado(a) em conhecer as opções atuais.`,
+          en: `Hello! I just submitted the form on your website. My name is *${data.nome}* and I would like to learn about your current options.`,
+          es: `¡Hola! Acabo de completar el formulario del sitio. Mi nombre es *${data.nome}* y quisiera conocer las opciones actuales.`,
+        };
+        const notesLabel = { "pt-BR": "Minhas observações", en: "My notes", es: "Mis comentarios" };
+        const mensagemWhatsApp = initialMessage[language] + (data.mensagem ? `\n\n${notesLabel[language]}: ${data.mensagem}` : "");
 
         const whatsappURL = buildWhatsAppLink({
           message: mensagemWhatsApp,
@@ -166,7 +172,7 @@ export default function LeadForm({ context, className }: Props) {
     } catch (error) {
       setStatus("error");
       setErrorMessage(
-        error instanceof Error ? error.message : "Erro inesperado. Recarregue a página e tente novamente."
+        language !== "pt-BR" ? copy.retry : error instanceof Error ? error.message : copy.unexpected
       );
     }
   };
@@ -191,7 +197,7 @@ export default function LeadForm({ context, className }: Props) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contato-nome" className="text-sm font-semibold text-[var(--text)]">
-            Nome completo *
+            {copy.name} *
           </label>
           <input
             id="contato-nome"
@@ -202,7 +208,7 @@ export default function LeadForm({ context, className }: Props) {
             aria-required="true"
             aria-describedby={errors.nome ? "erro-nome" : undefined}
             className="w-full rounded-xl border border-[var(--border)] bg-white/90 px-3 py-2 text-sm text-[var(--text)] shadow-sm placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]/40"
-            placeholder="Ex: Ana Souza"
+            placeholder={copy.nameExample}
           />
           {errors.nome && (
             <p id="erro-nome" className="text-sm text-rose-600" role="alert">
@@ -231,11 +237,11 @@ export default function LeadForm({ context, className }: Props) {
             aria-required="true"
             aria-describedby={errors.telefone ? "erro-telefone" : undefined}
             className="w-full rounded-xl border border-[var(--border)] bg-white/90 px-3 py-2 text-sm text-[var(--text)] shadow-sm placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]/40"
-            placeholder="DDD + número"
+            placeholder={copy.phoneExample}
             maxLength={11}
           />
           <p className="text-xs text-[var(--text-muted)]" aria-live="polite">
-            Somente números com DDD — ex: <span className="font-mono">11999887766</span>
+            {copy.phoneHint} <span className="font-mono">11999887766</span>
           </p>
           {errors.telefone && (
             <p id="erro-telefone" className="text-sm text-rose-600" role="alert">
@@ -249,7 +255,7 @@ export default function LeadForm({ context, className }: Props) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contato-cidade" className="text-sm font-semibold text-[var(--text)]">
-            Cidade (opcional)
+            {copy.city}
           </label>
           <input
             id="contato-cidade"
@@ -258,7 +264,7 @@ export default function LeadForm({ context, className }: Props) {
             {...register("cidade")}
             aria-invalid={errors.cidade ? "true" : "false"}
             className="w-full rounded-xl border border-[var(--border)] bg-white/90 px-3 py-2 text-sm text-[var(--text)] shadow-sm placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]/40"
-            placeholder="Sua cidade"
+            placeholder={copy.cityExample}
           />
           {errors.cidade && (
             <p className="text-sm text-rose-600" role="alert">
@@ -268,7 +274,7 @@ export default function LeadForm({ context, className }: Props) {
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contato-estado" className="text-sm font-semibold text-[var(--text)]">
-            Estado (opcional)
+            {copy.state}
           </label>
           <select
             id="contato-estado"
@@ -278,7 +284,7 @@ export default function LeadForm({ context, className }: Props) {
             className="w-full select-styled rounded-xl border border-[var(--border)] bg-white/90 px-3 py-2 text-sm text-[var(--text)] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]/40"
             defaultValue=""
           >
-            <option value="">Não informar</option>
+            <option value="">{copy.omit}</option>
             {["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"].map((uf) => (
               <option key={uf} value={uf}>{uf}</option>
             ))}
@@ -295,17 +301,17 @@ export default function LeadForm({ context, className }: Props) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contato-sexo" className="text-sm font-semibold text-[var(--text)]">
-            Sexo do filhote (opcional)
+            {copy.sex}
           </label>
           <select
             id="contato-sexo"
             {...register("sexo_preferido")}
             className="w-full select-styled rounded-xl border border-[var(--border)] bg-white/90 px-3 py-2 text-sm text-[var(--text)] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]/40"
           >
-            <option value="">Selecione...</option>
-            <option value="macho">Macho</option>
-            <option value="femea">Fêmea</option>
-            <option value="tanto_faz">Tanto faz</option>
+            <option value="">{copy.choose}</option>
+            <option value="macho">{copy.male}</option>
+            <option value="femea">{copy.female}</option>
+            <option value="tanto_faz">{copy.either}</option>
           </select>
           {errors.sexo_preferido && (
             <p className="text-sm text-rose-600" role="alert">
@@ -315,14 +321,14 @@ export default function LeadForm({ context, className }: Props) {
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contato-cor" className="text-sm font-semibold text-[var(--text)]">
-            Cor preferida (opcional)
+            {copy.color}
           </label>
           <input
             id="contato-cor"
             type="text"
             {...register("cor_preferida")}
             className="w-full rounded-xl border border-[var(--border)] bg-white/90 px-3 py-2 text-sm text-[var(--text)] shadow-sm placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]/40"
-            placeholder="Branco, creme, preto, laranja ou sem preferência"
+            placeholder={copy.colorExample}
           />
         </div>
       </div>
@@ -330,18 +336,18 @@ export default function LeadForm({ context, className }: Props) {
       {/* Prazo de aquisição */}
       <div className="flex flex-col gap-1.5">
         <label htmlFor="contato-prazo" className="text-sm font-semibold text-[var(--text)]">
-          Prazo para aquisição (opcional)
+          {copy.timeframe}
         </label>
         <select
           id="contato-prazo"
           {...register("prazo_aquisicao")}
           className="w-full select-styled rounded-xl border border-[var(--border)] bg-white/90 px-3 py-2 text-sm text-[var(--text)] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]/40"
         >
-          <option value="">Selecione...</option>
-          <option value="imediato">Imediato (até 15 dias)</option>
-          <option value="1_mes">Até 1 mês</option>
-          <option value="2_3_meses">2 a 3 meses</option>
-          <option value="3_mais">Mais de 3 meses</option>
+          <option value="">{copy.choose}</option>
+          <option value="imediato">{copy.soon}</option>
+          <option value="1_mes">{copy.oneMonth}</option>
+          <option value="2_3_meses">{copy.threeMonths}</option>
+          <option value="3_mais">{copy.later}</option>
         </select>
         {errors.prazo_aquisicao && (
           <p className="text-sm text-rose-600" role="alert">
@@ -353,14 +359,14 @@ export default function LeadForm({ context, className }: Props) {
       {/* Mensagem */}
       <div className="flex flex-col gap-1.5">
         <label htmlFor="contato-mensagem" className="text-sm font-semibold text-[var(--text)]">
-          Conte-nos mais (opcional)
+          {copy.details}
         </label>
         <textarea
           id="contato-mensagem"
           rows={4}
           {...register("mensagem")}
           className="w-full rounded-xl border border-[var(--border)] bg-white/90 px-3 py-2 text-sm text-[var(--text)] shadow-sm placeholder:text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]/40"
-          placeholder="Como será a rotina do filhote? Existe data ideal para a chegada?"
+          placeholder={copy.detailsExample}
           aria-describedby={errors.mensagem ? "erro-mensagem" : undefined}
         />
         {errors.mensagem && (
@@ -383,16 +389,17 @@ export default function LeadForm({ context, className }: Props) {
             className="mt-0.5 h-4 w-4 rounded border-[var(--border)] text-[var(--marca-texto)] focus:ring-2 focus:ring-[var(--brand)]/40"
           />
           <label htmlFor="contato-consent" className="text-xs leading-relaxed text-[var(--text-muted)]" id="consent-description">
-            Li e aceito a{" "}
+            {copy.consentStart}{" "}
             <a
               href="/politica-de-privacidade"
+              hrefLang="pt-BR"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--marca-texto)] underline hover:no-underline"
             >
-              Política de Privacidade
+              {copy.privacy}
             </a>{" "}
-            e autorizo o uso dos meus dados para contato sobre os filhotes. *
+            {copy.consentEnd} *
           </label>
         </div>
         {errors.consent_lgpd && (
@@ -405,11 +412,11 @@ export default function LeadForm({ context, className }: Props) {
       {/* Prova social + garantia de resposta (CRO: reduz ansiedade antes do clique) */}
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-xl bg-emerald-50 px-3 py-2">
         <span className="flex items-center gap-1 text-xs text-emerald-800">
-          <span aria-hidden="true">⚡</span> Atendimento humano todos os dias
+          <span aria-hidden="true">⚡</span> {copy.assistance}
         </span>
         <span className="hidden text-emerald-300 sm:inline" aria-hidden="true">·</span>
         <span className="flex items-center gap-1 text-xs text-emerald-800">
-          <span aria-hidden="true">🐾</span> Retirada ou entrega combinadas antes da reserva
+          <span aria-hidden="true">🐾</span> {copy.delivery}
         </span>
       </div>
 
@@ -443,24 +450,24 @@ export default function LeadForm({ context, className }: Props) {
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
             </svg>
           )}
-          {isSubmitting ? "Enviando..." : "Quero conhecer as opções atuais"}
+          {isSubmitting ? copy.sending : copy.submit}
         </button>
 
         <div className="text-xs text-[var(--text-muted)]" aria-live="polite">
           {status === "success" && (
             <p className="rounded-xl bg-emerald-50 px-3 py-2 text-emerald-900">
-              Tudo certo! Você será redirecionado ao WhatsApp em instantes para continuar a conversa.
+              {copy.success}
             </p>
           )}
           {status === "error" && errorMessage && (
             <p className="rounded-xl bg-rose-50 px-3 py-2 text-rose-600">
-              Ops, não conseguimos enviar. {errorMessage}
+              {copy.failure} {errorMessage}
             </p>
           )}
         </div>
 
         <p className="text-xs text-[var(--text-muted)]">
-          Seus dados são protegidos conforme a LGPD. Entraremos em contato preferencialmente pelo WhatsApp informado, sem spam.
+          {copy.data}
         </p>
       </div>
     </form>

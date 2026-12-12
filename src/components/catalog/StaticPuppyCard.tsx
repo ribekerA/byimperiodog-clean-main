@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 
 import { SimuladorDeParcelas } from "@/components/catalog/SimuladorDeParcelas";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { PixIcon } from "@/components/icons/PixIcon";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { HeartBurstButton } from "@/components/motion/HeartBurst";
@@ -170,6 +171,9 @@ export default function StaticPuppyCard({
           <div className="cartao-filhote-coracao">
             <HeartBurstButton puppyId={id} size={20} />
           </div>
+          {/* Selo dourado (11/12/2026, "mais tentador sem perder o luxo"):
+              só afirma o que a vitrine já garante, fotos reais do filhote. */}
+          <span className="cartao-filhote-selo-real" aria-hidden="true">Fotos reais</span>
         </div>
 
         <div className="cartao-filhote-painel">
@@ -179,6 +183,7 @@ export default function StaticPuppyCard({
               <span>{segundaLinha}</span>
             </Link>
           </h3>
+          {/* 12/12/2026: código é interno, só vai na mensagem do WhatsApp. */}
 
           {/* Os {" "} entre os spans nao sao enfeite: sem eles o textContent
               viraria "A partir deR$ 4.500no PIX" e o portao e2e de
@@ -194,11 +199,16 @@ export default function StaticPuppyCard({
           )}
           {price ? <SimuladorDeParcelas priceCents={price} className="cartao-filhote-parcelas" rotulo={name} /> : null}
 
+          {/* 12/12/2026: registro, consulta e hemograma saíram do cartão
+              (texto longo, a pedido da dona). Continuam na ficha do filhote. */}
+
           {/* CTA — sempre o mesmo: quem informa o que existe hoje e o atendimento */}
+          <div className="cartao-filhote-acoes-linha">
           <PawConfettiButton
             href={waLink}
             data-wa-placement={waPlacement}
             data-wa-puppy={slug}
+            data-wa-ref={[corLabel, sexLabel].filter(Boolean).join(" · ")}
             rel="noreferrer"
             target="_blank"
             wrapperClassName="cartao-filhote-acao-caixa"
@@ -212,11 +222,13 @@ export default function StaticPuppyCard({
                 (crítica de design de 17/11/2026). */}
             <span className="cartao-filhote-acao-texto">{perguntarPeloFilhote(corLabel, sexLabel)}</span>
           </PawConfettiButton>
+          <BotaoLigar formato="so-numero" local="puppy_card" className="cartao-filhote-ligar" />
+          </div>
 
           {/* Botão para abrir a ficha (fotos, vídeos, temperamento e valor), pedido
               pelo usuário em 26/11/2026: só a foto e o título levavam até ela. */}
           <Link href={`/filhotes/${slug}`} className="cartao-filhote-ver" aria-label={`Ver o filhote: ${name}`}>
-            Ver o filhote
+            Saiba mais
           </Link>
         </div>
       </article>

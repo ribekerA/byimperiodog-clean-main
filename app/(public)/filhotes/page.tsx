@@ -3,10 +3,13 @@ import Link from "next/link";
 
 import FaixaDePrecoDaVitrine from "@/components/catalog/FaixaDePrecoDaVitrine";
 import VitrineFilhotes from "@/components/catalog/VitrineFilhotes";
+import Festao from "@/components/common/Festao";
 import { SearchTopicDirectory } from "@/components/common/SearchTopicDirectory";
+import { CIDADES } from "@/content/cidades";
 import { puppiesPublicados } from "@/content/puppies-static";
 import { RESPOSTA_MACHO_VS_FEMEA } from "@/domain/pricing";
-import { buildItemListLD, buildBreadcrumbLD, buildCollectionPageLD } from "@/lib/structured-data";
+import { localizedAlternates } from "@/lib/site-language";
+import { buildItemListLD, buildBreadcrumbLD, buildCollectionPageLD, buildFaqPageLD } from "@/lib/structured-data";
 
 // Refeita a cada hora para a foto do topo trocar sozinha no Natal (VitrineTopo).
 export const revalidate = 3600;
@@ -51,7 +54,7 @@ export const metadata: Metadata = {
   // 226 caracteres: o Google cortava antes da entrega em todo o Brasil, que é
   // o que diferencia esta página para quem busca de fora de SP. Reescrita em 156.
   description: "Compare fotos e preços de filhotes Spitz Alemão Anão (Lulu da Pomerânia) por cor e sexo. Consulte opções atuais com a By Imperio Dog em Bragança Paulista.",
-  alternates: { canonical: "/filhotes" },
+  alternates: localizedAlternates("puppies", "pt-BR"),
   openGraph: {
     title:       "Filhotes de Spitz Alemão Anão (Lulu da Pomerânia) — By Imperio Dog",
     description: "Vitrine de filhotes com registro oficial, consulta veterinária e hemograma completo. Bragança Paulista, SP.",
@@ -82,9 +85,12 @@ export default function FilhotesPage() {
       <script id="ld-collection" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
       <script id="ld-item-list"  type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
       <script id="ld-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      {/* Dados estruturados (perguntas frequentes) das perguntas visíveis abaixo (10/12/2026), mesmo gerador da /faq-do-tutor. */}
+      <script id="ld-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqPageLD("/filhotes", CATALOG_FAQS)) }} />
 
       <VitrineFilhotes puppies={puppiesPublicados as any[]} faixaDePreco={<FaixaDePrecoDaVitrine />} />
 
+      <Festao />
       <div className="mx-auto max-w-6xl px-5 pb-12 pt-14 sm:px-8">
         <SearchTopicDirectory clusters={["compra", "escolha"]} currentPath="/filhotes" variante="lista" />
         <Link href="/guias" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-700 underline underline-offset-4">
@@ -102,13 +108,15 @@ export default function FilhotesPage() {
           id="catalog-estados-heading"
           className="mb-3 text-sm font-semibold tracking-tight text-zinc-900"
         >
-          Entrega e acompanhamento por estado
+          Entrega e acompanhamento por estado e cidade
         </h2>
         <ul className="flex flex-wrap gap-2">
           {[
             { href: "/filhotes/sao-paulo",      rotulo: "São Paulo (SP)" },
             { href: "/filhotes/minas-gerais",   rotulo: "Minas Gerais (MG)" },
             { href: "/filhotes/rio-de-janeiro", rotulo: "Rio de Janeiro (RJ)" },
+            // Cidades (10/12/2026), depois dos estados: content/cidades.ts.
+            ...CIDADES.map((c) => ({ href: `/filhotes/cidade/${c.slug}`, rotulo: `${c.nome} (${c.uf})` })),
           ].map((estado) => (
             <li key={estado.href}>
               <Link

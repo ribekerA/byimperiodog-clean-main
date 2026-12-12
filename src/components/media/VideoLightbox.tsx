@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -159,6 +160,7 @@ export function VideoLightbox({ videos, initialIndex, onClose }: VideoLightboxPr
             <WhatsAppIcon size={18} aria-hidden />
             Quero conhecer os filhotes
           </a>
+          <BotaoLigar formato="numero" local="gallery" className="rounded-full px-5 py-2.5 text-sm" />
           {video.detailUrl && (
             <Link
               href={video.detailUrl}

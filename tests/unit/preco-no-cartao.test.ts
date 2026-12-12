@@ -11,36 +11,35 @@ import {
   totalNoCartao,
 } from "@/domain/pricing";
 
-// Regra do cartão decidida em 25/11/2026: valor do PIX + taxa da maquininha,
-// por conta do cliente; nada "sem juros". Os números de referência são os do
-// simulador da maquininha: R$ 6.500 a receber em 12x → cobrar R$ 7.504,90,
-// 1x de R$ 625,50 e 11x de R$ 625,40.
+// Regra do cartão: valor do PIX + taxa da maquininha, por conta do cliente;
+// nada "sem juros". Desde 08/12/2026 as taxas são as públicas da Ton (Visa e
+// Master, R$ 10 a 30 mil/mês, recebimento na hora), 1x incluído: R$ 6.500 em 12x → R$ 7.382,16, 12x de R$ 615,18.
 describe("preço no cartão", () => {
-  it("12x bate com o simulador da maquininha", () => {
-    expect(totalNoCartao(650000, 1339)).toBe(750490);
-    expect(dividirEmParcelas(750490, 12)).toEqual({
+  it("12x bate com a taxa da Ton", () => {
+    expect(totalNoCartao(650000, 1195)).toBe(738216);
+    expect(dividirEmParcelas(738216, 12)).toEqual({
       parcelas: 12,
-      totalCents: 750490,
-      primeiraCents: 62550,
-      demaisCents: 62540,
+      totalCents: 738216,
+      primeiraCents: 61518,
+      demaisCents: 61518,
     });
     expect(dividirEmParcelas(650000, 12)).toMatchObject({ primeiraCents: 54174, demaisCents: 54166 });
   });
 
-  it("1x a 12x batem com o simulador da maquininha (R$ 6.500)", () => {
+  it("1x a 12x com as taxas da Ton (R$ 6.500)", () => {
     const simulador = [
-      "1x de R$ 6.781,42",
-      "2x (1x de R$ 3.480,78 e 1x de R$ 3.480,77)",
-      "3x (1x de R$ 2.334,53 e 2x de R$ 2.334,51)",
-      "4x de R$ 1.766,11",
-      "5x (1x de R$ 1.428,43 e 4x de R$ 1.428,41)",
-      "6x (1x de R$ 1.203,61 e 5x de R$ 1.203,56)",
-      "7x (1x de R$ 1.038,58 e 6x de R$ 1.038,55)",
-      "8x (1x de R$ 912,88 e 7x de R$ 912,81)",
-      "9x (1x de R$ 820,64 e 8x de R$ 820,61)",
-      "10x (1x de R$ 742,79 e 9x de R$ 742,77)",
-      "11x (1x de R$ 682,04 e 10x de R$ 681,94)",
-      "12x (1x de R$ 625,50 e 11x de R$ 625,40)",
+      "1x de R$ 6.704,48",
+      "2x de R$ 3.479,28",
+      "3x (1x de R$ 2.359,95 e 2x de R$ 2.359,94)",
+      "4x (1x de R$ 1.783,58 e 3x de R$ 1.783,55)",
+      "5x (1x de R$ 1.440,61 e 4x de R$ 1.440,60)",
+      "6x (1x de R$ 1.218,63 e 5x de R$ 1.218,59)",
+      "7x (1x de R$ 1.051,38 e 6x de R$ 1.051,37)",
+      "8x (1x de R$ 920,48 e 7x de R$ 920,47)",
+      "9x de R$ 818,66",
+      "10x (1x de R$ 737,23 e 9x de R$ 737,21)",
+      "11x (1x de R$ 670,60 e 10x de R$ 670,57)",
+      "12x de R$ 615,18",
     ];
     expect(opcoesNoCartao(650000).map(textoDasParcelas)).toEqual(simulador);
   });
@@ -48,7 +47,7 @@ describe("preço no cartão", () => {
   it("texto da fêmea no piso", () => {
     expect(textoNoCartao(PISO_FEMEA)).toBe("em até 12x no cartão");
     const doze = opcoesNoCartao(PISO_FEMEA).find((o) => o.parcelas === 12);
-    expect(doze && textoDasParcelas(doze)).toBe("12x (1x de R$ 625,50 e 11x de R$ 625,40)");
+    expect(doze && textoDasParcelas(doze)).toBe("12x de R$ 615,18");
   });
 
   it("parcela sem taxa cadastrada não é oferecida", () => {

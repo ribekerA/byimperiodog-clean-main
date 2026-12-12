@@ -64,7 +64,9 @@
     ".next/dev/types/**/*.ts",
     ".next-build/dev/types/**/*.ts",
     ".next-photos-preview/types/**/*.ts",
-    ".next-photos-preview/dev/types/**/*.ts"
+    ".next-photos-preview/dev/types/**/*.ts",
+    ".next-previa/types/**/*.ts",
+    ".next-previa/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

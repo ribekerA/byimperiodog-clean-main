@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import FaixaDePreco from "@/components/common/FaixaDePreco";
 import { RelatedPages } from "@/components/common/RelatedPages";
 import { buildArticleLD } from "@/lib/schema";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -11,7 +12,7 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://byimperiodog.com.
 const PAGE_URL = `${SITE_URL}/filhote-de-spitz-alemao`;
 
 export const metadata: Metadata = {
-  title: "Filhote de Spitz Alemão (Lulu da Pomerânia) — Escolha e Primeiros Cuidados",
+  title: "Filhote de Spitz Alemão (Lulu da Pomerânia): escolha e cuidados",
   description:
     // 192 caracteres, e sem o sinônimo pelo qual a raça é mais pesquisada.
     // Reescrita em 155, agora com "Lulu da Pomerânia".
@@ -176,6 +177,8 @@ export default function FilhoteDeSpitzPage() {
           )}
         </div>
       </section>
+
+      <FaixaDePreco />
 
       <RelatedPages links={[
         { label: "Spitz Alemão Anão (Lulu da Pomerânia) — Raça Completa", href: "/spitz-alemao",              desc: "Tudo sobre a raça antes de decidir" },

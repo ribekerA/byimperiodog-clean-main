@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { RelatedPages } from "@/components/common/RelatedPages";
 import GoogleReviewsSection from "@/components/reviews/GoogleReviewsSection";
-import { googleReviews, googleReviewSnapshot } from "@/content/google-reviews";
-import { BRAND, FOUNDING_YEAR } from "@/domain/config";
+import { googleReviews } from "@/content/google-reviews";
+import { BRAND, FOUNDING_YEAR, SPITZ_DESDE } from "@/domain/config";
 import { REGRA_DE_ENTREGA } from "@/domain/public-truth";
 import { buildArticleLD } from "@/lib/schema";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: [OG_DEFAULT_IMAGE],
     title: "Canil Spitz Alemão Anão (Lulu da Pomerânia) — Interior de SP | By Imperio Dog",
-    description: `Atendimento especializado em Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, no interior de SP, desde ${FOUNDING_YEAR}.`,
+    description: `Atendimento especializado em Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, no interior de SP, desde ${SPITZ_DESDE}.`,
     type: "website",
   },
 };
@@ -31,7 +32,7 @@ const FAQS = [
   {
     question: "Qual o melhor canil de Spitz Alemão Anão (Lulu da Pomerânia) no interior de SP?",
     answer:
-      `Não existe um ranking oficial de canis. O que dá para verificar é o que cada criador entrega: registro oficial, consulta veterinária, exames laboratoriais, carteira de vacinação assinada pelo médico-veterinário e contrato. A By Imperio Dog fica em Bragança Paulista, cria Spitz Alemão Anão (Lulu da Pomerânia) desde ${FOUNDING_YEAR} e entrega todos esses itens. Peça a mesma lista a qualquer criador antes de decidir.`,
+      `Não existe um ranking oficial de canis. O que dá para verificar é o que cada criador entrega: registro oficial, consulta veterinária, exames laboratoriais, carteira de vacinação assinada pelo médico-veterinário e contrato. A By Imperio Dog fica em Bragança Paulista, cria Spitz Alemão Anão (Lulu da Pomerânia) desde ${SPITZ_DESDE} e entrega todos esses itens. Peça a mesma lista a qualquer criador antes de decidir.`,
   },
   {
     question: "Como funciona a retirada ou a entrega?",
@@ -93,7 +94,7 @@ export default function CanilInteriorSPPage() {
           Canil Spitz Alemão Anão (Lulu da Pomerânia) no Interior de SP — By Imperio Dog
         </h1>
         <p className="text-base text-zinc-600 sm:text-lg">
-          Se você mora no interior de São Paulo e procura um criador responsável de Spitz Alemão Anão (Lulu da Pomerânia), a By Imperio Dog fica em Bragança Paulista e cria a raça desde {FOUNDING_YEAR}.
+          Se você mora no interior de São Paulo e procura um criador responsável de Spitz Alemão Anão (Lulu da Pomerânia), a By Imperio Dog fica em Bragança Paulista e cria a raça desde {SPITZ_DESDE}.
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
           <Link href="/filhotes" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-emerald-600 px-6 text-sm font-semibold text-white shadow hover:bg-emerald-700">
@@ -104,19 +105,20 @@ export default function CanilInteriorSPPage() {
               Falar com a Karen no WhatsApp
             </a>
           )}
+          <BotaoLigar formato="numero" local="canil_interior_topo" className="min-h-[48px] rounded-full px-6 text-sm" />
         </div>
       </header>
 
       <section aria-labelledby="quem-somos-isp-heading" className="space-y-4">
         <h2 id="quem-somos-isp-heading" className="text-2xl font-bold text-zinc-900">Quem somos</h2>
         <p className="text-base leading-relaxed text-zinc-700">
-          A By Imperio Dog é o canil da criadora Karen Cristina, em Bragança Paulista, no interior de SP. Desde {FOUNDING_YEAR} ela trabalha com uma única raça, o Spitz Alemão Anão (Lulu da Pomerânia). O canil tem registro na CBKC, nº {BRAND.registroCbkc}. Enquanto estão com a Karen, os filhotes de Spitz Alemão Anão (Lulu da Pomerânia) vivem dentro de casa, junto da família.
+          A By Imperio Dog é o canil da criadora Karen Cristina, em Bragança Paulista, no interior de SP. Desde {SPITZ_DESDE} ela trabalha com uma única raça, o Spitz Alemão Anão (Lulu da Pomerânia). O canil tem registro na CBKC, nº {BRAND.registroCbkc}. Enquanto estão com a Karen, os filhotes de Spitz Alemão Anão (Lulu da Pomerânia) vivem dentro de casa, junto da família.
         </p>
       </section>
 
       <section aria-labelledby="recebe-isp-heading" className="space-y-4">
         <h2 id="recebe-isp-heading" className="text-2xl font-bold text-zinc-900">O que você recebe com o seu Lulu da Pomerânia</h2>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 sb-sm2">
           {O_QUE_VOCE_RECEBE.map((item) => (
             <li key={item} className="flex items-start gap-3 rounded-2xl border border-zinc-200 bg-white p-4 text-sm text-zinc-700 shadow-sm">
               <span aria-hidden className="mt-0.5 text-emerald-600">✓</span>
@@ -128,7 +130,7 @@ export default function CanilInteriorSPPage() {
 
       <section aria-labelledby="avaliacoes-isp-heading" className="space-y-6">
         <h2 id="avaliacoes-isp-heading" className="text-2xl font-bold text-zinc-900">O que dizem as famílias</h2>
-        <p className="text-sm text-zinc-500">Nota e total conferidos no Google em {googleReviewSnapshot.checkedAtLabel}.</p>
+        <p className="text-sm text-zinc-500">Nota e total do nosso Perfil da Empresa no Google, atualizados todo dia.</p>
         <div className="grid gap-6 lg:grid-cols-[1fr_18rem] lg:items-start">
           <ul className="space-y-4">
             {TRECHOS.map((r) => (

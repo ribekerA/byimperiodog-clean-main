@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import BlogPuppyBanner from "@/components/blog/BlogPuppyBanner";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { RelatedPages } from "@/components/common/RelatedPages";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { guides, getGuideBySlug } from "@/content/guides";
@@ -87,18 +88,9 @@ export default async function GuidePage(props: Props) {
           </h1>
           <p className="mt-4 text-lg text-zinc-600 leading-relaxed">{guide.excerpt}</p>
           <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-zinc-500">
-            <time dateTime={guide.updatedAt ?? guide.publishedAt}>
-              Atualizado em{" "}
-              {new Date(guide.updatedAt ?? guide.publishedAt).toLocaleDateString("pt-BR", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </time>
-            <span aria-hidden="true">·</span>
             <span>{guide.readingMinutes} min de leitura</span>
             <span aria-hidden="true">·</span>
-            <span>By Imperio Dog</span>
+            <span>By Imperio Dog · <em>Sementinhas de Amor</em></span>
           </div>
         </header>
         </div>
@@ -149,6 +141,7 @@ export default async function GuidePage(props: Props) {
               <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
               Vamos conversar sobre o seu novo amor
             </a>
+            <BotaoLigar formato="numero" local="guia" className="min-h-[52px] rounded-xl px-7 text-base" />
             <Link
               href="/filhotes"
               className="inline-flex min-h-[52px] items-center gap-2 rounded-xl border-2 border-white/20 px-7 text-base font-semibold text-white transition hover:border-white/60"

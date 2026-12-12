@@ -17,13 +17,13 @@ import Link from "next/link";
 import { type ComponentProps, useRef, useState } from "react";
 
 import AvisoDeNinhada from "@/components/catalog/AvisoDeNinhada";
+import FotosDosFilhotesDaCor from "@/components/catalog/FotosDosFilhotesDaCor";
 import StaticPuppyCard from "@/components/catalog/StaticPuppyCard";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { PawConfettiButton } from "@/components/motion/PawConfetti";
-import { FOUNDING_YEAR } from "@/domain/config";
-import { temPedigreeCbkc } from "@/domain/pedigree";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
-import { COLOR_SEO, CORES_EXIBIDAS, type CatalogItem, type ColorSeo, formatPrice } from "@/lib/catalog-utils";
+import { COLOR_SEO, CORES_EXIBIDAS, type CatalogItem, type ColorSeo } from "@/lib/catalog-utils";
 
 // ─── Temas por cor ────────────────────────────────────────────────────────────
 
@@ -49,7 +49,7 @@ const THEMES = {
     badge:        "Branco x creme claro",
     badgeCss:     "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]",
     swatchCss:    "bg-white ring-zinc-300",
-    heroImg:      "/filhotes/branco/branco-femea-jardim-01.jpg",
+    heroImg:      "/images/cores/lulu-branco.webp",
   },
   creme: {
     heroGradient: "bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-50",
@@ -63,7 +63,7 @@ const THEMES = {
     badge:        "✨ Pelagem cor de marfim",
     badgeCss:     "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]",
     swatchCss:    "bg-[#f5e6c8] ring-amber-300",
-    heroImg:      "/filhotes/creme/creme-femea-01.jpg",
+    heroImg:      "/images/cores/lulu-creme.webp",
   },
   laranja: {
     heroGradient: "bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-50",
@@ -80,7 +80,7 @@ const THEMES = {
     // A entrada da página usa a mesma fêmea de laço rosa mostrada na capa da
     // vitrine de cores. A fêmea de laço vermelho permanece abaixo, identificada
     // como outra filhote e com a sua própria galeria.
-    heroImg:      "/filhotes/laranja/laranja-femea-01.jpg",
+    heroImg:      "/images/cores/lulu-laranja.webp",
   },
   particolor: {
     heroGradient: "bg-gradient-to-br from-white via-zinc-50 to-zinc-100",
@@ -96,7 +96,7 @@ const THEMES = {
     // A amostra é bicolor de propósito: uma cor chapada não representa uma
     // pelagem que é, por definição, branca com manchas.
     swatchCss:    "bg-gradient-to-br from-white via-white to-amber-500 ring-amber-300",
-    heroImg:      "/filhotes/particolor/particolor-chocolate-macho-20261120-01.jpg",
+    heroImg:      "/images/cores/lulu-particolor.webp",
   },
   preto: {
     heroGradient: "bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800",
@@ -113,7 +113,7 @@ const THEMES = {
     badge:        "🖤 Pelagem preta uniforme",
     badgeCss:     "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]",
     swatchCss:    "bg-zinc-900 ring-zinc-600",
-    heroImg:      "/filhotes/preto/preto-filhote-flores-01.jpg",
+    heroImg:      "/images/cores/lulu-preto.webp",
   },
   // Macho ChocoTan: fotos reais cadastradas em 20/11/2026.
   chocolate: {
@@ -128,7 +128,7 @@ const THEMES = {
     badge:        "🤎 Chocolate e marcações ChocoTan",
     badgeCss:     "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]",
     swatchCss:    "bg-amber-900 ring-amber-700",
-    heroImg:      "/filhotes/chocolate/chocotan-macho-20261120-01.jpg",
+    heroImg:      "/images/cores/lulu-chocolate.webp",
   },
   merle: {
     heroGradient: "bg-gradient-to-br from-slate-200 via-slate-100 to-zinc-50",
@@ -142,7 +142,7 @@ const THEMES = {
     badge:        "🎨 Pelagem com manchas marmorizadas",
     badgeCss:     "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]",
     swatchCss:    "bg-gradient-to-br from-slate-300 via-slate-500 to-slate-900 ring-slate-400",
-    heroImg:      "/filhotes/merle/merle-femea-20261120-01.jpg",
+    heroImg:      "/images/cores/lulu-merle.webp",
   },
   "wolf-sable": {
     heroGradient: "bg-gradient-to-br from-zinc-300 via-zinc-100/80 to-zinc-50",
@@ -164,7 +164,18 @@ type ColorKey = keyof typeof THEMES;
 
 // Cores cujo hero é uma ilustração. A entrada aqui é o que faz a página avisar
 // que não é foto: legenda visível, alt próprio e sem o "Fotos reais" do resumo.
-const ILUSTRACAO_DA_COR: Readonly<Record<string, { alt: string }>> = {};
+// Capas das páginas de cor (11/12/2026): imagem ilustrativa da pelagem, feita
+// com IA, no mesmo cenário para todas as cores. As fotos reais ficam na vitrine
+// logo abaixo, e a legenda avisa que a capa é ilustração.
+const ILUSTRACAO_DA_COR: Readonly<Record<string, { alt: string }>> = {
+  branco: { alt: "Ilustração de filhote de Spitz Alemão Anão (Lulu da Pomerânia) branco sentado numa manta marfim" },
+  creme: { alt: "Ilustração de filhote de Spitz Alemão Anão (Lulu da Pomerânia) creme sentado numa manta marfim" },
+  laranja: { alt: "Ilustração de filhote de Spitz Alemão Anão (Lulu da Pomerânia) laranja sentado numa manta marfim" },
+  particolor: { alt: "Ilustração de filhote de Spitz Alemão Anão (Lulu da Pomerânia) particolor, branco com manchas chocolate" },
+  preto: { alt: "Ilustração de filhote de Spitz Alemão Anão (Lulu da Pomerânia) preto sentado numa manta marfim" },
+  chocolate: { alt: "Ilustração de filhote de Spitz Alemão Anão (Lulu da Pomerânia) chocolate sentado numa manta marfim" },
+  merle: { alt: "Ilustração de filhote de Spitz Alemão Anão (Lulu da Pomerânia) azul merle de olhos azuis" },
+};
 
 // ─── Temperamento da raça ─────────────────────────────────────────────────────
 
@@ -328,9 +339,6 @@ interface Props {
 export default function ColorPageContent({ color, seo, puppies, waLink }: Props) {
   const theme    = THEMES[color as ColorKey] ?? THEMES.creme;
   const ilustracao = ILUSTRACAO_DA_COR[color];
-  // Merle não sai com pedigree CBKC: nada de "Registro oficial" (o Chocolate sai).
-  const comPedigree = temPedigreeCbkc(color);
-  const reduced  = useReducedMotion();
   const { heroDark } = theme;
   const trackedWaLink = useWhatsAppLink(waLink);
 
@@ -342,13 +350,6 @@ export default function ColorPageContent({ color, seo, puppies, waLink }: Props)
   // página anunciava um número que já não existia. A página de cor mostra as
   // fotos reais daquela cor; quem confirma o que existe hoje é o atendimento.
   // (26/08/2026)
-  const allPrices = puppies.map(
-    (p) =>
-      ((p as Record<string, unknown>).priceCents as number) ??
-      ((p as Record<string, unknown>).price_cents as number) ??
-      0
-  ).filter(Boolean);
-  const priceMin = allPrices.length > 0 ? Math.min(...allPrices) : 0;
   return (
     <>
       {/* ── 1. HERO ───────────────────────────────────────────────────────────── */}
@@ -388,7 +389,7 @@ export default function ColorPageContent({ color, seo, puppies, waLink }: Props)
                 <span key={href} className="flex items-center gap-1.5">
                   <Link
                     href={href}
-                    className={`transition hover:underline ${heroDark ? "text-zinc-400 hover:text-zinc-200" : "text-zinc-500 hover:text-zinc-700"}`}
+                    className={`inline-flex min-h-6 items-center transition hover:underline ${heroDark ? "text-zinc-400 hover:text-zinc-200" : "text-zinc-500 hover:text-zinc-700"}`}
                   >
                     {label}
                   </Link>
@@ -439,43 +440,13 @@ export default function ColorPageContent({ color, seo, puppies, waLink }: Props)
                 />
               </div>
 
-              {/* Floating "incluso" badge */}
-              <motion.div
-                className={`absolute bottom-3 left-3 sm:-bottom-5 sm:-left-8 rounded-2xl px-4 py-3 shadow-xl backdrop-blur-md ring-1 ${
-                  heroDark ? "bg-zinc-900/90 ring-white/10" : "bg-white/95 ring-zinc-900/5"
-                }`}
-                animate={reduced ? {} : { y: [0, -10, 0] }}
-                transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
-              >
-                <p className={`text-[10px] font-bold uppercase tracking-wider ${heroDark ? "text-zinc-400" : "text-zinc-500"}`}>
-                  Incluso
-                </p>
-                <p className={`mt-0.5 font-bold ${heroDark ? "text-white" : "text-zinc-900"}`}>
-                  {comPedigree ? "Registro oficial" : "Consulta veterinária"}
-                </p>
-                <p className={`text-xs ${heroDark ? "text-zinc-400" : "text-zinc-500"}`}>
-                  + Mentoria pós-venda
-                </p>
-              </motion.div>
+              {/* 11/12/2026: o selo "Incluso" saiu. O topo da cor é só
+                  demonstrativo da pelagem; preço e compra ficam só nos
+                  filhotes reais da vitrine logo abaixo. */}
 
-              {/* Floating "Desde {FOUNDING_YEAR}" badge */}
-              <motion.div
-                className={`absolute right-3 top-3 sm:-right-8 sm:top-8 rounded-2xl px-3 py-2.5 shadow-xl backdrop-blur-md ring-1 ${
-                  heroDark ? "bg-zinc-900/90 ring-white/10" : "bg-white/95 ring-zinc-900/5"
-                }`}
-                animate={reduced ? {} : { y: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut", delay: 0.6 }}
-              >
-                <p className={`text-[10px] font-bold uppercase tracking-wider ${heroDark ? "text-zinc-400" : "text-zinc-500"}`}>
-                  By Imperio Dog
-                </p>
-                <p className={`mt-0.5 font-bold text-emerald-600`}>
-                  Desde {FOUNDING_YEAR}
-                </p>
-                <p className={`text-xs ${heroDark ? "text-zinc-400" : "text-zinc-500"}`}>
-                  especialistas na raça
-                </p>
-              </motion.div>
+              {/* 12/12/2026: o selo "Desde 2013 / especialistas na raça" saiu
+                  de cima da ilustração, a pedido da dona: a página de cor é só
+                  explicativa da pelagem. */}
 
               {/* Fora do card da imagem para não ficar atrás do selo "Incluso".
                   A partir de sm o selo sai do card pela esquerda e passa por
@@ -503,70 +474,19 @@ export default function ColorPageContent({ color, seo, puppies, waLink }: Props)
               {seo.intro}
             </p>
 
-            {/* Stats pill row */}
-            <div
-              className={`flex flex-wrap items-center gap-5 rounded-2xl px-5 py-4 backdrop-blur-sm ring-1 ${
+            {/* 11/12/2026: sem preço e sem botões de compra no topo. A
+                ilustração mostra a cor; quem quer comprar desce para os
+                filhotes reais, que têm preço e WhatsApp em cada cartão. */}
+            <a
+              href="#puppies-heading"
+              className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border px-6 text-sm font-semibold transition hover:scale-[1.02] sm:w-auto ${
                 heroDark
-                  ? "bg-white/10 ring-white/10"
-                  : "bg-white/70 ring-zinc-900/5"
+                  ? "border-zinc-600 text-zinc-200 hover:border-zinc-400 hover:bg-white/5 hover:text-white"
+                  : "border-zinc-200 text-zinc-700 hover:border-zinc-400 hover:text-zinc-900"
               }`}
             >
-              {[
-                priceMin > 0
-                  ? { value: formatPrice(priceMin), label: "" }
-                  : null,
-                // Numa cor que só tem ilustração, "Fotos reais" seria falso.
-                ilustracao ? null : { value: "Fotos reais", label: "de cada filhote" },
-                comPedigree ? { value: "Registro oficial", label: "incluso" } : null,
-                { value: "Mentoria", label: "pós-venda" },
-              ]
-                .filter(Boolean)
-                .map((item) => (
-                  <div key={item!.label} className="text-center min-w-[72px]">
-                    <p
-                      className={`text-lg font-extrabold leading-tight tabular-nums ${
-                        heroDark ? "text-white" : "text-zinc-900"
-                      }`}
-                    >
-                      {item!.value}
-                    </p>
-                    {item!.label && (
-                      <p
-                        className={`mt-0.5 text-xs ${
-                          heroDark ? "text-zinc-400" : "text-zinc-500"
-                        }`}
-                      >
-                        {item!.label}
-                      </p>
-                    )}
-                  </div>
-                ))}
-            </div>
-
-            {/* CTAs */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <PawConfettiButton
-                href={trackedWaLink}
-                rel="noreferrer"
-                target="_blank"
-                className="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-emerald-600 px-7 text-base font-bold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-500 hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
-                emojis="mixed"
-                count={14}
-              >
-                <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
-                Consultar opções atuais
-              </PawConfettiButton>
-              <Link
-                href="/filhotes"
-                className={`flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full border px-6 text-sm font-semibold transition hover:scale-[1.02] sm:w-auto ${
-                  heroDark
-                    ? "border-zinc-600 text-zinc-300 hover:border-zinc-400 hover:bg-white/5 hover:text-white"
-                    : "border-zinc-200 text-zinc-600 hover:border-zinc-400 hover:text-zinc-900"
-                }`}
-              >
-                Ver todos os filhotes →
-              </Link>
-            </div>
+              Ver os filhotes reais desta cor ↓
+            </a>
           </div>
         </div>
       </section>
@@ -621,6 +541,9 @@ export default function ColorPageContent({ color, seo, puppies, waLink }: Props)
                   />
                 </li>
               ))}
+              {/* 12/12/2026: no lugar do cartão "Não encontrou o seu?", todas
+                  as fotos reais dos filhotes desta cor já abertas. */}
+              <FotosDosFilhotesDaCor filhotes={puppies} cor={seo.h1} />
             </ul>
           ) : (
             <motion.div
@@ -640,17 +563,20 @@ export default function ColorPageContent({ color, seo, puppies, waLink }: Props)
               <p className="mt-2 text-sm text-zinc-500">
                 Fale com a equipe pelo WhatsApp para conhecer as opções atuais no atendimento.
               </p>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <PawConfettiButton
                 href={trackedWaLink}
                 rel="noreferrer"
                 target="_blank"
-                className="mx-auto mt-7 flex min-h-[52px] w-fit items-center gap-2.5 rounded-full bg-emerald-600 px-7 text-sm font-bold text-white shadow-lg transition hover:bg-emerald-500 hover:scale-[1.02]"
+                className="flex min-h-[52px] w-fit items-center gap-2.5 rounded-full bg-emerald-600 px-7 text-sm font-bold text-white shadow-lg transition hover:bg-emerald-500 hover:scale-[1.02]"
                 emojis="paw"
                 count={10}
               >
                 <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
                 Falar pelo WhatsApp
               </PawConfettiButton>
+              <BotaoLigar formato="numero" local="cor_vazio" className="min-h-[52px] rounded-full px-7 text-sm" />
+              </div>
             </motion.div>
           )}
         </div>
@@ -795,6 +721,7 @@ export default function ColorPageContent({ color, seo, puppies, waLink }: Props)
                 <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
                 Falar com a equipe agora
               </PawConfettiButton>
+              <BotaoLigar formato="numero" local="cor_fim" className="min-h-[56px] rounded-full px-8 text-base" />
               <Link
                 href="/filhotes"
                 className="flex min-h-[56px] items-center rounded-full border-2 border-white/40 px-7 text-sm font-semibold text-white transition hover:bg-white/10 hover:scale-[1.02]"

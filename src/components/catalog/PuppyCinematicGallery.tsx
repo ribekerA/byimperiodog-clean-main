@@ -271,7 +271,7 @@ export default function PuppyCinematicGallery({
         // `object-cover` cortava cabeca e patas e sobrava so uma faixa do meio.
         // O quadro quadrado reduz a altura no celular; object-contain mantém
         // a foto inteira, sem cortar cabeça ou patas.
-        className="group relative aspect-square overflow-hidden rounded-2xl bg-zinc-900 shadow-xl ring-1 ring-zinc-900/10"
+        className="galeria-filhote group relative aspect-square overflow-hidden rounded-2xl bg-zinc-900 shadow-xl ring-1 ring-zinc-900/10"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >

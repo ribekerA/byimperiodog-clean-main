@@ -207,10 +207,10 @@ export const COLOR_SEO: Record<string, ColorSeo> = {
   particolor: {
     seoTitle: "Spitz Alemão Anão (Lulu da Pomerânia) Particolor — Filhotes",
     metaDescription:
-      "Filhotes de Spitz Alemão Anão Particolor (Lulu da Pomerânia) em Bragança Paulista, SP. Pelagem branca com manchas definidas. Consulte opções e valores individuais.",
+      "Lulu da Pomerânia manchadinho (Spitz Alemão Anão Particolor) em Bragança Paulista, SP. Pelagem branca com manchas definidas. Consulte opções e valores.",
     h1: "Spitz Alemão Anão (Lulu da Pomerânia) Particolor",
     intro:
-      `O Particolor é o Spitz Alemão Anão — o Lulu da Pomerânia — de pelagem branca com manchas bem definidas de outra cor, distribuídas pela cabeça, orelhas e dorso. Conheça nesta página o Macho Particolor Chocolate e sua galeria com 8 fotos reais. O valor depende de cada filhote e da oferta atual; consulte as opções no atendimento.`,
+      `O Particolor é o Spitz Alemão Anão — o Lulu da Pomerânia — de pelagem branca com manchas bem definidas de outra cor, distribuídas pela cabeça, orelhas e dorso. É o Lulu que muita gente chama de manchadinho, malhado ou bicolor. Conheça nesta página o Macho Particolor Chocolate e sua galeria com 8 fotos reais. O valor depende de cada filhote e da oferta atual; consulte as opções no atendimento.`,
     characteristics: [
       "Base branca com manchas definidas de outra cor — o desenho é único em cada filhote",
       "Coloração reconhecida pelo padrão FCI nº 97 da raça",
@@ -228,6 +228,11 @@ export const COLOR_SEO: Record<string, ColorSeo> = {
         question: "O que é um Spitz Particolor?",
         answer:
           "Particolor descreve a pelagem de base branca com manchas de outra cor bem delimitadas, e não uma mistura gradual de tons. O desenho das manchas muda de filhote para filhote — dois particolores da mesma ninhada nunca têm a mesma distribuição.",
+      },
+      {
+        question: "Lulu da Pomerânia manchadinho é o mesmo que Particolor?",
+        answer:
+          "Sim. Manchadinho, malhado e bicolor são os nomes populares do Particolor: a pelagem de base branca com manchas de outra cor bem definidas. O nome oficial da cor no padrão da raça é particolor.",
       },
       {
         question: "O Particolor é aceito pelo padrão da raça?",
@@ -322,10 +327,10 @@ export const COLOR_SEO: Record<string, ColorSeo> = {
   merle: {
     seoTitle: "Spitz Alemão Anão (Lulu da Pomerânia) Merle — Filhotes",
     metaDescription:
-      "Lulu da Pomerânia Merle (Spitz Alemão Anão merle) em Bragança Paulista, SP. Cor fora do padrão FCI: sem pedigree CBKC. Veja cuidados e consulte filhotes.",
+      "Lulu da Pomerânia Merle, o mesclado (Spitz Alemão Anão merle), em Bragança Paulista, SP. Cor fora do padrão FCI: sem pedigree CBKC. Consulte filhotes.",
     h1: "Spitz Alemão Anão (Lulu da Pomerânia) Merle",
     intro:
-      "O Merle é o Spitz Alemão Anão — o Lulu da Pomerânia — de pelagem com manchas marmorizadas. A cor não consta do padrão FCI nº 97, que a CBKC segue, então o Lulu da Pomerânia Merle não sai com pedigree da CBKC. A documentação de cada filhote é informada no atendimento e escrita no contrato, e o valor depende de cada filhote e da oferta atual.",
+      "O Merle é o Spitz Alemão Anão — o Lulu da Pomerânia — de pelagem com manchas marmorizadas, que muita gente chama de mesclado ou mescladinho. A cor não consta do padrão FCI nº 97, que a CBKC segue, então o Lulu da Pomerânia Merle não sai com pedigree da CBKC. A documentação de cada filhote é informada no atendimento e escrita no contrato, e o valor depende de cada filhote e da oferta atual.",
     characteristics: [
       "Pelagem com manchas marmorizadas — o desenho é único em cada filhote",
       "Cor fora do padrão FCI nº 97: não sai com pedigree da CBKC",
@@ -342,6 +347,11 @@ export const COLOR_SEO: Record<string, ColorSeo> = {
         question: "O que é um Lulu da Pomerânia Merle?",
         answer:
           "Merle é um padrão de pelagem com manchas marmorizadas, irregulares, sobre um tom mais claro. Ele vem de um gene que dilui parte da cor de base, e o desenho muda de filhote para filhote.",
+      },
+      {
+        question: "Lulu da Pomerânia mesclado é o mesmo que Merle?",
+        answer:
+          "Sim. Mesclado ou mescladinho é como muita gente chama o Merle: a pelagem com manchas marmorizadas, irregulares, sobre um tom mais claro. Não confunda com o manchadinho, que é o Particolor, de base branca com manchas bem definidas.",
       },
       {
         question: "O Lulu da Pomerânia Merle tem pedigree?",

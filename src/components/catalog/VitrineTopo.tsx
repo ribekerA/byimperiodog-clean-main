@@ -1,7 +1,16 @@
 import { ShieldCheck } from "lucide-react";
 import Image from "next/image";
 
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { faseDoNatal } from "@/lib/temporada";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+
+const LINK_WHATSAPP_TOPO = buildWhatsAppLink({
+  message: "Olá! Estou na página de filhotes de Spitz Alemão Anão (Lulu da Pomerânia) e quero receber fotos e vídeos dos disponíveis.",
+  utmSource: "site",
+  utmMedium: "filhotes_topo",
+  utmCampaign: "vitrine_cta",
+});
 
 // Topo de /filhotes, no desenho aprovado em 06/11/2026: foto, título e cápsula.
 // O que vem abaixo dele está em VitrineFilhotes.
@@ -58,6 +67,15 @@ export default function VitrineTopo() {
               Canil com procedência <span className="vt-quebra">e suporte especializado</span>
             </span>
           </p>
+          {/* Só no computador (11/12/2026): no celular o topo é baixo e a bolha
+              do WhatsApp já fica fixa na tela. */}
+          <div className="vt-botoes">
+            <a href="#vitrine" className="vt-botao-ver">Ver filhotes disponíveis</a>
+            <a href={LINK_WHATSAPP_TOPO} target="_blank" rel="noopener noreferrer" className="vt-botao-wa">
+              <WhatsAppIcon size={20} aria-hidden="true" />
+              Pedir fotos e vídeos
+            </a>
+          </div>
         </div>
       </div>
     </div>

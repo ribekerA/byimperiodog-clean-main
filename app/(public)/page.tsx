@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import BlogCard from "@/components/blog/BlogCard";
 import Festao from "@/components/common/Festao";
 import { PixIcon } from "@/components/icons/PixIcon";
 import ColorGallery from "@/components/sections/ColorGallery";
@@ -11,20 +12,20 @@ import {
   ClientOnlyTestimonials,
 } from "@/components/sections/HomeClientOnly";
 import HomeFAQ from "@/components/sections/HomeFAQ";
+import HomeHeroImages from "@/components/sections/HomeHeroImages";
 import NinhadaAlert from "@/components/sections/NinhadaAlert";
 import PriceTransparency from "@/components/sections/PriceTransparency";
 import TextTestimonials from "@/components/sections/TextTestimonials";
 import { HOME_FAQ_ITEMS } from "@/content/home-faq-items";
 import { puppiesPublicados } from "@/content/puppies-static";
-import { BRAND, FOUNDING_YEAR } from "@/domain/config";
+import { BRAND, FOUNDING_YEAR, SPITZ_DESDE } from "@/domain/config";
 import { PISOS_POR_SEXO, formatarPreco, partesDoPrecoNoPix, pisoPorSexo } from "@/domain/pricing";
 import { REGRA_DE_ENTREGA } from "@/domain/public-truth";
+import { getAllPosts } from "@/lib/content";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
+import { localizedAlternates } from "@/lib/site-language";
 import { buildFaqPageLD } from "@/lib/structured-data";
-import { faseDoNatal } from "@/lib/temporada";
 
-// A página continua estática; é refeita a cada hora só para a foto do topo
-// trocar de prioridade sozinha na entrada e na saída do Natal (ver o hero).
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
@@ -35,7 +36,10 @@ export const metadata: Metadata = {
   // não geravam clique, porque o nome não estava no título do resultado.
   // Escrever a marca aqui não duplica nada, justamente porque o template não
   // se aplica a esta página.
-  title: { absolute: BRAND.fullName },
+  // 12/12/2026: a palavra buscada vem primeiro e a marca fica no fim, como
+  // fazem os concorrentes que aparecem acima na busca "canil lulu da pomerania".
+  // Todas as palavras do título anterior continuam aqui.
+  title: { absolute: `Canil Spitz Alemão Anão Lulu da Pomerânia em SP | ${BRAND.name}` },
   // A description tinha 218 caracteres. O Google corta perto de 155 (menos
   // ainda no celular, de onde vêm 90% dos cliques), então "13 anos, 180+
   // famílias. Entregamos em todo o Brasil." nunca chegava a ser lido. Encurtada
@@ -43,13 +47,13 @@ export const metadata: Metadata = {
   // falta de espaço, mas é o nome pelo qual a raça é de fato pesquisada.
   description:
     "Canil de Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, SP. Veja fotos, preços, documentação e como combinar a retirada ou a entrega.",
-  alternates: { canonical: "/" },
+  alternates: localizedAlternates("home", "pt-BR"),
   openGraph: {
     type: "website",
     url: "/",
     title: BRAND.fullName,
     description:
-      `Canil especializado em Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, SP. Registro oficial, consulta veterinária e hemograma completo inclusos. Especialistas desde ${FOUNDING_YEAR}, com contrato.`,
+      `Canil especializado em Spitz Alemão Anão (Lulu da Pomerânia) em Bragança Paulista, SP. Registro oficial, consulta veterinária e hemograma completo inclusos. Especialistas desde ${SPITZ_DESDE}, com contrato.`,
     // `/og/home.jpg` nunca existiu: a pasta public/og/ não existe no repositório
     // e o arquivo respondia 404. Toda pré-visualização de link da home saía sem
     // imagem. Agora aponta para o arquivo real de 1200x630.
@@ -75,6 +79,9 @@ const RACE_LINKS = [
   { emoji: "🍼", label: "Filhote de Spitz Alemão (Lulu da Pomerânia)",    href: "/filhote-de-spitz-alemao",   desc: "Lulu da Pomerânia — como escolher, primeiros cuidados e vacinação" },
   { emoji: "✅", label: "Criador Confiável",           href: "/criador-spitz-confiavel",   desc: "Documentação, exames e red flags para evitar" },
   { emoji: "📍", label: "Canil no Interior de SP",    href: "/canil-spitz-alemao-interior-sp", desc: "Cidades atendidas — Bragança Paulista e região" },
+  // 6º cartão (11/12/2026): a grade de 3 colunas ficava com um buraco. "Lulu da
+  // Pomerânia preço" é a busca mais feita sobre a raça e não tinha cartão aqui.
+  { emoji: "💰", label: "Quanto custa um Lulu da Pomerânia", href: "/blog/preco-spitz-alemao-anao", desc: "Preço do Spitz Alemão Anão por sexo e cor, e o que está incluso" },
 ] as const;
 
 // Diferenciais — definidos fora para evitar recriação a cada render
@@ -122,7 +129,24 @@ const pisoFemea = pisoPorSexo("femea");
 const PRECO_MACHO = pisoMacho ? formatarPreco(pisoMacho) : null;
 const PRECO_FEMEA = pisoFemea ? formatarPreco(pisoFemea) : null;
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Os 3 artigos mais recentes do blog (os .mdx do repositório, sem banco:
+  // a home continua estática).
+  const ultimosPosts = await getAllPosts({ page: 1, pageSize: 3 })
+    .then(({ items }) =>
+      items.map((p) => ({
+        id: p.slug,
+        slug: p.slug,
+        title: p.title,
+        excerpt: p.excerpt || null,
+        cover_url: p.cover || null,
+        cover_alt: p.title,
+        published_at: p.date || null,
+        category: p.category || null,
+        tags: p.tags || null,
+      })),
+    )
+    .catch(() => []);
 
   // A vitrine inteira, sem corte e sem filtro de estoque.
   //
@@ -134,12 +158,6 @@ export default function HomePage() {
   // vitrine por ter sido vendido. Quem sabe o que existe hoje é o atendimento.
   // (26/08/2026)
   const featured = puppiesPublicados;
-
-  // As duas fotos do topo saem no HTML e o CSS mostra uma só, pelo data-tema
-  // do <html>. A que o servidor espera ver é a prioritária (pré-carregada); a
-  // outra é lazy e, escondida, nem é baixada. Na prévia (?tema=natal fora da
-  // data) a natalina chega um instante depois, sem prejuízo para o visitante.
-  const natal = faseDoNatal() !== null;
 
   // Primeiro os três que abrem a vitrine; depois todos os outros.
   const filhotesDaHome: FilhoteDaHome[] = [
@@ -164,62 +182,17 @@ export default function HomePage() {
 
       <div className="tema-verde relative flex flex-col">
 
-        {/* ── A HOME DO MOCKUP DE 05/11/2026 ──────────────────────────────────
-            Da primeira dobra até a faixa de avaliações, a home é o mockup: mesma
-            ordem, mesmas frases e mesmas imagens, por decisão da responsável
-            ("idêntica a esse mockup, fielmente, imagens, escritas, tudo").
-
-            Três coisas não seguem o desenho ao pé da letra, de propósito:
-            - os valores dos cartões vêm de PRECO_POR_SLUG (ver StaticPuppyCard);
-            - a citação e o retrato do mockup não existem: a faixa publica uma
-              avaliação real do perfil do Google;
-            - "Lulu da Pomerânia" segue no H1 só para leitor de tela e índice.
-
-            As medidas estão em `--u`, o pixel do mockup (ver `.hm` em
-            globals.css). O que vinha depois continua depois. */}
         <div className="hm">
 
           <section className="hm-topo" aria-labelledby="hero-heading">
-            <div className="hm-topo-foto so-fora-do-natal">
-              <Image
-                src="/images/home/topo-quatro.webp"
-                alt="Quatro filhotes de Spitz Alemão Anão, o Lulu da Pomerânia: branco, laranja, preto e creme."
-                fill
-                priority={!natal}
-                loading={natal ? "lazy" : undefined}
-                fetchPriority={natal ? "low" : "high"}
-                quality={80}
-                sizes="(min-width: 1180px) 1180px, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="hm-topo-foto so-no-natal">
-              <Image
-                src="/images/home/topo-quatro-natal.webp"
-                alt="Quatro filhotes de Spitz Alemão Anão, o Lulu da Pomerânia, de gorro de Papai Noel: branco, laranja, preto e creme."
-                fill
-                priority={natal}
-                loading={natal ? undefined : "lazy"}
-                fetchPriority={natal ? "high" : "low"}
-                quality={80}
-                sizes="(min-width: 1180px) 1180px, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="hm-topo-texto">
-              <h1 id="hero-heading" className="hm-titulo">
-                Canil Spitz Alemão Anão
-                {" "}<span className="hm-titulo-lulu">(Lulu da Pomerânia)</span>
-              </h1>
-              <p className="hm-exclusivos">
-                <Image src="/images/home/pata-esq.webp" alt="" width={88} height={76} unoptimized loading="eager" />
-                <span>Filhotes Exclusivos</span>
-                <Image src="/images/home/pata-dir.webp" alt="" width={88} height={76} unoptimized loading="eager" />
-              </p>
-              <p className="hm-chamada so-fora-do-natal">Escolha o seu novo companheiro hoje mesmo!</p>
-              <p className="hm-chamada so-no-natal">Família nova: escolha o seu Lulu da Pomerânia!</p>
-            </div>
-            <span className="neve-natal" aria-hidden="true" />
+            <HomeHeroImages
+              regularAlt="Quatro filhotes de Spitz Alemão Anão: branco, laranja, preto e creme."
+              christmasAlt="Sete filhotes de Spitz Alemão Anão (Lulu da Pomerânia) com gorros de Papai Noel: branco, laranja, preto, creme, merle azul de olhos azuis, chocolate e particolor preto e branco."
+            />
+            <h1 id="hero-heading" className="hm-topo-titulo">
+              Canil Spitz Alemão Anão{" "}
+              <span>(Lulu da Pomerânia)</span>
+            </h1>
           </section>
 
           <div className="hm-corpo">
@@ -267,7 +240,7 @@ export default function HomePage() {
               ))}
             </ul>
 
-            <section aria-labelledby="featured-heading">
+            <section aria-labelledby="featured-heading" id="filhotes-vitrine">
               <h2 id="featured-heading" className="sr-only">Conheça os filhotes</h2>
               <GradeDaHome filhotes={filhotesDaHome} />
             </section>
@@ -275,6 +248,10 @@ export default function HomePage() {
         </div>
 
         <Festao />
+        <div className="natal-guia so-no-natal">
+          <p>Vai receber um filhote nas festas? Prepare a casa com antecedência.</p>
+          <Link href="/blog/spitz-alemao-anao-filhote-primeiros-dias">Leia o guia dos primeiros dias com o filhote</Link>
+        </div>
 
         {/* Os seis diferenciais explicam por extenso o que os cinco selos do topo
             dizem em duas palavras. Ficaram aqui, logo depois da composição do
@@ -364,7 +341,7 @@ export default function HomePage() {
                   Guias e recursos para novos tutores
                 </h2>
                 <p className="mt-2 text-sm text-zinc-500">
-                  Conteúdo escrito por quem cria a raça desde {FOUNDING_YEAR} — para você tomar a melhor decisão.
+                  Conteúdo escrito por quem cria a raça desde {SPITZ_DESDE} — para você tomar a melhor decisão.
                 </p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -384,6 +361,32 @@ export default function HomePage() {
             </div>
           </section>
         </div>
+
+        {/* ── 10.7. DO BLOG — os 3 artigos mais recentes (11/12/2026) ────── */}
+        {ultimosPosts.length > 0 ? (
+          <div className="home-deferred-section">
+            <section className="border-t border-zinc-100 bg-white py-14 sm:py-20" aria-labelledby="blog-home-heading">
+              <div className="mx-auto max-w-6xl px-5 sm:px-8">
+                <div className="mb-8 flex flex-col items-center gap-3 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">Do blog da criadora</p>
+                    <h2 id="blog-home-heading" className="mt-3 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
+                      Artigos novos sobre o Lulu da Pomerânia
+                    </h2>
+                  </div>
+                  <Link href="/blog" className="inline-flex min-h-6 items-center text-sm font-semibold text-emerald-700 hover:underline">
+                    Ver todos os artigos →
+                  </Link>
+                </div>
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sb-sm2 sb-lg3">
+                  {ultimosPosts.map((post) => (
+                    <BlogCard key={post.slug} post={post} />
+                  ))}
+                </div>
+              </div>
+            </section>
+          </div>
+        ) : null}
 
         {/* ── 11. CTA DE GUIAS ────────────────────────────────────────────────── */}
         <div className="home-deferred-section border-t border-zinc-200 bg-white py-14">

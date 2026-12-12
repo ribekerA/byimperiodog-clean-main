@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -48,7 +49,7 @@ export default function NinhadaAlert() {
       {/* Background glow */}
       <div className="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-xl text-center">
+      <div className="relative mx-auto max-w-5xl text-center">
         {/* O título era "Seja o primeiro a saber da próxima ninhada" e o texto
             dizia que "a disponibilidade pode mudar rapidamente conforme as
             reservas". As duas frases vendiam pressa: uma prometia prioridade
@@ -64,17 +65,17 @@ export default function NinhadaAlert() {
           <span className="so-fora-do-natal">Conte o que você procura</span>
           <span className="so-no-natal">Conte qual Lulu da Pomerânia você sonha ter neste Natal</span>
         </h2>
-        <p className="mt-4 text-zinc-400">
+        <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-zinc-300 sm:text-xl">
           Diga a cor que você tem em mente e fale com a equipe pelo WhatsApp. É no atendimento
           que você conhece as opções atuais e tira dúvidas sobre valores e documentação.
         </p>
 
         <form
-          className="mt-8 space-y-3"
+          className="mx-auto mt-10 max-w-4xl space-y-5"
           onSubmit={(e) => e.preventDefault()}
           aria-label="Formulário de preferências de cor"
         >
-          <div>
+          <div className="mx-auto max-w-xl">
             <label htmlFor="ninhada-name" className="mb-1.5 block text-left text-sm font-medium text-zinc-300">
               Seu nome
             </label>
@@ -91,21 +92,45 @@ export default function NinhadaAlert() {
 
           <fieldset>
             <legend className="sr-only">Cor preferida</legend>
-            <div className="flex flex-wrap gap-2">
-              {CORES.map((c) => (
-                <button
-                  key={c.value}
-                  type="button"
-                  onClick={() => setCor(c.value)}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-                    cor === c.value
-                      ? "bg-emerald-500 text-white"
-                      : "bg-zinc-800 text-zinc-400 border border-zinc-700 hover:border-emerald-500 hover:text-white"
-                  }`}
-                >
-                  {c.label}
-                </button>
-              ))}
+            {/* 11/12/2026, a pedido: as pílulas de cor viraram cartões com a
+                foto real de um filhote de cada cor (public/filhotes), para o
+                painel chamar mais atenção. Nenhuma foto aqui é gerada por IA. */}
+            <p className="mb-3 text-sm font-semibold text-zinc-300">Toque na cor que você sonha</p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {CORES.map((c) => {
+                const ativa = cor === c.value;
+                return (
+                  <button
+                    key={c.value}
+                    type="button"
+                    onClick={() => setCor(c.value)}
+                    aria-pressed={ativa}
+                    className={`group relative overflow-hidden rounded-2xl text-left transition focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400/60 ${
+                      ativa
+                        ? "ring-4 ring-emerald-400 shadow-lg shadow-emerald-900/40"
+                        : "ring-1 ring-zinc-700 hover:ring-2 hover:ring-emerald-500"
+                    }`}
+                  >
+                    <Image
+                      src={`/images/home/cores-natal/${c.value}.webp`}
+                      alt={c.value === "qualquer" ? "Filhotes de Lulu da Pomerânia de várias cores" : `Filhote de Lulu da Pomerânia ${c.label.toLowerCase()}`}
+                      width={360}
+                      height={360}
+                      unoptimized
+                      loading="lazy"
+                      className="aspect-square h-auto w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-3 pb-2.5 pt-8 text-base font-semibold text-white">
+                      {c.label}
+                    </span>
+                    {ativa ? (
+                      <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 text-sm font-bold text-white" aria-hidden="true">
+                        ✓
+                      </span>
+                    ) : null}
+                  </button>
+                );
+              })}
             </div>
           </fieldset>
 
@@ -114,7 +139,7 @@ export default function NinhadaAlert() {
               href={waLink}
               target="_blank"
               rel="noreferrer"
-              className="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-6 text-base font-semibold text-white shadow-lg transition hover:bg-emerald-700"
+              className="mx-auto flex min-h-[56px] w-full max-w-xl items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-6 text-lg font-semibold text-white shadow-lg transition hover:bg-emerald-700"
             >
               <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
               Falar pelo WhatsApp
@@ -123,7 +148,7 @@ export default function NinhadaAlert() {
             <button
               type="button"
               disabled
-              className="flex min-h-[52px] w-full cursor-not-allowed items-center justify-center gap-2.5 rounded-xl bg-zinc-700 px-6 text-base font-semibold text-white opacity-60 shadow-lg"
+              className="mx-auto flex min-h-[56px] w-full max-w-xl cursor-not-allowed items-center justify-center gap-2.5 rounded-xl bg-zinc-700 px-6 text-base font-semibold text-white opacity-60 shadow-lg"
             >
               <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
               {!name.trim() ? "Preencha seu nome primeiro" : "Selecione uma cor"}

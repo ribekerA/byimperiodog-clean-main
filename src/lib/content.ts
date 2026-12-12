@@ -8,6 +8,8 @@ export type BlogPost = {
   seoTitle?: string | null;
   excerpt?: string | null;
   cover?: string | null;
+  /** Descrição da imagem de capa (texto alternativo para Google Imagens). */
+  coverAlt?: string | null;
   date?: string | null; // ISO
   updated?: string | null;
   tags?: string[] | null;
@@ -56,6 +58,7 @@ function normalizePost(p: any): BlogPost {
     seoTitle: p.seoTitle || p.seo_title || null,
     excerpt: p.description || p.excerpt || null,
     cover: p.cover || p.cover_url || null,
+    coverAlt: p.coverAlt || p.cover_alt || null,
     date: p.date || p.published_at || null,
     updated: p.updated || p.updated_at || null,
     tags: p.tags || null,

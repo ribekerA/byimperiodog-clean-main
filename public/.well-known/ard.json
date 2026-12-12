@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:byimperiodog.com.br:site:atendimento",
+      "displayName": "By Imperio Dog: filhotes de Spitz Alemão Anão (Lulu da Pomerânia)",
+      "type": "application/agent-skills+md",
+      "url": "https://byimperiodog.com.br/.well-known/agent-skills/byimperiodog/SKILL.md",
+      "description": "Como um agente encontra no site da By Imperio Dog os filhotes, os valores de partida, as dúvidas sobre a raça e o contato oficial (WhatsApp e telefone (11) 96863-3239).",
+      "tags": [
+        "spitz alemão anão",
+        "lulu da pomerânia",
+        "filhotes",
+        "canil",
+        "bragança paulista"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-11T00:00:00Z",
+      "representativeQueries": [
+        "Quanto custa um filhote de Lulu da Pomerânia na By Imperio Dog?",
+        "Quais filhotes de Spitz Alemão Anão estão no catálogo agora?",
+        "Como falar com o canil By Imperio Dog pelo WhatsApp?",
+        "Quanto tempo vive um Lulu da Pomerânia?"
+      ]
+    }
+  ]
+}

@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 
 import { SeloDeRegistro } from "@/components/brand/SeloDeRegistro";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import Festao from "@/components/common/Festao";
+import RedesSociais from "@/components/common/RedesSociais";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import {
   BRAND,
-  FOUNDING_YEAR,
+  FOUNDING_YEAR, SPITZ_DESDE,
 } from "@/domain/config";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
 import { openConsentPreferences } from "@/lib/consent";
@@ -90,6 +92,7 @@ export default function Footer() {
             WhatsApp") não continha "Conversar agora — sem compromisso" e
             quebrava o comando de voz. O "no WhatsApp" fica no fim porque o
             ícone é aria-hidden e nada mais diz para onde o link leva. */}
+        <div className="flex flex-wrap items-center justify-center gap-x-3">
         <a
           href={whatsapp}
           target="_blank"
@@ -100,7 +103,16 @@ export default function Footer() {
           <WhatsAppIcon aria-hidden="true" />
           Conversar agora — sem compromisso
         </a>
+        <BotaoLigar formato="numero" local="footer" className="rp-cta" />
+        </div>
       </div>
+
+      {/* ── Redes sociais: faixa própria, visível em todas as páginas ─────────── */}
+      <section className="rp-redes" aria-labelledby="rp-redes-titulo">
+        <h2 id="rp-redes-titulo" className="rp-redes-titulo">Siga a By Imperio Dog nas redes</h2>
+        <p className="rp-redes-sub">Filhotes novos, vídeos e bastidores do canil todos os dias.</p>
+        <RedesSociais />
+      </section>
 
       {/* ── Corpo do rodapé ─────────────────────────────────────────────────── */}
       <div className="rp-corpo">
@@ -115,8 +127,9 @@ export default function Footer() {
             Spitz Alemão Anão (Lulu da Pomerânia) — atendimento especializado, acompanhamento veterinário e suporte da criadora depois da entrega.
           </p>
           <address>
-            <a href={`mailto:byimperiodog@gmail.com`}>byimperiodog@gmail.com</a>
-            <a href={whatsapp} target="_blank" rel="noreferrer">{BRAND.contact.phoneDisplay}</a>
+            <a href={`mailto:byimperiodog@gmail.com`}><span className="rp-rotulo">E-mail:</span> byimperiodog@gmail.com</a>
+            <a href={`tel:${BRAND.contact.phone.replace(/[^\d+]/g, "")}`}><span className="rp-rotulo">Tel. contato:</span> {BRAND.contact.phoneDisplay}</a>
+            <a href={whatsapp} target="_blank" rel="noreferrer"><span className="rp-rotulo">WhatsApp:</span> {BRAND.contact.phoneDisplay}</a>
           </address>
           {/* Terceiro e último lugar do selo de registro (SeloDeRegistro). O número
               aparece escrito embaixo do selo desde 25/11/2026, a pedido do usuário. */}
@@ -169,7 +182,7 @@ export default function Footer() {
         <div className="rp-coluna rp-coluna-criacao">
           <h3>Nosso compromisso</h3>
           <ul className="rp-selos">
-            {["Pedigree CBKC nas cores aceitas", "Consulta veterinária e hemograma", "Mentoria pós-venda", `Especialistas desde ${FOUNDING_YEAR}`, "Bragança Paulista, SP"].map((item) => (
+            {["Pedigree CBKC nas cores aceitas", "Consulta veterinária e hemograma", "Mentoria pós-venda", `Especialistas desde ${SPITZ_DESDE}`, "Bragança Paulista, SP"].map((item) => (
               <li key={item}>
                 <span aria-hidden="true">✓</span>
                 {item}

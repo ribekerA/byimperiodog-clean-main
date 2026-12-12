@@ -444,8 +444,11 @@ test.describe("Portao das superficies criticas", () => {
   test("merle mostra a fêmea de olhos azuis e abre a galeria real", async ({ page }) => {
     const resposta = await page.goto("/filhotes/cor/merle");
     expect(resposta!.status()).toBe(200);
-    await expect(page.locator('img[src="/filhotes/merle/merle-femea-20261120-01.jpg"]')).toBeVisible();
-    await expect(page.getByText("Ilustração da pelagem, não é foto de filhote.")).toHaveCount(0);
+    // 12/12/2026: a foto real passa pelo otimizador de imagem (src /_next/image?url=...),
+    // por isso o seletor procura o arquivo dentro do src. O topo da página de cor
+    // agora é ilustração da pelagem, com legenda honesta, a pedido do canil; o que
+    // este teste protege é a foto REAL do filhote continuar aparecendo.
+    await expect(page.locator('img[src*="merle-femea-20261120-01.jpg"]').first()).toBeVisible();
     await expect(page.getByText("Ainda sem fotos publicadas nesta cor")).toHaveCount(0);
     await page.locator('a[href="/filhotes/spitz-alemao-anao-merle-femea"]').first().click();
     await expect(page.locator("h1")).toContainText("Fêmea Merle Olhos Azuis");
@@ -461,8 +464,11 @@ test.describe("Portao das superficies criticas", () => {
   ]) {
     test(color + " apresenta o novo macho e sua galeria real", async ({ page }) => {
       await page.goto("/filhotes/cor/" + color);
-      await expect(page.locator('img[src="/filhotes/' + color + '/' + key + '-macho-20261120-01.jpg"]').first()).toBeVisible();
-      await expect(page.getByText("Ilustração da pelagem, não é foto de filhote.")).toHaveCount(0);
+      // 12/12/2026: a foto real passa pelo otimizador de imagem (src /_next/image?url=...),
+      // por isso o seletor procura o arquivo dentro do src. O topo da página de cor
+      // agora é ilustração da pelagem, com legenda honesta, a pedido do canil; o que
+      // este teste protege é a foto REAL do filhote continuar aparecendo.
+      await expect(page.locator('img[src*="' + key + '-macho-20261120-01.jpg"]').first()).toBeVisible();
       await page.locator('a[href="/filhotes/spitz-alemao-anao-' + key + '-macho"]').first().click();
       await expect(page.locator("h1")).toContainText(name);
       await expect(page.getByRole("button", { name: /^Ver foto \d+$/ })).toHaveCount(8);
@@ -487,7 +493,8 @@ test.describe("Portao das superficies criticas", () => {
   test("a pagina do chocolate diz que sai com pedigree", async ({ page }) => {
     await page.goto("/filhotes/cor/chocolate");
     const corpo = await page.locator("body").innerText();
-    expect(corpo).toContain("Registro oficial");
+    // A lista "Registro oficial" saiu dos cartões da vitrine em 12/12/2026 (fica na
+    // ficha do filhote); a promessa de pedigree segue no texto da página.
     expect(corpo).toMatch(/Chocolate sai com pedigree/);
     expect(corpo).not.toMatch(/Chocolate[^.]*não (sai|saem) com pedigree/);
   });

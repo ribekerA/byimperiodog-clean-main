@@ -12,6 +12,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { PixIcon } from "@/components/icons/PixIcon";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { PawConfettiButton } from "@/components/motion/PawConfetti";
@@ -66,11 +67,28 @@ export default function PuppyStickyFloatingCTA({ name, coverImage, priceCents, w
   const reduced = useReducedMotion();
   const trackedWaLink = useWhatsAppLink(waLink);
 
+  // Some enquanto o formulário "Avise-me da próxima ninhada" está na tela:
+  // o cartão do PC cobria o campo de WhatsApp e a barra do celular cobria o
+  // botão de enviar (conferência visual de 11/12/2026).
+  const [formNaTela, setFormNaTela] = useState(false);
+
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 380);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const alvos = document.querySelectorAll(".aviso-ninhada");
+    if (!alvos.length || typeof IntersectionObserver === "undefined") return;
+    const naTela = new Set<Element>();
+    const obs = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => (e.isIntersecting ? naTela.add(e.target) : naTela.delete(e.target)));
+      setFormNaTela(naTela.size > 0);
+    });
+    alvos.forEach((a) => obs.observe(a));
+    return () => obs.disconnect();
   }, []);
 
   /**
@@ -93,7 +111,7 @@ export default function PuppyStickyFloatingCTA({ name, coverImage, priceCents, w
 
   return (
     <AnimatePresence>
-      {visible && (
+      {visible && !formNaTela && (
         <>
           {/* Fundo em bg-white/95: até 18/11/2026 era bg-white/96, passo que o
               Tailwind 3 não tem. A classe não gerava CSS, o cartão ficava
@@ -107,11 +125,13 @@ export default function PuppyStickyFloatingCTA({ name, coverImage, priceCents, w
             exit={{ y: reduced ? 0 : 80, opacity: 0 }}
             transition={{ type: "spring", stiffness: 280, damping: 26 }}
           >
+            <div className="flex items-stretch gap-2">
             <PawConfettiButton
               href={trackedWaLink}
               data-wa-placement="floating_button"
               rel="noreferrer"
               target="_blank"
+              wrapperClassName="min-w-0 flex-1"
               className="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-6 text-base font-semibold text-white shadow-lg hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
               emojis="paw"
               count={12}
@@ -120,6 +140,8 @@ export default function PuppyStickyFloatingCTA({ name, coverImage, priceCents, w
               <WhatsAppIcon className="h-5 w-5" aria-hidden="true" />
               {rotulo}
             </PawConfettiButton>
+            <BotaoLigar formato="rotulo" local="floating_button" className="h-[52px] w-[52px] shrink-0 rounded-xl" />
+            </div>
           </motion.div>
 
           {/* ── Desktop: card flutuante ────────────────────────────────────── */}
@@ -185,6 +207,7 @@ export default function PuppyStickyFloatingCTA({ name, coverImage, priceCents, w
                 <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
                 {rotulo}
               </PawConfettiButton>
+              <BotaoLigar formato="numero" local="floating_button" className="mt-2 min-h-[42px] w-full rounded-xl text-sm" />
             </div>
           </motion.div>
         </>

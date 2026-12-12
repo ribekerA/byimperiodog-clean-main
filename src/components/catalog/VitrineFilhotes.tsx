@@ -1,9 +1,13 @@
 "use client";
 
 import { ChevronRight, FileText, Headset, Heart, ShieldCheck } from "lucide-react";
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import type { ComponentType, ReactNode, SVGProps } from "react";
 
+import CartaoDeFechamento from "@/components/catalog/CartaoDeFechamento";
+import BotaoLigar from "@/components/common/BotaoLigar";
+import NatalCartao from "@/components/common/NatalCartao";
 import { PataIcon } from "@/components/icons/PataIcon";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import AvaliacoesRotativas from "@/components/reviews/AvaliacoesRotativas";
@@ -44,6 +48,16 @@ const PILARES: { icone: Icone; texto: string }[] = [
 // A ordem é a do desenho. Cor sem filhote publicado continua no filtro: a pessoa
 // escolhe, vê que não há foto agora e é levada ao WhatsApp para perguntar.
 const CORES_DO_FILTRO = ["branco", "preto", "chocolate", "laranja", "creme", "merle", "particolor"];
+// Foto real de um filhote de cada cor (as mesmas da seção de cores da home).
+const MINIATURA_DA_COR: Record<string, string> = {
+  branco: "/filhotes/branco/branco-femea-jardim-01.jpg",
+  preto: "/filhotes/preto/preto-filhote-flores-01.jpg",
+  chocolate: "/filhotes/chocolate/chocotan-macho-20261120-01.jpg",
+  laranja: "/filhotes/laranja/laranja-femea-01.jpg",
+  creme: "/filhotes/creme/creme-femea-01.jpg",
+  merle: "/filhotes/merle/merle-femea-20261120-01.jpg",
+  particolor: "/filhotes/particolor/particolor-chocolate-macho-20261120-01.jpg",
+};
 const SEXOS_DO_FILTRO = [
   { valor: "female", rotulo: "Fêmea" },
   { valor: "male", rotulo: "Macho" },
@@ -97,8 +111,14 @@ export default function VitrineFilhotes({ puppies, faixaDePreco }: { puppies: Fi
     <>
       <VitrineTopo />
       {faixaDePreco}
+      <NatalCartao
+        personagem="papai-noel"
+        className="natal-cartao-vitrine"
+        titulo="O seu presente de Natal está aqui"
+        frase="Escolha o Lulu da Pomerânia que vai encher a sua casa de amor, alegria e patinhas felizes nestas festas."
+      />
 
-      <section className="vf tema-claro">
+      <section id="vitrine" className="vf tema-claro">
         {/* Desde 18/11/2026 os filtros e os cartões vêm logo depois da faixa de
             preço. O bloco "Um amor para chamar de seu" e os quatro pilares
             ficavam aqui e empurravam o primeiro cartão para fora da primeira
@@ -107,38 +127,56 @@ export default function VitrineFilhotes({ puppies, faixaDePreco }: { puppies: Fi
 
         {/* data-wa-safe-zone: a bolha do WhatsApp voltou à vitrine em 17/11/2026
             e cobria o último chip visível; sobre a fileira ela sai da frente. */}
-        <div data-wa-safe-zone className="vf-filtros" role="group" aria-label="Filtrar filhotes por cor e sexo">
-          <button type="button" className="vf-filtro" aria-pressed={!filtroCor} onClick={() => setFiltroCor("")}>
-            Todos
-          </button>
-          {cores.map((cor) => (
-            <button
-              key={cor}
-              type="button"
-              className="vf-filtro"
-              aria-pressed={filtroCor === cor}
-              onClick={() => setFiltroCor(cor === filtroCor ? "" : cor)}
-            >
-              {cor.charAt(0).toUpperCase() + cor.slice(1)}
+        {/* Filtros de 11/12/2026: cada cor com a foto de um filhote real dela,
+            toque de 48 px e a opção escolhida em verde com anel dourado. */}
+        <div data-wa-safe-zone className="vf-filtros vf-filtros2" role="group" aria-label="Filtrar filhotes por cor e sexo">
+          <p className="vf-filtros-rotulo" aria-hidden="true">Escolha a cor</p>
+          <div className="vf-filtros-cores">
+            <button type="button" className="vf-filtro vf-filtro2" aria-pressed={!filtroCor} onClick={() => setFiltroCor("")}>
+              <span className="vf-filtro-miniatura vf-filtro-miniatura--todos" aria-hidden="true">
+                <PataIcon />
+              </span>
+              <span>Todas</span>
             </button>
-          ))}
-          <span className="vf-filtros-divisa" aria-hidden="true" />
-          {SEXOS_DO_FILTRO.map(({ valor, rotulo }) => (
-            <button
-              key={valor}
-              type="button"
-              className="vf-filtro"
-              aria-pressed={filtroSexo === valor}
-              onClick={() => setFiltroSexo(valor === filtroSexo ? "" : valor)}
-            >
-              {rotulo}
-            </button>
-          ))}
-          {temFiltro && (
-            <button type="button" className="vf-filtro" onClick={limpar}>
-              ✕ Limpar
-            </button>
-          )}
+            {cores.map((cor) => {
+              const miniatura = MINIATURA_DA_COR[cor];
+              return (
+                <button
+                  key={cor}
+                  type="button"
+                  className="vf-filtro vf-filtro2"
+                  aria-pressed={filtroCor === cor}
+                  onClick={() => setFiltroCor(cor === filtroCor ? "" : cor)}
+                >
+                  <span className="vf-filtro-miniatura" aria-hidden="true">
+                    {miniatura ? (
+                      <Image src={miniatura} alt="" width={40} height={40} sizes="40px" quality={45} className="h-full w-full object-cover" />
+                    ) : null}
+                  </span>
+                  <span>{cor.charAt(0).toUpperCase() + cor.slice(1)}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="vf-filtros-sexo">
+            {SEXOS_DO_FILTRO.map(({ valor, rotulo }) => (
+              <button
+                key={valor}
+                type="button"
+                className="vf-filtro vf-filtro2 vf-filtro-sexo"
+                aria-pressed={filtroSexo === valor}
+                onClick={() => setFiltroSexo(valor === filtroSexo ? "" : valor)}
+              >
+                <span aria-hidden="true" className="vf-filtro-simbolo">{valor === "female" ? "♀" : "♂"}</span>
+                <span>{rotulo}</span>
+              </button>
+            ))}
+            {temFiltro && (
+              <button type="button" className="vf-filtro vf-filtro2 vf-filtro-limpar" onClick={limpar}>
+                ✕ Limpar filtros
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="vf-miolo">
@@ -165,6 +203,7 @@ export default function VitrineFilhotes({ puppies, faixaDePreco }: { puppies: Fi
                   />
                 </li>
               ))}
+              <CartaoDeFechamento origem="vitrine" />
             </ul>
           ) : (
             <div className="vf-vazio">
@@ -174,6 +213,7 @@ export default function VitrineFilhotes({ puppies, faixaDePreco }: { puppies: Fi
                 <span>Perguntar pelo WhatsApp</span>
                 <ChevronRight aria-hidden="true" strokeWidth={2.4} />
               </a>
+              <BotaoLigar formato="numero" local="catalog_empty" className="min-h-[46px] rounded-full px-4 text-sm" />
               <button type="button" className="vf-vazio-limpar" onClick={limpar}>
                 Ver todos os filhotes
               </button>

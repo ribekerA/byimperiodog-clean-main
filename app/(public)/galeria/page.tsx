@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import FaixaDePreco from "@/components/common/FaixaDePreco";
+import NatalCartao from "@/components/common/NatalCartao";
 import { GALLERY_VIDEOS } from "@/domain/gallery-videos";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
 
@@ -111,6 +113,13 @@ export default function GaleriaPage() {
           </div>
         </section>
 
+        <NatalCartao
+          personagem="papai-noel"
+          className="natal-cartao-galeria"
+          titulo="Os filhotes em vídeo, prontos para o Natal"
+          frase="Veja cada Lulu da Pomerânia de pertinho e escolha o presente que vai alegrar a sua família nestas festas."
+        />
+
         {/* Video grid */}
         <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <GaleriaClient videos={[...GALLERY_VIDEOS]} />
@@ -119,6 +128,10 @@ export default function GaleriaPage() {
         {/* Sticky bottom CTA — `data-wa-safe-zone` faz o botão flutuante de
             WhatsApp sumir enquanto ele estiver por cima: na tela do celular os
             dois se sobrepunham no canto direito. */}
+        <div className="px-4 pb-28 pt-4">
+          <FaixaDePreco />
+        </div>
+
         <div className="fixed bottom-0 left-0 right-0 z-40 flex justify-center pb-4 px-4 pointer-events-none">
           <Link
             href="/filhotes"

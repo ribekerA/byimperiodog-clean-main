@@ -10,7 +10,7 @@ export function puppySearchCopy(puppy: PuppySearchInput) {
   const price = formatarPreco(puppy.priceCents);
   if (puppy.slug === "spitz-alemao-anao-merle-femea") {
     return {
-      heading: "Lulu da Pomerânia Fêmea Merle Olhos Azuis",
+      heading: "Lulu da Pomerânia (Spitz Alemão Anão) Fêmea Merle Olhos Azuis",
       metadataDescription: `Fêmea Merle Olhos Azuis, Lulu da Pomerânia (Spitz Alemão Anão), a partir de ${price} no PIX. Fotos reais, sem pedigree CBKC; consulte as opções atuais.`,
       sectionTitle: "Fêmea Merle Olhos Azuis: fotos, preço e reserva",
       introduction: `${puppy.description} O valor publicado é a partir de ${price} no PIX. Disponibilidade e condições da reserva são confirmadas no atendimento.`,
@@ -23,7 +23,7 @@ export function puppySearchCopy(puppy: PuppySearchInput) {
       : undefined;
   if (maleName) {
     return {
-      heading: "Lulu da Pomerânia " + maleName,
+      heading: "Lulu da Pomerânia (Spitz Alemão Anão) " + maleName,
       metadataDescription: maleName + ", Lulu da Pomerânia (Spitz Alemão Anão), a partir de " + price + " no PIX. Galeria com 8 fotos reais; consulte as opções atuais.",
       sectionTitle: maleName + ": fotos, preço e reserva",
       introduction: puppy.description + " O valor publicado é a partir de " + price + " no PIX. Disponibilidade e condições da reserva são confirmadas no atendimento.",

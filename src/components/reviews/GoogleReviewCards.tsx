@@ -8,7 +8,7 @@ export default function GoogleReviewCards() {
         <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-2)] text-lg font-medium text-[var(--accent-ink)]">{review.name.charAt(0).toUpperCase()}</span>
         <div className="min-w-0"><p className="text-sm font-semibold text-[var(--text)]">{review.name}</p><p className="mt-1 text-xs text-[var(--text-muted)]">Publicado no Google</p>{review.id === "jeeh-souza" && <p className="mt-0.5 text-xs text-[var(--text-muted)]">Theo · Atibaia-SP</p>}</div>
       </div>
-      <span role="img" aria-label={`${review.rating} de 5 estrelas`} className="whitespace-nowrap text-xl tracking-tight text-[#fbbc04]">★★★★★</span>
+      <span role="img" aria-label={`${review.rating} de 5 estrelas`} className="whitespace-nowrap text-xl tracking-tight text-[#fbbc04]">{"★".repeat(Math.max(1, Math.min(5, Math.round(review.rating))))}</span>
       <ReviewComment text={review.text ?? ""} />
       {/* Cada cartão tinha um link "Ver no perfil do Google" para o mesmo
           endereço: oito links iguais disputando o toque com o WhatsApp

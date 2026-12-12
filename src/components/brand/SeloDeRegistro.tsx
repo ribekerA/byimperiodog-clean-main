@@ -1,4 +1,5 @@
 import Image from "next/image";
+
 import { BRAND, FOUNDING_YEAR } from "@/domain/config";
 
 type Props = {

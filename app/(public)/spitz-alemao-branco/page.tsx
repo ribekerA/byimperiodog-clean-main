@@ -10,7 +10,10 @@ import { buildBreadcrumbLD } from "@/lib/structured-data";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://byimperiodog.com.br").replace(/\/$/, "");
 const PAGE_URL = `${SITE_URL}/spitz-alemao-branco`;
-const WHITE_FEMALE_IMAGE = "/filhotes/branco/branco-femea-jardim-01.jpg";
+// Imagens ilustrativas (IA) desde 11/12/2026: as fotos reais dos filhotes ficam
+// só na vitrine. A capa da página mostra o branco; a figura mostra o creme claro.
+const WHITE_FEMALE_IMAGE = "/images/cores/lulu-branco.webp";
+const CREAM_IMAGE = "/images/cores/lulu-creme.webp";
 
 export const metadata: Metadata = {
   title: "Spitz Alemão Anão (Lulu da Pomerânia) Branco ou Creme",
@@ -28,9 +31,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: WHITE_FEMALE_IMAGE,
-        width: 900,
-        height: 1600,
-        alt: "Filhote fêmea de Spitz Alemão Anão (Lulu da Pomerânia) Branco no jardim",
+        width: 1536,
+        height: 1024,
+        alt: "Ilustração de filhote de Spitz Alemão Anão (Lulu da Pomerânia) branco",
       },
     ],
   },
@@ -115,16 +118,15 @@ export default function SpitzAlemaoBrancoPage() {
         </div>
         <figure className="overflow-hidden rounded-3xl bg-zinc-100 shadow-xl">
           <Image
-            src={WHITE_FEMALE_IMAGE}
-            alt="Filhote fêmea de Spitz Alemão Anão (Lulu da Pomerânia) Branco fotografada em luz natural no jardim"
-            width={900}
-            height={1600}
+            src={CREAM_IMAGE}
+            alt="Ilustração de filhote de Spitz Alemão Anão (Lulu da Pomerânia) creme claro, para comparar com o branco da capa"
+            width={1536}
+            height={1024}
             sizes="(max-width: 639px) 100vw, 280px"
-            className="aspect-[3/4] w-full object-cover object-[50%_36%]"
-            priority
+            className="aspect-[3/4] w-full object-cover"
           />
           <figcaption className="bg-white px-4 py-3 text-xs leading-relaxed text-zinc-500">
-            Fêmea branca fotografada em luz natural no jardim da By Imperio Dog.
+            Ilustração do creme claro. Compare com o branco da capa: o creme tem fundo mais quente.
           </figcaption>
         </figure>
       </header>
@@ -158,7 +160,7 @@ export default function SpitzAlemaoBrancoPage() {
         <p className="text-sm leading-relaxed text-zinc-600 sm:text-base">
           A escolha responsável não deve depender apenas da tonalidade da pelagem. Verifique a identificação do filhote, o histórico informado da ninhada, a documentação contratual e o acompanhamento veterinário apresentado pelo criador.
         </p>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 sb-sm2">
           {[
             "Fotos e vídeos atuais do mesmo filhote",
             "Informação clara sobre a cor cadastrada",

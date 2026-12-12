@@ -30,13 +30,14 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 
 import { SimuladorDeParcelas } from "@/components/catalog/SimuladorDeParcelas";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { PixIcon } from "@/components/icons/PixIcon";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { HeartBurstButton } from "@/components/motion/HeartBurst";
 import { PawConfettiButton } from "@/components/motion/PawConfetti";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { StaggerContainer, StaggerItem } from "@/components/motion/StaggerContainer";
-import { FOUNDING_YEAR } from "@/domain/config";
+import { SPITZ_DESDE } from "@/domain/config";
 import { TEXTO_SEM_PEDIGREE, temPedigreeCbkc } from "@/domain/pedigree";
 import { partesDoPrecoNoPix, textoAPartirDeNoPix, textoReserva } from "@/domain/pricing";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
@@ -167,6 +168,12 @@ export default function PuppyDetailPanel({
         <h2 className="text-sm font-semibold text-zinc-900">Ficha do filhote</h2>
         <p className="mt-1 text-sm leading-relaxed text-zinc-700">{description}</p>
         <dl className="mt-3 grid gap-3 border-t border-zinc-100 pt-3 text-sm sm:grid-cols-2">
+          {/* 12/12/2026: código é interno, só vai na mensagem do WhatsApp. */}
+          <div><dt className="font-semibold text-zinc-800">Cor</dt><dd className="mt-0.5 text-zinc-600">{corLabel}</dd></div>
+          <div><dt className="font-semibold text-zinc-800">Sexo</dt><dd className="mt-0.5 text-zinc-600">{sexLabel}</dd></div>
+          {priceCents != null && priceCents > 0 ? (
+            <div><dt className="font-semibold text-zinc-800">Preço</dt><dd className="mt-0.5 text-zinc-600">{textoAPartirDeNoPix(priceCents)}</dd></div>
+          ) : null}
           <div><dt className="font-semibold text-zinc-800">Idade</dt><dd className="mt-0.5 text-zinc-600">3 meses</dd></div>
           <div><dt className="font-semibold text-zinc-800">Temperamento</dt><dd className="mt-0.5 text-zinc-600">Perfil típico da raça: alerta, inteligente, afetuoso e vivaz. O comportamento individual varia conforme genética, socialização e experiências.</dd></div>
         </dl>
@@ -255,6 +262,9 @@ export default function PuppyDetailPanel({
           />
         </motion.div>
 
+        {/* Telefone embaixo do WhatsApp, na vertical (pedido de 09/12/2026). */}
+        <BotaoLigar formato="numero" local="puppy_page" className="min-h-[48px] w-full rounded-xl px-4 text-sm font-semibold" />
+
         {/* Aviso de vitrine — curto, colado no CTA, onde a dúvida aparece */}
         <p className="text-xs leading-relaxed text-zinc-500">
           Esta página é uma referência visual de {corLabel} {sexLabel.toLowerCase()}: as
@@ -278,7 +288,7 @@ export default function PuppyDetailPanel({
           </p>
 
           <StaggerContainer stagger={0.07} delay={0.1} margin="-20px">
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 sb-sm2 sb-lg3">
               {incluidos.map((item) => (
                 <StaggerItem key={item.title}>
                   <div className="group flex items-start gap-2.5 rounded-xl border border-zinc-100 bg-zinc-50/80 px-3 py-3 transition hover:border-emerald-100 hover:bg-emerald-50/60">
@@ -299,7 +309,7 @@ export default function PuppyDetailPanel({
       <ScrollReveal variant="fadeIn" delay={0.1}>
         <div className="flex flex-wrap items-center gap-4 rounded-xl border border-zinc-100 bg-zinc-50/60 px-4 py-3">
           {[
-            { icon: "🏆", text: `Especialistas desde ${FOUNDING_YEAR}` },
+            { icon: "🏆", text: `Especialistas desde ${SPITZ_DESDE}` },
             { icon: "📄", text: "Contrato de compra e venda" },
             // "Entregamos em todo o Brasil" descrevia uma operacao de transporte que
             // o canil nao tem. O alcance e verdade; a operacao e do tutor.

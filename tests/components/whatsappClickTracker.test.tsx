@@ -448,7 +448,8 @@ describe("código curto na mensagem do WhatsApp", () => {
     const link = getByText("Fale pelo WhatsApp") as HTMLAnchorElement;
 
     link.click();
-    expect(link.href).toBe(LINK_DO_CANIL);
+    // Sem anúncio: só o código de origem legível (qual página), sem código curto.
+    expect(new URL(link.href).searchParams.get("text")).toBe("Olá [ref: pág. home]");
 
     window.history.replaceState(null, "", "/?gclid=Cj0KCQabc_DEF-123");
     captureClickId();
@@ -456,7 +457,8 @@ describe("código curto na mensagem do WhatsApp", () => {
 
     link.click();
     const texto = new URL(link.href).searchParams.get("text") ?? "";
-    expect(texto).toMatch(/^Olá \(cód\. [2-9A-Z]{5}\)$/);
+    expect(texto).toMatch(/\(cód\. [2-9A-Z]{5}\)/);
+    expect(texto).toContain("[ref: pág. home]");
     expect(link.href).not.toContain("Cj0KCQ");
     // O código não mexe na contagem: dois cliques, duas medições.
     expect(eventos("whatsapp_click")).toHaveLength(2);

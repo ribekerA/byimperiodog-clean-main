@@ -26,17 +26,19 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { usePassagemAutomatica } from "@/components/reviews/usePassagemAutomatica";
-import { googleReviewSnapshot, googleReviews } from "@/content/google-reviews";
+import { googleReviews } from "@/content/google-reviews";
 import { GOOGLE_REVIEWS_URL } from "@/domain/config";
+import { useResumoDoGoogle } from "@/hooks/useResumoDoGoogle";
 
 const TEMPO_DE_CADA_UMA_MS = 7000;
 
 const MAXIMO_NA_FAIXA = 8;
 const AVALIACOES = googleReviews.filter((r) => r.text).slice(0, MAXIMO_NA_FAIXA);
 const TOTAL = AVALIACOES.length;
-const NOTA = googleReviewSnapshot.rating.toLocaleString("pt-BR");
 
 export default function AvaliacoesRotativas({ className = "" }: { className?: string }) {
+  const resumo = useResumoDoGoogle();
+  const NOTA = resumo.rating.toLocaleString("pt-BR");
   const [indice, setIndice] = useState(0);
   const { raiz, rodando, parado, alternaParado } = usePassagemAutomatica<HTMLElement>(
     () => setIndice((i) => (i + 1) % TOTAL),
@@ -58,7 +60,7 @@ export default function AvaliacoesRotativas({ className = "" }: { className?: st
         <p>
           <span className="ar-nota-titulo">Avaliações reais</span>{" "}
           <span className="ar-nota-numero"><strong>{NOTA}/5</strong> no Google</span>{" "}
-          <span className="ar-nota-resumo">{googleReviewSnapshot.total} no perfil</span>
+          <span className="ar-nota-resumo">{resumo.total} no perfil</span>
         </p>
       </div>
 

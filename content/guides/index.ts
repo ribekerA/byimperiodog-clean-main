@@ -223,7 +223,7 @@ export const guides: Guide[] = [
       {
         question: "Qual a expectativa de vida do Lulu da Pomerânia?",
         answer:
-          "Entre 12 e 16 anos quando bem cuidado. A raça é longevia entre os cães pequenos. Alimentação adequada, veterinário regular e estimulação mental são os principais fatores de longevidade.",
+          "Entre 12 e 16 anos quando bem cuidado. A raça é longeva entre os cães pequenos. Alimentação adequada, veterinário regular e estimulação mental são os principais fatores de longevidade.",
       },
     ],
     relatedColors: [],

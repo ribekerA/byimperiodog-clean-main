@@ -1,4 +1,5 @@
-import { BRAND, FOUNDING_YEAR, PRODUCT_CONFIG } from "@/domain/config";
+import { CIDADES } from "@/content/cidades";
+import { BRAND, FOUNDING_YEAR, PRODUCT_CONFIG, SOCIAL_PROFILE_URLS } from "@/domain/config";
 import { FAIXA_PUBLICA, formatarPreco } from "@/domain/pricing";
 import { REGRA_DE_ENTREGA } from "@/domain/public-truth";
 import { generatedPosts } from "@/lib/_generated-posts";
@@ -39,8 +40,8 @@ const NOME_DA_COR: Record<string, string> = {
   chocolate: "Chocolate",
   creme: "Creme",
   laranja: "Laranja",
-  merle: "Merle",
-  particolor: "Particolor",
+  merle: "Merle (o mesclado)",
+  particolor: "Particolor (o manchadinho)",
   preto: "Preto",
 };
 
@@ -78,8 +79,13 @@ export async function GET() {
     `O catálogo divulga ${CORES_EXIBIDAS.length} cores. A cor não muda o valor de partida.`,
     "Os valores acima são de partida; o valor de cada filhote é confirmado no atendimento.",
     "A disponibilidade atual e as condições são confirmadas pela criadora no WhatsApp oficial.",
+    `Telefone e WhatsApp: ${BRAND.contact.phoneDisplay} (${BRAND.contact.phone}). E-mail: ${BRAND.contact.email}.`,
     "Vacinação e vermifugação conforme a idade, consulta veterinária, hemograma completo,",
     "pedigree e contrato conforme as condições informadas nas páginas oficiais.",
+    "",
+    "## Redes sociais oficiais",
+    "",
+    ...Object.entries(SOCIAL_PROFILE_URLS).map(([rede, url]) => `- ${rede[0].toUpperCase()}${rede.slice(1)}: ${url}`),
     "",
     "## Catálogo",
     "",
@@ -110,6 +116,12 @@ export async function GET() {
     linha("Rio de Janeiro", "/filhotes/rio-de-janeiro"),
     linha("Minas Gerais", "/filhotes/minas-gerais"),
     "",
+    "## Filhotes por cidade",
+    "",
+    "Distância de estrada aproximada até o canil em Bragança Paulista.",
+    "",
+    ...CIDADES.map((c) => linha(`${c.nome} (${c.uf})`, `/filhotes/cidade/${c.slug}`, `cerca de ${c.km} km do canil`)),
+    "",
     "## Sobre a raça",
     "",
     linha(
@@ -136,7 +148,7 @@ export async function GET() {
     "## O canil",
     "",
     linha("Sobre a By Imperio Dog", "/sobre", "história, cuidados e o que acompanha cada filhote"),
-    linha("Contato", "/contato", `WhatsApp e ${BRAND.contact.email}`),
+    linha("Contato", "/contato", `WhatsApp e telefone ${BRAND.contact.phoneDisplay}, e ${BRAND.contact.email}`),
     linha("Criador confiável", "/criador-spitz-confiavel", "como avaliar um canil antes de comprar"),
     linha("Canil no interior de SP", "/canil-spitz-alemao-interior-sp"),
     linha(`Lulu da Pomerânia em ${BRAND.headquarters.city}`, "/lulu-da-pomerania-braganca-paulista"),

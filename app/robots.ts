@@ -65,6 +65,10 @@ export default function robots(): MetadataRoute.Robots {
       liberado("ClaudeBot"),         // treinamento Anthropic
       liberado("CCBot"),             // Common Crawl — insumo de vários modelos
       liberado("Applebot-Extended"),
+      liberado("Applebot"),          // Siri e Spotlight (Apple Intelligence)
+      liberado("DuckAssistBot"),     // respostas com IA do DuckDuckGo
+      liberado("meta-externalagent"), // Meta AI (WhatsApp e Instagram)
+      liberado("Amazonbot"),         // Alexa
 
       // Pinterest crawler — importante para tráfego de redes sociais
       liberado("Pinterest"),

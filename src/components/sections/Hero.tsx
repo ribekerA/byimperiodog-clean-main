@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { buttonVariants } from "@/components/ui/button";
-import { FOUNDING_YEAR } from "@/domain/config";
+import { SPITZ_DESDE } from "@/domain/config";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
 import { cn } from "@/lib/cn";
 import { HERO_IMAGE_SIZES } from "@/lib/image-sizes";
@@ -35,7 +35,7 @@ const SELLING_POINTS = [
 // "10+ anos" envelhece sozinho e conflitava com "13 anos" em outras páginas.
 // O ano de fundação é fato fixo e não precisa de manutenção.
 const STATS = [
-  { value: `Desde ${FOUNDING_YEAR}`, label: "criando Spitz Alemão Anão (Lulu da Pomerânia)" },
+  { value: `Desde ${SPITZ_DESDE}`, label: "criando Spitz Alemão Anão (Lulu da Pomerânia)" },
   { value: "Bragança Paulista", label: "sede do canil" },
   { value: "24h", label: "suporte humano dedicado" },
 ] as const;
@@ -81,7 +81,7 @@ export default function HeroSection() {
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.1fr,1fr] lg:items-center lg:gap-16 lg:py-20">
         <div className="space-y-7">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-emerald-700 shadow-sm">
-            Criação especializada em Spitz Alemão Anão desde {FOUNDING_YEAR}
+            Criação especializada em Spitz Alemão Anão desde {SPITZ_DESDE}
           </span>
 
           <header className="space-y-5">

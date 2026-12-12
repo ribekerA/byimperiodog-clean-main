@@ -118,6 +118,10 @@ export function buildBlogMetadata(post: BasePost & { content_mdx?: string | null
       title,
       description,
       url: canonical,
+      // Mesmas datas do JSON-LD (datePublished/dateModified), em article:*:
+      // o Discover e as redes leem a data daqui também.
+      publishedTime: post.published_at || post.created_at || undefined,
+      modifiedTime: post.updated_at || post.published_at || undefined,
       images: image ? [{ url: image.url, width: image.width, height: image.height, alt: image.alt }] : []
     },
     twitter: {

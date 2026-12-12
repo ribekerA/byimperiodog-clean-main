@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import CartaoDeFechamento from "@/components/catalog/CartaoDeFechamento";
 import StaticPuppyCard from "@/components/catalog/StaticPuppyCard";
+import { TELEFONE_LINK } from "@/components/common/BotaoLigar";
+import { BRAND } from "@/domain/config";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 /**
@@ -86,6 +89,7 @@ export default function GradeDaHome({ filhotes }: { filhotes: FilhoteDaHome[] })
               <StaticPuppyCard {...filhote} priority={i === 0} waMedium="featured_home" waPlacement="featured_home" />
             </li>
           ))}
+          <CartaoDeFechamento origem="home-vitrine" />
         </ul>
       ) : (
         /* Cores sem filhote publicado permanecem no filtro, que
@@ -94,6 +98,10 @@ export default function GradeDaHome({ filhotes }: { filhotes: FilhoteDaHome[] })
           Não há filhote {rotuloAtivo.toLowerCase()} na vitrine agora.{" "}
           <a href={linkDaCorSemFoto(filtro, rotuloAtivo)} target="_blank" rel="noreferrer" data-wa-placement="featured_home">
             Perguntar pelo WhatsApp
+          </a>
+          {" "}ou{" "}
+          <a href={TELEFONE_LINK} data-phone-placement="featured_home">
+            ligar para {BRAND.contact.phoneDisplay}
           </a>
         </p>
       )}

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
-import { LastUpdated } from "@/components/common/LastUpdated";
 import { TOC } from "@/components/common/TOC";
 import { pageMetadata } from "@/lib/seo";
 import { buildFaqPageLD, buildWebPageLD } from "@/lib/structured-data";
 
 const path = "/faq-do-tutor";
-const lastUpdated = "2026-08-06T09:00:00.000Z";
 
 const faqItems = [
   {
@@ -94,6 +93,17 @@ export default function FaqDoTutorPage() {
           Reunimos os pontos mais importantes para preparar a casa, organizar os primeiros dias e acionar o suporte da criadora.
           Use esta página como referência rápida sempre que surgir uma dúvida sobre rotina, nutrição ou comportamento.
         </p>
+        {/* Capa pedida em 11/12/2026: a página abria sem imagem. Inteira, sem
+            corte, igual no celular e no computador. */}
+        <Image
+          src="/images/faq/capa-faq-do-tutor.webp"
+          alt="Ilustração: filhote de Lulu da Pomerânia creme numa sala preparada para recebê-lo, com caminha, tigelas e brinquedos"
+          width={1536}
+          height={1024}
+          sizes="(min-width: 896px) 848px, calc(100vw - 48px)"
+          priority
+          className="mt-6 h-auto w-full rounded-3xl border border-amber-200/60 shadow-lg"
+        />
       </header>
 
       <TOC items={tocItems} />
@@ -192,7 +202,6 @@ export default function FaqDoTutorPage() {
         </div>
       </section>
 
-      <LastUpdated contentTime={lastUpdated} />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }} />

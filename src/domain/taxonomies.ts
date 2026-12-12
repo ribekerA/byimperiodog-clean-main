@@ -30,7 +30,7 @@ export const PUPPY_COLORS = {
   particolor: {
     label: "Particolor",
     hex: "#C8C8C8",
-    seoKeywords: ["particolor", "bicolor", "malhado", "tricolor"],
+    seoKeywords: ["particolor", "manchadinho", "manchado", "bicolor", "malhado", "tricolor"],
   },
   chocolate: {
     label: "Chocolate",

@@ -13,6 +13,13 @@ import { FAIXA_PUBLICA } from "@/domain/pricing";
 export const FOUNDING_YEAR = 2013;
 
 /**
+ * Ano usado em todo texto "cria/especialista em Spitz/Lulu desde X".
+ * 11/12/2026: a responsável pediu um ano só, 2013, sem citar 2015.
+ * Fica igual ao FOUNDING_YEAR; o nome continua para não mexer nos imports.
+ */
+export const SPITZ_DESDE = FOUNDING_YEAR;
+
+/**
  * Identidade pública confirmada no Perfil da Empresa do Google.
  *
  * `GOOGLE_BUSINESS_PROFILE_URL` usa o Knowledge Graph id exibido pelo próprio
@@ -36,6 +43,33 @@ export const GOOGLE_REVIEWS_URL =
   "https://search.google.com/local/reviews?placeid=ChIJFwqx2DTLzpQRPZ-1dMMPGkA";
 export const GOOGLE_MAPS_PROFILE_URL =
   "https://www.google.com/maps?cid=4619021699972964157";
+
+// YouTube confirmado em 10/11/2026. TikTok, Facebook e Pinterest foram
+// confirmados pela responsável em 17/11/2026.
+export const SOCIAL_PROFILE_URLS = {
+  instagram: "https://www.instagram.com/byimperiodog",
+  tiktok: "https://www.tiktok.com/@byimperiodogs",
+  youtube: "https://youtube.com/@byimperiodog",
+  facebook: "https://www.facebook.com/byimperiodog",
+  pinterest: "https://www.pinterest.com/byimperiodog",
+  // Kwai, Threads e Blogger conferidos no ar em 11/12/2026.
+  kwai: "https://www.kwai.com/@byimperiodog",
+  threads: "https://www.threads.net/@byimperiodog",
+  // O antigo byimperiodog.blogspot.com mostra "Alerta de conteúdo sensível"
+  // e é de outra conta; este é o blog da conta atual, sem aviso.
+  blogger: "https://byimperiodog-guia.blogspot.com/",
+  google: GOOGLE_MAPS_PROFILE_URL,
+  // X, VSCO, Flickr e Tumblr conferidos no ar em 11/12/2026.
+  x: "https://x.com/byimperiodog",
+  vsco: "https://vsco.co/byimperiodog/gallery",
+  flickr: "https://www.flickr.com/people/byimperiodog",
+  tumblr: "https://www.tumblr.com/byimperiodog",
+  // Canal do WhatsApp enviado pela responsável; Bilibili e SnackVideo
+  // conferidos no ar em 11/12/2026.
+  whatsappCanal: "https://whatsapp.com/channel/0029VbDz0nzEquiQtJHrOC2Q",
+  bilibili: "https://space.bilibili.com/3747550400089938",
+  snackvideo: "https://www.snackvideo.com/@byimperiodog",
+} as const;
 
 /**
  * Não existe constante de "famílias atendidas" — e não deve passar a existir.
@@ -109,27 +143,36 @@ export const BRAND = {
   schema: {
     alternateNames: ["Canil By Imperio Dog", "Imperio Dog"],
     description:
-      `By Imperio Dog, em Bragança Paulista, SP, especializada em Spitz Alemão Anão (Lulu da Pomerânia) desde ${FOUNDING_YEAR}. Filhotes vacinados e vermifugados, com consulta veterinária, hemograma completo e pedigree.`,
+      `By Imperio Dog, em Bragança Paulista, SP, especializada em Spitz Alemão Anão (Lulu da Pomerânia) desde ${SPITZ_DESDE}. Filhotes vacinados e vermifugados, com consulta veterinária, hemograma completo e pedigree.`,
     knowsAbout: [
       "Spitz Alemão Anão",
       "Lulu da Pomerânia",
       "Pomeranian",
+      "Lulu da Pomerânia manchadinho (particolor)",
+      "Lulu da Pomerânia mesclado (merle)",
+      "Lulu da Pomerânia branco, creme, laranja, preto e chocolate",
       "socialização de filhotes",
     ],
     sameAs: [
-      "https://www.instagram.com/byimperiodog",
+      SOCIAL_PROFILE_URLS.instagram,
       // Os dois apontam para o mesmo Perfil da Empresa: o primeiro e o
       // identificador da entidade no Google, o segundo e a ficha no Maps.
       GOOGLE_BUSINESS_PROFILE_URL,
       GOOGLE_MAPS_PROFILE_URL,
-      // Canal confirmado como oficial pela responsavel em 10/11/2026. E o mesmo
-      // endereco que /contato ja publica.
-      "https://youtube.com/@byimperiodog",
-      // Perfis informados pelo usuário em 17/11/2026.
-      "https://www.tiktok.com/@byimperiodogs",
-      "https://www.facebook.com/byimperiodog",
-      // Confirmado como oficial pelo usuário em 17/11/2026 (aparece na página do Facebook).
-      "https://www.pinterest.com/byimperiodog",
+      SOCIAL_PROFILE_URLS.youtube,
+      SOCIAL_PROFILE_URLS.tiktok,
+      SOCIAL_PROFILE_URLS.facebook,
+      SOCIAL_PROFILE_URLS.pinterest,
+      SOCIAL_PROFILE_URLS.kwai,
+      SOCIAL_PROFILE_URLS.threads,
+      SOCIAL_PROFILE_URLS.blogger,
+      SOCIAL_PROFILE_URLS.x,
+      SOCIAL_PROFILE_URLS.vsco,
+      SOCIAL_PROFILE_URLS.flickr,
+      SOCIAL_PROFILE_URLS.tumblr,
+      SOCIAL_PROFILE_URLS.whatsappCanal,
+      SOCIAL_PROFILE_URLS.bilibili,
+      SOCIAL_PROFILE_URLS.snackvideo,
     ],
   },
 } as const;

@@ -30,7 +30,7 @@ export default function TOC({ toc, className, labelClassName, minDepth = 2, maxD
       <ul className="space-y-1 border-l border-border pl-3">
         {flat.map(i => (
           <li key={i.id} className={clsx('transition-colors', active===i.id ? 'text-brand font-medium' : 'text-text-soft hover:text-text')}>
-            <a href={`#${i.id}`} className={clsx('block py-0.5 line-clamp-2 leading-snug', i.depth === 3 && 'ml-3 text-[12px]')} onClick={(e)=>{
+            <a href={`#${i.id}`} className={clsx('block py-1 line-clamp-2 leading-snug', i.depth === 3 && 'ml-3 text-[12px]')} onClick={(e)=>{
               e.preventDefault();
               const el = document.getElementById(i.id);
               if(el) {

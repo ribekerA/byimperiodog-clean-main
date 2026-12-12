@@ -3,6 +3,7 @@
 import { MessageCircle, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
 
 interface Props {
@@ -81,6 +82,7 @@ export default function FloatingReadCTA({ whatsappUrl }: Props) {
         <MessageCircle className="h-4 w-4 flex-shrink-0" aria-hidden />
         Conversar no WhatsApp
       </a>
+      <BotaoLigar formato="numero" local="blog_floating" className="mt-2 w-full rounded-xl px-4 py-2.5 text-sm" />
 
       <p className="mt-2 text-center text-xs text-zinc-500">
         ⚡ Atendimento todos os dias · Sem compromisso

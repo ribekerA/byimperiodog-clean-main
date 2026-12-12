@@ -1,6 +1,6 @@
 "use client";
 
-import { Facebook, Link as LinkIcon, Twitter } from "lucide-react";
+import { Facebook, Link as LinkIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { trackShare } from "@/lib/events";
@@ -69,7 +69,7 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
   const shareOnTwitter = () => {
     const target = encodeURIComponent(shareTarget.replace("%SOURCE%", "twitter"));
     const text = encodeURIComponent(title);
-    openWindow(`https://twitter.com/intent/tweet?text=${text}&url=${target}`);
+    openWindow(`https://x.com/intent/post?text=${text}&url=${target}`);
     trackShare("twitter", title);
   };
 
@@ -117,10 +117,13 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
       <button
         type="button"
         onClick={shareOnTwitter}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1d9bf0] text-white shadow-soft transition hover:scale-110 focus-ring"
-        aria-label="Compartilhar no X (Twitter)"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black text-white shadow-soft transition hover:scale-110 focus-ring"
+        aria-label="Compartilhar no X"
       >
-        <Twitter className="h-5 w-5" aria-hidden />
+        {/* Logo atual do X (o passarinho do Twitter saiu em 2023). */}
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden>
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
       </button>
 
       {/* Pinterest — alto alcance para conteúdo visual de pets */}

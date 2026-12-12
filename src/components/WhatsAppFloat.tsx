@@ -16,7 +16,10 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
+import { INTERNATIONAL_WHATSAPP_MESSAGES, type SiteLanguage } from "@/lib/site-language";
+import { rotuloDaPagina, textoComOrigem } from "@/lib/whatsapp-ref";
 
 const WA_PHONE = process.env.NEXT_PUBLIC_WA_PHONE?.replace(/\D/g, "") ?? "5511968633239";
 
@@ -77,7 +80,7 @@ function resolveMessage(pathname: string): string {
 // celular); ali o botão global colidiria com ele. A vitrine e as listas por
 // cor, sexo e estado ficavam sem nenhum WhatsApp na primeira tela do celular
 // (auditoria de 17/11/2026), então voltam a mostrar o botão.
-const LISTAS_DA_VITRINE = new Set(["cor", "sexo", "sao-paulo", "minas-gerais", "rio-de-janeiro"]);
+const LISTAS_DA_VITRINE = new Set(["cor", "sexo", "cidade", "sao-paulo", "minas-gerais", "rio-de-janeiro"]);
 
 function hasOwnWhatsAppCta(pathname: string): boolean {
   const partes = pathname.split("/").filter(Boolean);
@@ -85,7 +88,7 @@ function hasOwnWhatsAppCta(pathname: string): boolean {
   return !LISTAS_DA_VITRINE.has(partes[1]);
 }
 
-export function WhatsAppFloat() {
+export function WhatsAppFloat({ language = "pt-BR" }: { language?: SiteLanguage }) {
   const pathname = usePathname() ?? "/";
   const [visible, setVisible] = useState(false);
   const [pulse, setPulse] = useState(false);
@@ -94,9 +97,9 @@ export function WhatsAppFloat() {
   const firstPulse = useRef(false);
   const scrollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rafPending = useRef(false);
-  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const buttonRef = useRef<HTMLDivElement | null>(null);
   const whatsappUrl = useWhatsAppLink(
-    `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(resolveMessage(pathname))}`,
+    `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(textoComOrigem(language === "pt-BR" ? resolveMessage(pathname) : INTERNATIONAL_WHATSAPP_MESSAGES[language], `botão flutuante · pág. ${rotuloDaPagina(pathname)}`))}`,
   );
 
   // Aparece após 3 s — não perturba CLS / LCP
@@ -123,6 +126,7 @@ export function WhatsAppFloat() {
   // (ex.: grid de benefícios da home) — evita cobrir texto/CTAs abaixo dele.
   useEffect(() => {
     const BUTTON_SIZE = 56;
+    const ALTURA_DOS_DOIS = 56 + 12 + 48; // WhatsApp + espaço + Ligar (empilhados)
     const MARGIN = 20;
     const BUFFER = 12;
 
@@ -144,7 +148,7 @@ export function WhatsAppFloat() {
         : {
             left: vw - MARGIN - BUTTON_SIZE - BUFFER,
             right: vw,
-            top: vh - MARGIN - BUTTON_SIZE - BUFFER,
+            top: vh - MARGIN - ALTURA_DOS_DOIS - BUFFER,
             bottom: vh,
           };
       let hit = false;
@@ -217,11 +221,21 @@ export function WhatsAppFloat() {
         não tem href para o ouvinte delegado casar. data-wa-cta é o que o
         coloca no mesmo caminho de medição dos outros — sem onClick de
         tracking aqui, que seria o segundo caminho para o mesmo clique. */}
-    <button
+    {/* WhatsApp em cima e Ligar embaixo, na vertical (pedido de 09/12/2026); some junto
+        com ele: o grupo inteiro é o que se mede contra as zonas seguras. */}
+    <div
       ref={buttonRef}
+      className={[
+        "fixed bottom-safe right-5 z-[9998] flex flex-col items-center gap-3 transition-all duration-200",
+        hidden
+          ? "opacity-0 pointer-events-none translate-y-2 motion-reduce:transition-none"
+          : "opacity-100 pointer-events-auto translate-y-0",
+      ].join(" ")}
+    >
+    <button
       type="button"
       onClick={handleClick}
-      aria-label="Falar no WhatsApp com a criadora"
+      aria-label={{ "pt-BR": "Falar no WhatsApp com a criadora", en: "Chat with the breeder on WhatsApp", es: "Hablar con la criadora por WhatsApp" }[language]}
       data-wa-cta="true"
       data-wa-placement="floating_button"
       className={[
@@ -229,7 +243,6 @@ export function WhatsAppFloat() {
         // home bar do iOS) com --consent-banner-height, senão o banner de cookies
         // cobre este botão inteiro no celular. z-9998 fica abaixo do banner de
         // propósito: quem tem de sair da frente é o botão, não o consentimento.
-        "fixed bottom-safe right-5 z-[9998]",
         // Size — 56×56 (WCAG touch target)
         "flex h-14 w-14 items-center justify-center rounded-full",
         // Colour — o verde claro é o que as pessoas reconhecem como WhatsApp, mas o
@@ -244,10 +257,6 @@ export function WhatsAppFloat() {
         "active:scale-95 active:brightness-95",
         // Pulse animation
         pulse ? "animate-wa-pulse" : "",
-        // Some durante o scroll ativo ou ao sobrepor uma zona segura — respeita prefers-reduced-motion (some sem transição)
-        hidden
-          ? "opacity-0 pointer-events-none translate-y-2 motion-reduce:transition-none"
-          : "opacity-100 pointer-events-auto translate-y-0",
       ].filter(Boolean).join(" ")}
     >
       {/* WhatsApp SVG (inline para zero‐dependency, optimised path) */}
@@ -262,6 +271,8 @@ export function WhatsAppFloat() {
         <path d="M12.001 2C6.478 2 2 6.478 2 12c0 1.85.503 3.58 1.376 5.063L2 22l5.09-1.356A9.94 9.94 0 0 0 12.001 22C17.523 22 22 17.522 22 12S17.523 2 12.001 2Zm0 18.182a8.156 8.156 0 0 1-4.165-1.14l-.298-.178-3.02.804.817-2.96-.194-.305A8.167 8.167 0 0 1 3.82 12c0-4.51 3.67-8.182 8.182-8.182C16.512 3.818 20.182 7.49 20.182 12S16.512 20.182 12 20.182Zm4.49-6.12c-.247-.123-1.456-.72-1.682-.8-.226-.083-.39-.123-.556.122-.165.247-.638.8-.782.966-.144.164-.288.184-.534.06-.248-.123-1.046-.386-1.993-1.228-.737-.655-1.236-1.466-1.38-1.713-.145-.247-.016-.38.108-.503.11-.11.247-.288.37-.431.124-.144.165-.247.248-.412.082-.165.041-.309-.02-.432-.062-.123-.557-1.34-.762-1.836-.2-.48-.404-.415-.556-.423l-.474-.008c-.165 0-.432.062-.659.309-.226.247-.864.845-.864 2.061s.885 2.39 1.007 2.555c.124.165 1.745 2.664 4.228 3.734.59.255 1.05.407 1.41.521.592.19 1.131.163 1.557.1.475-.07 1.457-.596 1.663-1.17.206-.576.206-1.07.144-1.17-.06-.103-.224-.165-.473-.288Z" />
       </svg>
     </button>
+    <BotaoLigar language={language} local="floating_button" className="botao-ligar--flutuante h-12 w-12 rounded-full" />
+    </div>
     </>
   );
 }

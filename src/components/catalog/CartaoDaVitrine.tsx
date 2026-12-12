@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 
 import { SimuladorDeParcelas } from "@/components/catalog/SimuladorDeParcelas";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { partesDoPrecoDaVitrine, textoAPartirDeNoPix } from "@/domain/pricing";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
@@ -61,15 +62,19 @@ export default function CartaoDaVitrine({ slug, name, cardTitle, color, cor, sex
   );
   const waLink = useWhatsAppLink(baseWaLink);
 
+  // Desenho editorial de 11/12/2026: foto quadrada grande em cima, depois raça,
+  // cor e sexo, disponibilidade e preço. WhatsApp é a ação principal; telefone
+  // e "Ver o filhote" ficam lado a lado, como ações secundárias.
   return (
-    <article className="vc">
+    <article className="vc vc2">
       <div className="vc-corpo">
+        <div className="vc-midia">
         <Link href={`/filhotes/${slug}`} tabIndex={-1} aria-hidden="true" className="vc-foto">
           {foto && (
             <Image
               src={capa ?? foto}
               fill
-              sizes="(min-width: 1024px) 220px, (min-width: 640px) 25vw, 46vw"
+              sizes="(min-width: 1280px) 420px, (min-width: 700px) 46vw, 94vw"
               quality={75}
               // O link em volta é aria-hidden (o título do cartão já leva à página),
               // então o leitor de tela não ouve isto duas vezes. O texto existe para
@@ -80,21 +85,23 @@ export default function CartaoDaVitrine({ slug, name, cardTitle, color, cor, sex
             />
           )}
         </Link>
-
-        {/* data-wa-safe-zone: no celular a bolha do WhatsApp cobria o nome e o
-            preço do cartão (auditoria de UX de 17/11/2026); sobre o texto ela sai da frente. */}
-        <div data-wa-safe-zone className="vc-painel">
           <p className="vc-selo">
             <CircleCheck aria-hidden="true" strokeWidth={2.2} />
             <span>Disponível agora</span>
           </p>
+        </div>
 
+        {/* data-wa-safe-zone: no celular a bolha do WhatsApp cobria o nome e o
+            preço do cartão (auditoria de UX de 17/11/2026); sobre o texto ela sai da frente. */}
+        <div data-wa-safe-zone className="vc-painel">
           <h3 className="vc-nome">
             <Link href={`/filhotes/${slug}`} aria-label={`Ver galeria e detalhes de ${name}`}>
-              Spitz Alemão Anão {cardTitle ?? `${corLabel} • ${sexLabel}`}{" "}
+              <span className="vc-nome-raca">Spitz Alemão Anão</span>{" "}
+              <span className="vc-nome-ref">{cardTitle ?? `${corLabel} • ${sexLabel}`}</span>{" "}
               <span className="vc-nome-lulu">(Lulu da Pomerânia)</span>
             </Link>
           </h3>
+          {/* 12/12/2026: código é interno, só vai na mensagem do WhatsApp. */}
 
           {/* Os {" "} não são enfeite: sem eles o texto vira "A partir deR$ 4.500no Pix"
               e o portão e2e de smoke.spec.ts não encontra a frase. */}
@@ -115,10 +122,12 @@ export default function CartaoDaVitrine({ slug, name, cardTitle, color, cor, sex
         </div>
       </div>
 
+      <div className="vc-acoes-linha">
       <a
         href={waLink}
         data-wa-placement="puppy_card"
         data-wa-puppy={slug}
+        data-wa-ref={[corLabel, sexLabel].filter(Boolean).join(" · ")}
         rel="noreferrer"
         target="_blank"
         className="vc-acao"
@@ -128,11 +137,15 @@ export default function CartaoDaVitrine({ slug, name, cardTitle, color, cor, sex
         <span>{perguntarPeloFilhote(corLabel, sexLabel)}</span>
         <ChevronRight aria-hidden="true" strokeWidth={2.4} />
       </a>
+      </div>
 
-      {/* Botão para abrir a ficha do filhote, pedido pelo usuário em 26/11/2026. */}
-      <Link href={`/filhotes/${slug}`} className="vc-ver" aria-label={`Ver o filhote: ${name}`}>
-        Ver o filhote
-      </Link>
+      <div className="vc-secundarias">
+        <BotaoLigar formato="so-numero" local="puppy_card" className="vc-ligar" />
+        {/* Botão para abrir a ficha do filhote, pedido em 26/11/2026. */}
+        <Link href={`/filhotes/${slug}`} className="vc-ver" aria-label={`Ver o filhote: ${name}`}>
+          Saiba mais
+        </Link>
+      </div>
     </article>
   );
 }

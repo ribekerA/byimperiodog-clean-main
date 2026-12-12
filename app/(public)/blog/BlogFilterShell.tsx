@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 
 import BlogCard from "@/components/blog/BlogCard";
-import { FOUNDING_YEAR } from "@/domain/config";
+import Festao from "@/components/common/Festao";
+import NatalCartao from "@/components/common/NatalCartao";
+import { SPITZ_DESDE } from "@/domain/config";
 import { BLOG_CATEGORIES, filterBlogPosts, type BlogListPost } from "@/lib/blog/categories";
 
 /**
@@ -25,6 +27,16 @@ import { BLOG_CATEGORIES, filterBlogPosts, type BlogListPost } from "@/lib/blog/
  * `replaceState`, entao o link continua compartilhavel. Sem JavaScript, essas
  * URLs abrem a listagem completa em vez de erro.
  */
+/** Foto pequena de cada categoria: fotos reais de filhotes do canil. */
+const FOTO_DA_CATEGORIA: Record<string, string> = {
+  todos: "/images/blog/categoria-todos.webp?v=20261212",
+  comportamento: "/images/blog/categoria-comportamento.webp?v=20261212",
+  saude: "/images/blog/categoria-saude.webp?v=20261212",
+  preco: "/images/blog/categoria-preco.webp?v=20261212",
+  cuidados: "/images/blog/categoria-cuidados.webp?v=20261212",
+  raca: "/images/blog/categoria-raca.webp?v=20261212",
+};
+
 export default function BlogFilterShell({
   posts,
   children,
@@ -85,37 +97,28 @@ export default function BlogFilterShell({
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero */}
-      <section className="faixa-topo relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-zinc-900 px-5 py-16 sm:py-20">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 60%, #059669 0%, transparent 50%), radial-gradient(circle at 80% 30%, #065f46 0%, transparent 50%)",
-          }}
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-4xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-700/60 bg-emerald-900/50 px-4 py-1 text-xs font-bold uppercase tracking-widest text-emerald-300">
-            {/* Era "Conteúdo Premium · Gratuito": as duas palavras juntas se contradiziam
-                e soavam a anúncio (crítica de design de 17/11/2026). */}
-            Blog da By Imperio Dog
-          </span>
-          <h1 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-            Tudo que você precisa saber sobre o{" "}
-            <span className="text-emerald-400">Spitz Alemão Anão</span>{" "}
-            <span className="text-zinc-300 text-2xl sm:text-3xl font-normal">(Lulu da Pomerânia)</span>
+      {/* Topo editorial (11/12/2026): banner com Spitz de varias cores e idades.
+          No PC o texto fica num painel verde a esquerda e a foto a direita; no
+          celular o texto vem em cima e a versao vertical da foto embaixo.
+          `<picture>` troca o arquivo pela largura da tela, sem baixar os dois. */}
+      <section className="blog-topo" aria-labelledby="blog-titulo">
+        <div className="blog-topo-miolo">
+          <p className="blog-topo-selo">Blog da By Imperio Dog</p>
+          <h1 id="blog-titulo" className="blog-topo-titulo">
+            Tudo que você precisa saber sobre o Spitz Alemão Anão{" "}
+            <span className="blog-topo-lulu">(Lulu da Pomerânia)</span>
           </h1>
-          <p className="mt-4 text-base text-zinc-300 sm:text-lg">
-            Guias escritos pela criadora, que cria a raça desde {FOUNDING_YEAR}.
-            Sem jargão, sem enrolação.
+          <p className="blog-topo-sub">
+            Guias escritos pela criadora, que cria a raça desde {SPITZ_DESDE}: saúde, cuidados,
+            comportamento, cores e preço, com respostas claras para quem quer ter um Lulu.
           </p>
           {/* `action`/`method` continuam de pe como degradacao sem JavaScript. */}
           <form
             action="/blog"
             method="GET"
+            role="search"
             onSubmit={(event) => event.preventDefault()}
-            className="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row"
+            className="blog-topo-busca"
           >
             <label htmlFor="blog-search-hero" className="sr-only">
               Pesquisar artigos
@@ -127,22 +130,38 @@ export default function BlogFilterShell({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Buscar: saúde, rotina, comportamento, preço..."
-              className="flex-1 rounded-full border border-emerald-800/60 bg-emerald-950/70 px-5 py-3 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/60"
+              className="blog-topo-campo"
             />
-            <button
-              type="submit"
-              className="rounded-full bg-emerald-600 hover:bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition"
-            >
+            <button type="submit" className="blog-topo-botao">
               Buscar
             </button>
           </form>
         </div>
+        <picture className="blog-topo-foto">
+          {/* 12/12/2026: a mesma imagem no celular e no computador, a pedido da dona. */}
+          <img
+            src="/images/blog/blog-banner-spitz-cores.webp?v=20261212"
+            width={1536}
+            height={1024}
+            alt="Sete filhotes de Spitz Alemão Anão (Lulu da Pomerânia) nas cores branco, laranja, preto, creme, chocolate, azul merle e particolor, sentados numa sala verde e marfim com escova, pote de ração, pelúcia e estetoscópio"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
       </section>
 
+      <Festao />
+      <NatalCartao
+        personagem="rena"
+        className="natal-cartao-blog"
+        titulo="Um Natal com patinhas felizes"
+        frase="Prepare a casa, a rotina e o enxoval para receber o seu Lulu da Pomerânia nestas festas."
+        cta={{ href: "/blog/spitz-alemao-anao-filhote-primeiros-dias", label: "Ler o guia dos primeiros dias" }}
+      />
       <div className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
         {/* Category tabs */}
         <div className="sticky top-0 z-30 -mx-4 bg-white/95 backdrop-blur-sm sm:-mx-6 lg:-mx-8">
-          <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden">
+          <div className="blog-cats mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden">
             {[{ id: "todos", title: "Todos" }, ...BLOG_CATEGORIES].map((cat) => (
               // O href serve a quem abre em nova aba: o efeito de montagem le
               // `?categoria=` e reaplica o filtro. Para robo, nao serve nada — o
@@ -159,12 +178,19 @@ export default function BlogFilterShell({
                   event.preventDefault();
                   selectCategory(cat.id);
                 }}
-                className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
-                  categoria === cat.id && !term
-                    ? "border-emerald-600 bg-emerald-600 text-white"
-                    : "border-zinc-200 text-zinc-600 hover:border-emerald-400 hover:text-emerald-700"
-                }`}
+                aria-current={categoria === cat.id && !term ? "true" : undefined}
+                className={`blog-cat ${categoria === cat.id && !term ? "blog-cat-ativa" : ""}`}
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={FOTO_DA_CATEGORIA[cat.id] ?? FOTO_DA_CATEGORIA.todos}
+                  alt=""
+                  width={36}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
+                  className="blog-cat-foto"
+                />
                 {cat.title}
               </a>
             ))}

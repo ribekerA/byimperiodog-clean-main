@@ -2,6 +2,8 @@ import { CheckCircle, Clock, HeartHandshake, Shield } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import BotaoLigar from "@/components/common/BotaoLigar";
+import FaixaDePreco from "@/components/common/FaixaDePreco";
 import { WhatsAppIcon as WAIcon } from "@/components/icons/WhatsAppIcon";
 import LeadForm from "@/components/LeadForm";
 import TrustBar from "@/components/TrustBar";
@@ -166,6 +168,7 @@ export default function ReserveSeuFilhotePage() {
             <WAIcon size={18} className="mr-2 inline h-4 w-4" aria-hidden />
             Vamos conversar sobre o seu novo amor
           </a>
+          <BotaoLigar formato="numero" local="reserve_topo" className="!h-auto min-h-12 rounded-full px-6 py-2 text-sm" />
           <Link
             href={routes.filhotes}
             className={cn(
@@ -257,6 +260,7 @@ export default function ReserveSeuFilhotePage() {
               <WAIcon size={18} className="mr-2 inline h-4 w-4" aria-hidden />
               Reservar via WhatsApp
             </a>
+            <BotaoLigar formato="numero" local="reserve_fim" className="h-12 rounded-full px-6 text-sm" />
             <Link
               href={routes.sobre}
               className={cn(
@@ -269,6 +273,10 @@ export default function ReserveSeuFilhotePage() {
           </div>
         </div>
       </section>
+
+      <div className="px-4 pb-12">
+        <FaixaDePreco />
+      </div>
     </div>
   );
 }

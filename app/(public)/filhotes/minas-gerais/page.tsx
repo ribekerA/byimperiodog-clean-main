@@ -3,13 +3,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import StaticCatalog from "@/components/catalog/StaticCatalog";
+import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { buttonVariants } from "@/components/ui/button";
+import { CIDADES } from "@/content/cidades";
 import { puppiesPublicados } from "@/content/puppies-static";
 import { REGRA_DE_ENTREGA } from "@/domain/public-truth";
 import { cn } from "@/lib/cn";
 import { canonical } from "@/lib/seo.core";
-import { buildWebPageLD } from "@/lib/structured-data";
+import { buildFaqPageLD, buildWebPageLD } from "@/lib/structured-data";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://byimperiodog.com.br";
 const WA_PHONE = process.env.NEXT_PUBLIC_WA_PHONE?.replace(/\D/g, "") || "5511968633239";
@@ -130,6 +132,12 @@ export default function FilhotesMinasGeraisPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
+      {/* Dados estruturados (perguntas frequentes) das perguntas visíveis (10/12/2026). */}
+      <script
+        id="faq-mg-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqPageLD("/filhotes/minas-gerais", faqMG)) }}
+      />
 
       <div className="bg-[var(--bg)] pb-24 pt-16">
         {/* Hero Section */}
@@ -155,6 +163,7 @@ export default function FilhotesMinasGeraisPage() {
               <WhatsAppIcon className="h-5 w-5" />
               Vamos conversar sobre o seu novo amor
             </a>
+            <BotaoLigar formato="numero" local="cidade_topo" className="!h-auto min-h-12 rounded-lg px-6 py-2 text-sm" />
             <Link href="#vitrine" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>
               Ver a Vitrine de Filhotes
             </Link>
@@ -237,6 +246,20 @@ export default function FilhotesMinasGeraisPage() {
           </div>
         </section>
 
+        {/* Cidades do estado (10/12/2026): content/cidades.ts. */}
+        <section className="mx-auto mt-16 max-w-4xl px-5 text-center">
+          <h2 className="text-xl font-bold text-[var(--text)]">Famílias destas cidades</h2>
+          <ul className="mt-4 flex flex-wrap justify-center gap-2 text-sm">
+            {CIDADES.filter((c) => c.uf === "MG").map((c) => (
+              <li key={c.slug}>
+                <Link href={`/filhotes/cidade/${c.slug}`} className="rounded-full border border-[var(--border)] px-3 py-1.5 hover:border-[var(--brand)]">
+                  {c.nome} · {c.km} km do canil
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* CTA Final */}
         <section className="mx-auto mt-20 max-w-4xl px-5 text-center">
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 lg:p-12">
@@ -244,15 +267,18 @@ export default function FilhotesMinasGeraisPage() {
             <p className="mx-auto mt-4 max-w-2xl text-lg text-[var(--text-muted)]">
               Fale com a criadora e combine a retirada ou a entrega antes da reserva.
             </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ size: "lg" }), "mt-6 gap-2")}
+              className={cn(buttonVariants({ size: "lg" }), "gap-2")}
             >
               <WhatsAppIcon className="h-5 w-5" />
               Falar no WhatsApp
             </a>
+            <BotaoLigar formato="numero" local="cidade_fim" className="h-11 rounded-lg px-6 text-sm" />
+            </div>
           </div>
         </section>
       </div>
