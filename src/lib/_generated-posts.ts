@@ -2,48 +2,6 @@
 // Execute: node scripts/gen-contentlayer.mjs
 export const generatedPosts = [
   {
-    "slug": "alimentacao-spitz-alemao-anao",
-    "title": "Alimentação do Spitz Alemão Anão (Lulu da Pomerânia): Ração, Porções e Erros Comuns",
-    "seoTitle": "Alimentação do Spitz Alemão Anão (Lulu da Pomerânia)",
-    "description": "Como alimentar o Spitz Alemão Anão (Lulu da Pomerânia) do filhote ao adulto: escolher a ração, acertar a porção, petiscos e os erros que mais engordam o cão.",
-    "excerpt": "Como alimentar o Spitz Alemão Anão (Lulu da Pomerânia) do filhote ao adulto: escolher a ração, acertar a porção, petiscos e os erros que mais engordam o cão.",
-    "cover": "/images/blog/alimentacao-spitz-alemao-anao.webp",
-    "coverAlt": "Spitz Alemão Anão (Lulu da Pomerânia) laranja sentado ao lado do pote de ração na cozinha",
-    "date": "2026-12-11T00:00:00.000Z",
-    "updated": null,
-    "tags": [
-      "alimentacao spitz alemao anao (Lulu da Pomerânia)",
-      "racao lulu da pomerania",
-      "quantas vezes alimentar filhote",
-      "peso ideal cao pequeno"
-    ],
-    "category": "cuidados",
-    "author": "Equipe By Imperio Dog Sementinhas de Amor",
-    "readingTime": 4,
-    "url": "/blog/alimentacao-spitz-alemao-anao",
-    "bodyRaw": "Um cão de 2 a 3 quilos come pouco, e é exatamente por isso que cada grama conta. No Lulu, poucos petiscos a mais por dia já fazem diferença na balança. Este guia mostra como escolher a comida, acertar a porção e evitar os erros mais comuns.\n\n> As informações têm caráter educativo e não substituem consulta com médico-veterinário ou outro profissional habilitado.\n\n## Comida Completa e Balanceada em Primeiro Lugar\n\nA base da alimentação do Spitz Alemão Anão (Lulu da Pomerânia) deve ser um alimento **completo e balanceado** para a fase de vida do cão: filhote, adulto ou idoso. \"Completo e balanceado\" quer dizer que aquela comida, sozinha, entrega tudo o que o cão precisa.\n\nA WSAVA (associação mundial de veterinários de pequenos animais) publica um guia para ajudar tutores a escolher a comida. Algumas perguntas que ela sugere fazer ao fabricante:\n\n- **Quem formula a comida?** O ideal é ter um nutricionista veterinário ou um profissional com formação em nutrição animal na equipe.\n- **A empresa faz pesquisa e testes?** A WSAVA lembra que nenhuma empresa é obrigada a pesquisar para vender ração, então isso é um bom sinal de cuidado.\n- **A comida atende aos padrões de nutrientes reconhecidos** para a fase de vida do cão?\n- **Existe controle de qualidade** dos ingredientes e do produto final?\n\nA WSAVA não indica marcas. O papel dela é ensinar a ler o rótulo com mais atenção.\n\n## Filhote, Adulto e Idoso Comem Diferente\n\n- **Filhote:** precisa de comida específica para crescimento, dividida em várias refeições ao longo do dia. Filhotes de raças muito pequenas têm pouca reserva de energia, então não devem ficar muitas horas sem comer. O veterinário define quantas refeições são ideais.\n- **Adulto:** a maioria dos cães adultos se dá bem com duas refeições por dia, em horários fixos.\n- **Idoso:** a necessidade muda com a idade e com a saúde. Mudança de comida nessa fase é uma conversa para ter com o veterinário.\n\n![Ilustração: tutor servindo uma pequena porção de ração para um filhote de Spitz Alemão Anão (Lulu da Pomerânia) branco](/images/blog/alimentacao-spitz-alemao-anao-1.webp)\n\n## Como Acertar a Porção\n\nA tabela da embalagem é só o ponto de partida. Cada cão gasta energia de um jeito, então a porção certa é a que mantém o cão no peso ideal.\n\n1. **Pese a comida** numa balança de cozinha. Copo medidor erra fácil quando a porção é pequena.\n2. **Pese o cão** a cada duas ou três semanas e anote.\n3. **Observe o corpo:** você deve sentir as costelas com facilidade ao passar a mão, sem que elas apareçam de longe. Vista de cima, a cintura deve ser visível. A pelagem volumosa do Lulu engana o olho, por isso use as mãos.\n4. **Ajuste aos poucos** e com orientação do veterinário, se o peso subir ou descer.\n\nA WSAVA recomenda que o veterinário avalie o escore de condição corporal (uma nota que mostra se o cão está magro, no peso ou acima do peso) em toda consulta. Peça para ver essa avaliação.\n\n## Petiscos: Pequenos, Poucos e Contados\n\nUma regra muito usada por veterinários: petiscos não devem passar de cerca de 10% das calorias do dia. Num cão pequeno, isso é bem pouco. Algumas ideias:\n\n- Use grãos da própria ração do dia como recompensa no treino.\n- Quebre petiscos em pedacinhos bem pequenos.\n- Algumas frutas seguras, em pedaços mínimos, podem ser petisco. Veja a lista em [frutas que o Lulu pode comer](/blog/frutas-que-o-spitz-alemao-anao-pode-comer).\n\n## Erros Comuns na Alimentação\n\n- **Deixar comida à vontade o dia todo.** Fica difícil controlar quanto o cão come e perceber quando ele perde o apetite.\n- **Dar comida da mesa.** Além das calorias, alguns alimentos são tóxicos para cães, como chocolate, uva, uva-passa, cebola, alho e o adoçante xilitol.\n- **Trocar de ração de repente.** A troca deve ser gradual, em cerca de uma semana, misturando aos poucos a nova com a antiga, para evitar diarreia.\n- **Fazer comida caseira sem orientação.** Dieta caseira pode ser feita, mas precisa ser formulada por um nutricionista veterinário. Receita da internet costuma ter falta ou excesso de nutrientes.\n- **Esquecer da água.** Água fresca e limpa à vontade, o dia todo.\n\n## Quando Procurar o Veterinário\n\nProcure o veterinário se o seu Lulu:\n\n- ficar mais de um dia sem querer comer (no filhote, não espere tanto);\n- vomitar ou tiver diarreia repetidas vezes;\n- emagrecer ou engordar sem você ter mudado nada;\n- beber muito mais água do que o normal.\n\n## Perguntas Frequentes\n\n**Ração cara é sempre melhor?**\nNão necessariamente. Preço não garante qualidade. Use as perguntas da WSAVA e converse com o veterinário.\n\n**Posso dar ração de cão grande para o Lulu?**\nO ideal é uma ração para cães pequenos e para a fase de vida certa. O tamanho do grão também importa para a mastigação.\n\n**Quantas vezes por dia o filhote come?**\nFilhotes comem várias vezes ao dia. O número exato depende da idade e do peso, e o veterinário orienta. Veja também os [primeiros dias do filhote em casa](/blog/spitz-alemao-anao-filhote-primeiros-dias).\n\n## Continue Lendo\n\n- [Peso e desenvolvimento do Spitz Alemão Anão (Lulu da Pomerânia)](/blog/spitz-alemao-anao-peso-desenvolvimento)\n- [Quanto custa manter um Lulu](/blog/quanto-custa-manter-spitz-alemao)\n- [Saúde do Lulu da Pomerânia](/blog/saude-spitz-alemao-anao)\n\nDúvidas sobre a rotina do seu Lulu? [Fale com a nossa equipe](/contato) pelo WhatsApp (11) 96863-3239.\n",
-    "searchIntent": null,
-    "commercialIntent": null,
-    "primaryTopic": null,
-    "secondaryTopics": null,
-    "targetQuery": null,
-    "supportingQueries": null,
-    "searchDemandSource": null,
-    "searchDemandDate": null,
-    "reviewer": null,
-    "sources": [
-      "WSAVA — World Small Animal Veterinary Association | Global Nutrition Guidelines | https://wsava.org/global-guidelines/global-nutrition-guidelines/",
-      "WSAVA — World Small Animal Veterinary Association | Selecting a pet food for your pet (Global Nutrition Toolkit) | https://wsava.org/wp-content/uploads/2021/04/Selecting-a-pet-food-for-your-pet-updated-2021_WSAVA-Global-Nutrition-Toolkit.pdf"
-    ],
-    "status": "published",
-    "canonical": null,
-    "robots": null,
-    "schemaType": null,
-    "conversionGoal": null,
-    "relatedCommercialPage": null,
-    "cannibalizationRisk": null
-  },
-  {
     "slug": "castracao-spitz-alemao-anao",
     "title": "Castração do Spitz Alemão Anão (Lulu da Pomerânia): Quando Fazer, Benefícios e Cuidados",
     "seoTitle": "Castração do Spitz Alemão Anão (Lulu da Pomerânia): Guia",

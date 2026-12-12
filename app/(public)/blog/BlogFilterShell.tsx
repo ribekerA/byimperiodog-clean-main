@@ -29,12 +29,12 @@ import { BLOG_CATEGORIES, filterBlogPosts, type BlogListPost } from "@/lib/blog/
  */
 /** Foto pequena de cada categoria: fotos reais de filhotes do canil. */
 const FOTO_DA_CATEGORIA: Record<string, string> = {
-  todos: "/images/blog/categoria-todos.webp",
-  comportamento: "/images/blog/categoria-comportamento.webp",
-  saude: "/images/blog/categoria-saude.webp",
-  preco: "/images/blog/categoria-preco.webp",
-  cuidados: "/images/blog/categoria-cuidados.webp",
-  raca: "/images/blog/categoria-raca.webp",
+  todos: "/images/blog/categoria-todos.webp?v=20261212",
+  comportamento: "/images/blog/categoria-comportamento.webp?v=20261212",
+  saude: "/images/blog/categoria-saude.webp?v=20261212",
+  preco: "/images/blog/categoria-preco.webp?v=20261212",
+  cuidados: "/images/blog/categoria-cuidados.webp?v=20261212",
+  raca: "/images/blog/categoria-raca.webp?v=20261212",
 };
 
 export default function BlogFilterShell({

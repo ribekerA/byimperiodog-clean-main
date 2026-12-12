@@ -136,7 +136,15 @@ function main() {
   }
 
   const files = fs.readdirSync(postsDir).filter((f) => f.endsWith('.mdx'));
-  const posts = files.map(buildPost);
+  // 12/12/2026: post cujo endereço /blog/<slug> tem redirect 301 no netlify.toml
+  // (assunto consolidado num guia) não entra na lista do blog nem nos sitemaps:
+  // senão o blog e o Google apontam para uma página que só redireciona.
+  const toml = fs.existsSync(path.join(root, 'netlify.toml')) ? fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8') : '';
+  const redirecionados = new Set([...toml.matchAll(/from\s*=\s*"\/blog\/([a-z0-9-]+)"/g)].map((m) => m[1]));
+  const posts = files.map(buildPost).filter((p) => {
+    if (redirecionados.has(p.slug)) { console.log('[gen-contentlayer] fora da lista (redirect 301): ' + p.slug); return false; }
+    return true;
+  });
 
   // Sort by date desc
   posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

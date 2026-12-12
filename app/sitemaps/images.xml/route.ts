@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { puppiesPublicados } from "@/content/puppies-static";
 import { GALLERY_VIDEOS } from "@/domain/gallery-videos";
 import { getImageSize } from "@/lib/_generated-image-sizes";
+import { generatedPosts } from "@/lib/_generated-posts";
 
 export const revalidate = 300;
 
@@ -61,6 +62,24 @@ export async function GET() {
     paginas.push({
       loc: `${site}/galeria/${video.slug}`,
       imagens: [{ loc: site + video.poster, title: video.title }],
+    });
+  }
+
+  // ─── Capa e ilustrações de cada artigo → a página do artigo (12/12/2026) ──
+  // Antes o blog ficava fora desta lista e as ilustrações não chegavam ao
+  // Google Imagens. A legenda é o texto alternativo escrito no próprio artigo.
+  for (const post of generatedPosts as ReadonlyArray<{ slug: string; title: string; cover?: string; coverAlt?: string; bodyRaw?: string }>) {
+    const candidatas: Imagem[] = [];
+    if (post.cover) candidatas.push({ loc: post.cover, title: post.coverAlt ?? post.title });
+    for (const m of String(post.bodyRaw ?? "").matchAll(/!\[([^\]]*)\]\((\/images\/[^)\s]+)\)/g)) {
+      candidatas.push({ loc: m[2], title: m[1] || post.title });
+    }
+    const imagens = candidatas.filter((i) => existe(i.loc) && !jaUsadas.has(i.loc));
+    if (imagens.length === 0) continue;
+    imagens.forEach((i) => jaUsadas.add(i.loc));
+    paginas.push({
+      loc: `${site}/blog/${post.slug}`,
+      imagens: imagens.map((i) => ({ loc: site + i.loc, title: i.title })),
     });
   }
 
