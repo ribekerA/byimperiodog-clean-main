@@ -10,7 +10,7 @@ import type { CSSProperties } from "react";
 import { WHATSAPP_NUMBER, buildWhatsAppLink } from "@/lib/whatsapp";
 
 type Props = {
-  /** Onde o cartão está, vai no código da mensagem: [ref: vitrine]. */
+  /** Onde o cartão está, vai na campanha do link; a referência interna é acrescentada só no clique (whatsapp-ref.ts). */
   origem: string;
   /** Recorte da página, se houver (cor ou sexo). */
   interesse?: string;
@@ -24,8 +24,8 @@ const TELEFONE_VISIVEL = "(11) 96863-3239";
 
 export default function CartaoDeFechamento({ origem, interesse, fotoFundo }: Props) {
   const mensagem = interesse
-    ? `Olá! Não encontrei o ${interesse} que procuro na vitrine. Pode me avisar das próximas ninhadas? [ref: ${origem}]`
-    : `Olá! Quero ser avisado(a) das próximas ninhadas de Spitz Alemão Anão. [ref: ${origem}]`;
+    ? `Olá! Não encontrei o ${interesse} que procuro na vitrine. Pode me avisar das próximas ninhadas?`
+    : `Olá! Quero ser avisado(a) das próximas ninhadas de Spitz Alemão Anão.`;
   const wa = buildWhatsAppLink({
     message: mensagem,
     utmSource: "site",
