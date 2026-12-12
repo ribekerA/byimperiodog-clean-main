@@ -14,6 +14,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { rotuloDaCategoria } from "@/lib/blog/categories";
+import { capaLocal } from "@/lib/blog/normalize";
 import { BLUR_DATA_URL } from "@/lib/placeholders";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -124,7 +125,7 @@ export function FeaturedBlogCard({ post }: { post: BlogCardPost }) {
         <div className="relative aspect-[16/10] w-full sm:h-full sm:aspect-auto">
           {post.cover_url ? (
             <Image
-              src={post.cover_url}
+              src={capaLocal(post.cover_url) ?? post.cover_url}
               alt={post.cover_alt || post.title}
               fill
               priority
@@ -162,7 +163,7 @@ export default function BlogCard({ post }: { post: BlogCardPost }) {
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-emerald-50 shrink-0">
         {post.cover_url ? (
           <Image
-            src={post.cover_url}
+            src={capaLocal(post.cover_url) ?? post.cover_url}
             alt={post.cover_alt || post.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

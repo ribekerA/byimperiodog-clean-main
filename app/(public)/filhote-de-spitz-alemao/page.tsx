@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import FaixaDePreco from "@/components/common/FaixaDePreco";
 import { RelatedPages } from "@/components/common/RelatedPages";
 import { buildArticleLD } from "@/lib/schema";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -176,6 +177,8 @@ export default function FilhoteDeSpitzPage() {
           )}
         </div>
       </section>
+
+      <FaixaDePreco />
 
       <RelatedPages links={[
         { label: "Spitz Alemão Anão (Lulu da Pomerânia) — Raça Completa", href: "/spitz-alemao",              desc: "Tudo sobre a raça antes de decidir" },

@@ -254,6 +254,13 @@
 # Os tres de filhote sao do tempo em que o slug comecava com "lulu-da-pomerania";
 # o particolor macho nao tem mais ficha, entao vai para a pagina da cor.
 # `force` porque nao ha pagina com esses slugs para o redirect atropelar.
+# Artigo antigo sobre calor que o Google ainda visita: segue para o guia de passeios, que traz os cuidados no calor.
+[[redirects]]
+  from = "/blog/como-cuidar-lulu-calor"
+  to = "/blog/spitz-alemao-anao-exercicios-passeios"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/blog/como-alimentar-spitz-alemao"
   to = "/guias/spitz-alemao-anao-alimentacao"

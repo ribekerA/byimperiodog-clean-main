@@ -168,6 +168,12 @@ export default function PuppyDetailPanel({
         <h2 className="text-sm font-semibold text-zinc-900">Ficha do filhote</h2>
         <p className="mt-1 text-sm leading-relaxed text-zinc-700">{description}</p>
         <dl className="mt-3 grid gap-3 border-t border-zinc-100 pt-3 text-sm sm:grid-cols-2">
+          {/* 12/12/2026: código é interno, só vai na mensagem do WhatsApp. */}
+          <div><dt className="font-semibold text-zinc-800">Cor</dt><dd className="mt-0.5 text-zinc-600">{corLabel}</dd></div>
+          <div><dt className="font-semibold text-zinc-800">Sexo</dt><dd className="mt-0.5 text-zinc-600">{sexLabel}</dd></div>
+          {priceCents != null && priceCents > 0 ? (
+            <div><dt className="font-semibold text-zinc-800">Preço</dt><dd className="mt-0.5 text-zinc-600">{textoAPartirDeNoPix(priceCents)}</dd></div>
+          ) : null}
           <div><dt className="font-semibold text-zinc-800">Idade</dt><dd className="mt-0.5 text-zinc-600">3 meses</dd></div>
           <div><dt className="font-semibold text-zinc-800">Temperamento</dt><dd className="mt-0.5 text-zinc-600">Perfil típico da raça: alerta, inteligente, afetuoso e vivaz. O comportamento individual varia conforme genética, socialização e experiências.</dd></div>
         </dl>

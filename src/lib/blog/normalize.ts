@@ -20,3 +20,15 @@ export function sanitizeCategory(value: unknown): string | null {
   const str = String(value).trim();
   return str ? str : null;
 }
+
+/**
+ * Capa de post do banco gravada com o endereço completo do próprio site
+ * ("https://byimperiodog.com.br/images/..."). O otimizador de imagem busca esse
+ * endereço, recebe o redirecionamento para o www e devolve erro: o card ficava
+ * sem capa, só com o texto alternativo. Endereço do próprio site vira caminho
+ * local; qualquer outro passa como veio.
+ */
+export function capaLocal(url: string | null | undefined): string | null {
+  if (!url) return null;
+  return url.replace(/^https?:\/\/(www\.)?byimperiodog\.com\.br(?=\/)/i, "");
+}

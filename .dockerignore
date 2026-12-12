@@ -1,0 +1,13 @@
+.git
+.next*
+.open-next
+.wrangler
+.cloudflare-build-*.json
+node_modules
+coverage
+playwright-report
+test-results
+.env
+.env.*
+*.pem
+*.key

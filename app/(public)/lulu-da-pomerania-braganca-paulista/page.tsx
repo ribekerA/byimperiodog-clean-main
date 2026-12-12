@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import FaixaDePreco from "@/components/common/FaixaDePreco";
 import { RelatedPages } from "@/components/common/RelatedPages";
 import { SPITZ_DESDE } from "@/domain/config";
 import { REGRA_DE_ENTREGA } from "@/domain/public-truth";
@@ -149,6 +150,8 @@ export default function LuluBragancaPage() {
           )}
         </div>
       </section>
+
+      <FaixaDePreco />
 
       <RelatedPages links={[
         { label: "Canil — Interior de SP",      href: "/canil-spitz-alemao-interior-sp", desc: "Cidades atendidas no interior paulista" },

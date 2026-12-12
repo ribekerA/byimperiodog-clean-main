@@ -167,6 +167,10 @@ export default defineConfig([
     "test-results/**",
     "reports/**",
     "midia-original/**",
+    // Ferramentas de publicação na Cloudflare (Worker e Docker), fora do site.
+    "deploy/**",
+    ".imperio-deploy-run.mjs",
+    ".sheet.mjs",
     "next-env.d.ts",
     "src/components/clientPhotos.ts",
     "src/lib/_generated-image-sizes.ts",

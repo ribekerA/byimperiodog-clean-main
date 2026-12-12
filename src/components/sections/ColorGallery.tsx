@@ -104,7 +104,7 @@ export default function ColorGallery() {
                   src="/images/blog/cores-spitz-alemao-anao-qual-mais-cara-1.webp"
                   alt="Ilustração de três filhotes de Spitz Alemão Anão (Lulu da Pomerânia): laranja, creme e preto"
                   fill
-                  sizes="(max-width: 1024px) calc(50vw - 28px), 231px"
+                  sizes="(max-width: 1024px) 100vw, 480px"
                   className="object-cover object-[50%_35%] transition duration-500 group-hover:scale-108"
                 />
                 <div
@@ -116,9 +116,9 @@ export default function ColorGallery() {
               <div className="absolute bottom-0 left-0 right-0 p-4">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-white/55">Laranja, creme, preto e mais</p>
                 <p className="mt-0.5 text-lg font-bold text-white">Todas as cores</p>
-                <p className="mt-0.5 text-xs font-semibold text-amber-200/90">Todos os filhotes em um só lugar</p>
+                <p className="mt-0.5 text-xs font-semibold text-amber-200/90">Conheça cada pelagem da raça</p>
                 <span className="cores-cta mt-2.5">
-                  Ver vitrine <span aria-hidden="true">→</span>
+                  Conhecer as cores <span aria-hidden="true">→</span>
                 </span>
               </div>
               <div
@@ -142,7 +142,7 @@ export default function ColorGallery() {
                     src={cor.image}
                     alt={`Ilustração de filhote de Spitz Alemão Anão (Lulu da Pomerânia) ${cor.label.toLowerCase()}`}
                     fill
-                    sizes="(max-width: 1024px) calc(50vw - 28px), 231px"
+                    sizes="(max-width: 1024px) 100vw, 480px"
                     className="object-cover transition duration-500 group-hover:scale-108"
                   />
                   {/* Gradiente */}

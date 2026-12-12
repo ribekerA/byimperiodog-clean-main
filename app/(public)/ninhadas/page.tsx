@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import FaixaDePreco from "@/components/common/FaixaDePreco";
 import { RelatedPages } from "@/components/common/RelatedPages";
 import { buildArticleLD } from "@/lib/schema";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -87,6 +88,8 @@ export default function NinhadasPage() {
           mostra fotos reais de cada combinação de cor e sexo com que trabalhamos.
         </p>
       </section>
+
+      <FaixaDePreco />
 
       <RelatedPages links={[
         { label: 'Vitrine de filhotes', href: '/filhotes', desc: 'Fotos reais de cada cor e sexo' },

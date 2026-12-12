@@ -36,7 +36,10 @@ export const metadata: Metadata = {
   // não geravam clique, porque o nome não estava no título do resultado.
   // Escrever a marca aqui não duplica nada, justamente porque o template não
   // se aplica a esta página.
-  title: { absolute: BRAND.fullName },
+  // 12/12/2026: a palavra buscada vem primeiro e a marca fica no fim, como
+  // fazem os concorrentes que aparecem acima na busca "canil lulu da pomerania".
+  // Todas as palavras do título anterior continuam aqui.
+  title: { absolute: `Canil Spitz Alemão Anão Lulu da Pomerânia em SP | ${BRAND.name}` },
   // A description tinha 218 caracteres. O Google corta perto de 155 (menos
   // ainda no celular, de onde vêm 90% dos cliques), então "13 anos, 180+
   // famílias. Entregamos em todo o Brasil." nunca chegava a ser lido. Encurtada

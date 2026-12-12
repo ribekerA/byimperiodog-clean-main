@@ -138,11 +138,11 @@ export default function BlogFilterShell({
           </form>
         </div>
         <picture className="blog-topo-foto">
-          <source media="(min-width: 900px)" srcSet="/images/blog/blog-banner-spitz-cores.webp" width={1536} height={1024} />
+          {/* 12/12/2026: a mesma imagem no celular e no computador, a pedido da dona. */}
           <img
-            src="/images/blog/blog-banner-spitz-cores-celular.webp"
-            width={1122}
-            height={1402}
+            src="/images/blog/blog-banner-spitz-cores.webp?v=20261212"
+            width={1536}
+            height={1024}
             alt="Sete filhotes de Spitz Alemão Anão (Lulu da Pomerânia) nas cores branco, laranja, preto, creme, chocolate, azul merle e particolor, sentados numa sala verde e marfim com escova, pote de ração, pelúcia e estetoscópio"
             fetchPriority="high"
             decoding="async"

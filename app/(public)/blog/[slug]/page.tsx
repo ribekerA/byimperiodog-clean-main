@@ -32,6 +32,7 @@ import { autorDoBlog } from "@/lib/blog/autores";
 import { rotuloDaCategoria } from "@/lib/blog/categories";
 import { isCommentablePostId } from "@/lib/blog/commentable";
 import { compileBlogMdx, demoteBodyH1Plugin } from "@/lib/blog/mdx/compile";
+import { capaLocal } from "@/lib/blog/normalize";
 import { isPublishableSupabasePost } from "@/lib/blog/publishable";
 import { estimateReadingTime } from "@/lib/blog/reading-time";
 import { getRelatedUnified } from "@/lib/blog/related";
@@ -98,6 +99,7 @@ async function fetchSupabasePost(slug: string): Promise<Post | null> {
 
     if (!error && data) {
       const post = data as Post;
+      post.cover_url = capaLocal(post.cover_url);
       if (isPublishableSupabasePost(post)) return post;
     }
   } catch {
@@ -465,7 +467,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                       key={relatedPost.slug}
                       href={`/blog/${relatedPost.slug}`}
                       title={relatedPost.title}
-                      coverUrl={relatedPost.cover_url}
+                      coverUrl={capaLocal(relatedPost.cover_url)}
                       excerpt={relatedPost.excerpt}
                       date={relatedPost.published_at}
                       readingTime={null}

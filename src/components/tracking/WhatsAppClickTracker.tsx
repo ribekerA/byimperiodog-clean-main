@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+import { codigoDoFilhote } from "@/lib/codigo-filhote";
 import { trackWhatsAppClick, type WhatsAppPlacement } from "@/lib/events";
 import { WHATSAPP_LINK, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { anexarRefAoLink, hrefComOrigem, rotuloDaPagina } from "@/lib/whatsapp-ref";
@@ -154,7 +155,8 @@ function lerPuppySlug(elemento: Element): string | null {
 /** "Mel · Branco · Fêmea · pág. /filhotes" ou só "pág. /blog/artigo". */
 function lerRotuloDeOrigem(elemento: Element, puppySlug: string | null): string {
   const anotado = elemento.closest<HTMLElement>("[data-wa-ref]")?.dataset.waRef?.trim();
-  const filhote = puppySlug ? `filhote ${puppySlug}` : "";
+  const codigo = codigoDoFilhote(puppySlug);
+  const filhote = puppySlug ? (codigo ? `cód. ${codigo} · filhote ${puppySlug}` : `filhote ${puppySlug}`) : "";
   const pagina = `pág. ${rotuloDaPagina(window.location.pathname)}`;
   return [anotado, filhote, pagina].filter(Boolean).join(" · ").slice(0, 200);
 }

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import BotaoLigar from "@/components/common/BotaoLigar";
+import FaixaDePreco from "@/components/common/FaixaDePreco";
 import { WhatsAppIcon as WAIcon } from "@/components/icons/WhatsAppIcon";
 import LeadForm from "@/components/LeadForm";
 import TrustBar from "@/components/TrustBar";
@@ -272,6 +273,10 @@ export default function ReserveSeuFilhotePage() {
           </div>
         </div>
       </section>
+
+      <div className="px-4 pb-12">
+        <FaixaDePreco />
+      </div>
     </div>
   );
 }

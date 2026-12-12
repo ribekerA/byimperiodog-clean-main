@@ -17,12 +17,11 @@ import Link from "next/link";
 import { type ComponentProps, useRef, useState } from "react";
 
 import AvisoDeNinhada from "@/components/catalog/AvisoDeNinhada";
-import CartaoDeFechamento from "@/components/catalog/CartaoDeFechamento";
+import FotosDosFilhotesDaCor from "@/components/catalog/FotosDosFilhotesDaCor";
 import StaticPuppyCard from "@/components/catalog/StaticPuppyCard";
 import BotaoLigar from "@/components/common/BotaoLigar";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { PawConfettiButton } from "@/components/motion/PawConfetti";
-import { FOUNDING_YEAR } from "@/domain/config";
 import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
 import { COLOR_SEO, CORES_EXIBIDAS, type CatalogItem, type ColorSeo } from "@/lib/catalog-utils";
 
@@ -340,7 +339,6 @@ interface Props {
 export default function ColorPageContent({ color, seo, puppies, waLink }: Props) {
   const theme    = THEMES[color as ColorKey] ?? THEMES.creme;
   const ilustracao = ILUSTRACAO_DA_COR[color];
-  const reduced  = useReducedMotion();
   const { heroDark } = theme;
   const trackedWaLink = useWhatsAppLink(waLink);
 
@@ -446,24 +444,9 @@ export default function ColorPageContent({ color, seo, puppies, waLink }: Props)
                   demonstrativo da pelagem; preço e compra ficam só nos
                   filhotes reais da vitrine logo abaixo. */}
 
-              {/* Floating "Desde {FOUNDING_YEAR}" badge */}
-              <motion.div
-                className={`absolute right-3 top-3 sm:-right-8 sm:top-8 rounded-2xl px-3 py-2.5 shadow-xl backdrop-blur-md ring-1 ${
-                  heroDark ? "bg-zinc-900/90 ring-white/10" : "bg-white/95 ring-zinc-900/5"
-                }`}
-                animate={reduced ? {} : { y: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut", delay: 0.6 }}
-              >
-                <p className={`text-[10px] font-bold uppercase tracking-wider ${heroDark ? "text-zinc-400" : "text-zinc-500"}`}>
-                  By Imperio Dog
-                </p>
-                <p className={`mt-0.5 font-bold text-emerald-600`}>
-                  Desde {FOUNDING_YEAR}
-                </p>
-                <p className={`text-xs ${heroDark ? "text-zinc-400" : "text-zinc-500"}`}>
-                  especialistas na raça
-                </p>
-              </motion.div>
+              {/* 12/12/2026: o selo "Desde 2013 / especialistas na raça" saiu
+                  de cima da ilustração, a pedido da dona: a página de cor é só
+                  explicativa da pelagem. */}
 
               {/* Fora do card da imagem para não ficar atrás do selo "Incluso".
                   A partir de sm o selo sai do card pela esquerda e passa por
@@ -558,14 +541,9 @@ export default function ColorPageContent({ color, seo, puppies, waLink }: Props)
                   />
                 </li>
               ))}
-              <CartaoDeFechamento
-                origem="pagina-cor"
-                fotoFundo={(() => {
-                  // Foto real de um filhote desta cor (a 2ª, para não repetir a capa do cartão).
-                  const fotos = (puppies[0]?.images ?? []).filter((img: string) => !img.endsWith(".mp4"));
-                  return fotos[1] ?? fotos[0];
-                })()}
-              />
+              {/* 12/12/2026: no lugar do cartão "Não encontrou o seu?", todas
+                  as fotos reais dos filhotes desta cor já abertas. */}
+              <FotosDosFilhotesDaCor filhotes={puppies} cor={seo.h1} />
             </ul>
           ) : (
             <motion.div

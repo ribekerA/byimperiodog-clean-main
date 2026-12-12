@@ -132,7 +132,7 @@ export default function FilhotesMinasGeraisPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
-      {/* FAQPage das perguntas visíveis (10/12/2026). */}
+      {/* Dados estruturados (perguntas frequentes) das perguntas visíveis (10/12/2026). */}
       <script
         id="faq-mg-ld"
         type="application/ld+json"

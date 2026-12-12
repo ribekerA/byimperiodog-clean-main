@@ -101,6 +101,7 @@ export default function CartaoDaVitrine({ slug, name, cardTitle, color, cor, sex
               <span className="vc-nome-lulu">(Lulu da Pomerânia)</span>
             </Link>
           </h3>
+          {/* 12/12/2026: código é interno, só vai na mensagem do WhatsApp. */}
 
           {/* Os {" "} não são enfeite: sem eles o texto vira "A partir deR$ 4.500no Pix"
               e o portão e2e de smoke.spec.ts não encontra a frase. */}
@@ -142,7 +143,7 @@ export default function CartaoDaVitrine({ slug, name, cardTitle, color, cor, sex
         <BotaoLigar formato="so-numero" local="puppy_card" className="vc-ligar" />
         {/* Botão para abrir a ficha do filhote, pedido em 26/11/2026. */}
         <Link href={`/filhotes/${slug}`} className="vc-ver" aria-label={`Ver o filhote: ${name}`}>
-          Ver o filhote
+          Saiba mais
         </Link>
       </div>
     </article>

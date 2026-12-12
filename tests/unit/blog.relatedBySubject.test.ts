@@ -144,15 +144,12 @@ describe("autor no schema do artigo", () => {
     expect(autorDoBlog("  karen cristina ")?.name).toBe("Karen Cristina");
   });
 
-  it("todo artigo é assinado por um dos dois nomes, em alternância", () => {
+  it("todo artigo é assinado pela Karen Cristina ou pela equipe", () => {
     const nomes = AUTORES_DO_BLOG.map((a) => a.name);
-    expect(nomes).toEqual(["Karen Cristina", "Arthur Ribeker"]);
-    const contagem = new Map<string, number>();
+    expect(nomes).toEqual(["Karen Cristina"]);
+    const aceitos = [...nomes, "Equipe By Imperio Dog Sementinhas de Amor"];
     for (const p of generatedPosts) {
-      expect(nomes, `autor de ${p.slug}`).toContain(p.author);
-      contagem.set(p.author as string, (contagem.get(p.author as string) ?? 0) + 1);
+      expect(aceitos, `autor de ${p.slug}`).toContain(p.author);
     }
-    const [a, b] = nomes.map((n) => contagem.get(n) ?? 0);
-    expect(Math.abs(a - b)).toBeLessThanOrEqual(1);
   });
 });

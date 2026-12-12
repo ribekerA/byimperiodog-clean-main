@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { capaLocal } from '@/lib/blog/normalize';
 import { BLUR_DATA_URL } from '@/lib/placeholders';
 
 export interface RecentPostItem {
@@ -38,7 +39,7 @@ export default function RecentPostsListAnimated({ posts }: { posts: RecentPostIt
 						<div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800">
 							{p.cover_url ? (
 								<Image
-									src={p.cover_url}
+									src={capaLocal(p.cover_url) ?? p.cover_url}
 									alt={p.title}
 										width={800}
 										height={450}

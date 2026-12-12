@@ -23,6 +23,47 @@ const CLIENT_PHOTO_CAPTIONS: Record<string, ClientPhotoCaption> = {
   "ana-paula-jundiai.jpeg": { name: "Ana Paula", city: "Jundiaí, SP" },
 };
 
+/**
+ * Ordem de exibição do álbum (11/12/2026, a pedido). clientPhotos.ts sai em
+ * ordem alfabética e deixava "Ana Paula" e "Bruno e família", ambos de Jundiaí,
+ * lado a lado. Aqui as fotos mais nítidas e alegres abrem o álbum e as duas de
+ * Jundiaí ficam separadas. Foto que não estiver nesta lista entra no fim, na
+ * ordem do arquivo gerado, então nenhuma foto some.
+ */
+export const CLIENT_PHOTO_ORDER: readonly string[] = [
+  "emily-pompom.jpg",
+  "cliente25-byimperiodog.jpeg",
+  "jeeh-souza-theo.webp",
+  "cliente27-byimperiodog.jpeg",
+  "cliente20-byimperiodog.jpeg",
+  "ronaldo-braganca-paulista.jpeg",
+  "cliente24-byimperiodog.jpeg",
+  "bruno-familia-jundiai.jpeg",
+  "cliente31-byimperiodog.jpeg",
+  "fernanda.jpeg",
+  "camila.jpeg",
+  "ricardo.jpeg",
+  "cliente16-byimperiodog.jpeg",
+  "cliente8-byimperiodog.jpeg",
+  "patricia.jpeg",
+  "cliente18-byimperiodog.jpeg",
+  "cliente3-byimperiodog.jpeg",
+  "cliente17-byimperiodog.jpeg",
+  "lucas.jpeg",
+  "cliente30-byimperiodog.jpeg",
+  "ana-paula-jundiai.jpeg",
+];
+
+/** Lista do álbum na ordem de exibição, sem perder nenhuma foto. */
+export function ordenarFotos<T extends { src: string }>(fotos: readonly T[]): T[] {
+  const pos = new Map(CLIENT_PHOTO_ORDER.map((n, i) => [n, i]));
+  const chave = (s: string) => (s.split("/").pop() ?? "").toLowerCase();
+  return fotos
+    .map((f, i) => ({ f, i, p: pos.get(chave(f.src)) }))
+    .sort((a, b) => (a.p ?? 1000 + a.i) - (b.p ?? 1000 + b.i))
+    .map((x) => x.f);
+}
+
 /** Legenda de uma foto do álbum, ou null quando a origem não é conhecida. */
 export function captionFor(src: string): ClientPhotoCaption | null {
   const base = (src.split("/").pop() ?? "").toLowerCase();

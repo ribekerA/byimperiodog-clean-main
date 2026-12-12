@@ -44,7 +44,6 @@ export default function MediaLibrary() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [busyId, setBusyId] = useState<string | null>(null);
 
   const loadPage = async (offset: number) => {
     const res = await fetch(`/api/admin/media?limit=${PAGE_SIZE}&offset=${offset}`, { cache: "no-store" });
@@ -148,6 +147,11 @@ export default function MediaLibrary() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 p-6">
+      {error ? (
+        <p role="alert" className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+          {error}
+        </p>
+      ) : null}
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-[var(--brand)]">Biblioteca de Mídia</h1>

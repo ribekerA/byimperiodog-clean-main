@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import GoogleReviewsSection from "@/components/reviews/GoogleReviewsSection";
 import { BLUR_DATA_URL } from "@/lib/placeholders";
 
-import { captionFor } from "./clientPhotoCaptions";
+import { captionFor, ordenarFotos } from "./clientPhotoCaptions";
 import CLIENT_PHOTOS, { type ClientPhoto } from "./clientPhotos";
 import { descreverCaes } from "./clientPhotoScenes";
 
@@ -42,7 +43,7 @@ export default function Testimonials({
   photos,
   showCount = 8,
 }: AlbumProps) {
-  const list = photos?.length ? photos : CLIENT_PHOTOS;
+  const list = useMemo(() => (photos?.length ? photos : ordenarFotos(CLIENT_PHOTOS)), [photos]);
   const total = list.length;
 
   const [expandido, setExpandido] = useState(false);
@@ -164,6 +165,12 @@ export default function Testimonials({
           <h2 className="mt-3 text-4xl font-bold tracking-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
             Transmitindo Sementinhas de Amor
           </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+            Fotos reais enviadas pelas famílias que levaram um Spitz Alemão Anão (Lulu da Pomerânia) da By Imperio Dog para casa. Toque em uma foto para ver maior.
+          </p>
+          <div className="mt-5 flex justify-center">
+            <GoogleReviewsSection compact />
+          </div>
         </header>
 
         {/* Mosaico em colunas (`columns`), não grid: numa grade de células de

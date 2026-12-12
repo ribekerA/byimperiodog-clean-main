@@ -114,6 +114,26 @@ export function matchesCategory(
 }
 
 /**
+ * A seção principal de um artigo em /blog: uma só (11/12/2026).
+ *
+ * As seções usavam `matchesCategory`, que olha também as tags. Como a Raça
+ * procura "spitz" e "pomerani", quase todo artigo caía nela além da própria
+ * categoria: "Como escovar" aparecia em Raça e em Cuidados, o golpe e os nomes
+ * também. Agora vale primeiro a categoria declarada (id ou texto do banco);
+ * só quando ela não bate com nenhuma seção as tags decidem, na ordem da lista.
+ */
+export function secaoPrincipal(post: Pick<BlogListPost, "category" | "tags">): BlogCategory | null {
+  const declarada = stripAccents(post.category?.trim() ?? "");
+  if (declarada) {
+    const porId = BLOG_CATEGORIES.find((c) => c.id === declarada);
+    if (porId) return porId;
+    const porTexto = BLOG_CATEGORIES.find((c) => matchesCategory({ category: post.category, tags: [] }, c));
+    if (porTexto) return porTexto;
+  }
+  return BLOG_CATEGORIES.find((c) => matchesCategory(post, c)) ?? null;
+}
+
+/**
  * Nome de leitura de uma categoria: no frontmatter ela é um id ("raca"), e era
  * esse id que aparecia no selo do artigo e no schema. Categoria fora da lista
  * (texto livre de post do banco) sai como veio.
@@ -139,7 +159,7 @@ export function filterBlogPosts<T extends BlogListPost>(
   }
   if (categoria !== "todos") {
     const definition = BLOG_CATEGORIES.find((item) => item.id === categoria);
-    return definition ? posts.filter((post) => matchesCategory(post, definition)) : posts;
+    return definition ? posts.filter((post) => secaoPrincipal(post)?.id === definition.id) : posts;
   }
   return posts;
 }

@@ -183,6 +183,7 @@ export default function StaticPuppyCard({
               <span>{segundaLinha}</span>
             </Link>
           </h3>
+          {/* 12/12/2026: código é interno, só vai na mensagem do WhatsApp. */}
 
           {/* Os {" "} entre os spans nao sao enfeite: sem eles o textContent
               viraria "A partir deR$ 4.500no PIX" e o portao e2e de
@@ -198,13 +199,8 @@ export default function StaticPuppyCard({
           )}
           {price ? <SimuladorDeParcelas priceCents={price} className="cartao-filhote-parcelas" rotulo={name} /> : null}
 
-          {/* O que acompanha a entrega, dito no site inteiro (REGRA da entrega:
-              registro oficial, consulta veterinária e hemograma completo). */}
-          <ul className="cartao-filhote-inclui" aria-label="Acompanha o filhote">
-            <li>Registro oficial</li>
-            <li>Consulta veterinária</li>
-            <li>Hemograma</li>
-          </ul>
+          {/* 12/12/2026: registro, consulta e hemograma saíram do cartão
+              (texto longo, a pedido da dona). Continuam na ficha do filhote. */}
 
           {/* CTA — sempre o mesmo: quem informa o que existe hoje e o atendimento */}
           <div className="cartao-filhote-acoes-linha">
@@ -232,7 +228,7 @@ export default function StaticPuppyCard({
           {/* Botão para abrir a ficha (fotos, vídeos, temperamento e valor), pedido
               pelo usuário em 26/11/2026: só a foto e o título levavam até ela. */}
           <Link href={`/filhotes/${slug}`} className="cartao-filhote-ver" aria-label={`Ver o filhote: ${name}`}>
-            Ver o filhote
+            Saiba mais
           </Link>
         </div>
       </article>

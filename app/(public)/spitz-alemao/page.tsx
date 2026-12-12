@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import FaixaDePreco from "@/components/common/FaixaDePreco";
 import { RelatedPages } from "@/components/common/RelatedPages";
 import { buildArticleLD } from "@/lib/schema";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -267,6 +268,8 @@ export default function SpitzAlemaoPage() {
           )}
         </div>
       </section>
+
+      <FaixaDePreco />
 
       <RelatedPages links={[
         { label: "Lulu da Pomerânia",         href: "/lulu-da-pomerania",        desc: "Guia completo + preços atualizados" },

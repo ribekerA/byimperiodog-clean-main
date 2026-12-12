@@ -23,7 +23,7 @@
  * endpoints continuam abertos e a chamada funciona igual.
  */
 
-const ALVOS = [
+export const ALVOS = [
   { caminho: "/api/cron/publish-scheduled", metodo: "GET", o_que: "blog (eventos)" },
   { caminho: "/api/blog/publish-due", metodo: "POST", o_que: "blog (scheduled_at)" },
   { caminho: "/api/cron/autosales-due", metodo: "GET", o_que: "fila de follow-up" },

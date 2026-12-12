@@ -21,10 +21,8 @@ export default function GoogleReviewsSection({ compact = false }: { compact?: bo
     <aside aria-labelledby="google-reviews-heading" className="nota-destaque px-6 py-8 text-center lg:mt-16">
         <h3 id="google-reviews-heading" className="text-lg font-bold" style={{ color: "#0a3420" }}>Resumo das avaliações</h3>
         <p className="mt-3 flex items-baseline justify-center gap-2"><span className="nota-destaque-numero text-8xl tracking-tighter">{googleReviewSnapshot.rating.toLocaleString("pt-BR")}</span><span className="text-base font-semibold" style={{ color: "#4a5a50" }}>/ 5</span></p>
-        <div role="img" aria-label={`${googleReviewSnapshot.rating.toLocaleString("pt-BR")} de 5 estrelas`} className="nota-destaque-estrelas relative mt-2 inline-block text-4xl leading-none tracking-tight">
-          <span aria-hidden="true" className="text-zinc-200">★★★★★</span>
-          <span aria-hidden="true" className="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-[#fbbc04]" style={{ width: `${googleReviewSnapshot.rating / 5 * 100}%` }}>★★★★★</span>
-        </div>
+        {/* 12/12/2026: a fileira de 5 estrelas saiu a pedido do usuário. Com nota
+            4,9 ela parecia "5 estrelas" cheias; fica só o número real. */}
         <p className="mt-3 text-base font-bold" style={{ color: "#1f2a24" }}>{googleReviewSnapshot.total} avaliações no Google</p>
         <div role="img" aria-label="Google" className="mt-4 text-4xl font-semibold tracking-tight">
           <span aria-hidden="true"><span className="text-[#4285f4]">G</span><span className="text-[#ea4335]">o</span><span className="text-[#fbbc05]">o</span><span className="text-[#4285f4]">g</span><span className="text-[#34a853]">l</span><span className="text-[#ea4335]">e</span></span>

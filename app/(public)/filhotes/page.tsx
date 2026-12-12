@@ -85,7 +85,7 @@ export default function FilhotesPage() {
       <script id="ld-collection" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
       <script id="ld-item-list"  type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
       <script id="ld-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      {/* FAQPage das perguntas visíveis abaixo (10/12/2026), mesmo gerador da /faq-do-tutor. */}
+      {/* Dados estruturados (perguntas frequentes) das perguntas visíveis abaixo (10/12/2026), mesmo gerador da /faq-do-tutor. */}
       <script id="ld-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqPageLD("/filhotes", CATALOG_FAQS)) }} />
 
       <VitrineFilhotes puppies={puppiesPublicados as any[]} faixaDePreco={<FaixaDePrecoDaVitrine />} />

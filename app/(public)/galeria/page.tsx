@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import FaixaDePreco from "@/components/common/FaixaDePreco";
 import NatalCartao from "@/components/common/NatalCartao";
 import { GALLERY_VIDEOS } from "@/domain/gallery-videos";
 import { OG_DEFAULT_IMAGE } from "@/lib/seo";
@@ -127,6 +128,10 @@ export default function GaleriaPage() {
         {/* Sticky bottom CTA — `data-wa-safe-zone` faz o botão flutuante de
             WhatsApp sumir enquanto ele estiver por cima: na tela do celular os
             dois se sobrepunham no canto direito. */}
+        <div className="px-4 pb-28 pt-4">
+          <FaixaDePreco />
+        </div>
+
         <div className="fixed bottom-0 left-0 right-0 z-40 flex justify-center pb-4 px-4 pointer-events-none">
           <Link
             href="/filhotes"

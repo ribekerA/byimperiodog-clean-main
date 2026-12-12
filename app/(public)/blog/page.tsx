@@ -9,11 +9,12 @@ import { SPITZ_DESDE } from "@/domain/config";
 import { autorDoBlog } from "@/lib/blog/autores";
 import {
   BLOG_CATEGORIES,
-  matchesCategory,
+  secaoPrincipal,
   rotuloDaCategoria,
   type BlogCategory,
   type BlogListPost,
 } from "@/lib/blog/categories";
+import { capaLocal } from "@/lib/blog/normalize";
 import { estimateReadingTime } from "@/lib/blog/reading-time";
 import { TAG_LISTAGEM_BLOG } from "@/lib/blog/revalidate";
 import { listPublishableSupabasePosts } from "@/lib/blog/service";
@@ -100,7 +101,7 @@ export default async function BlogListPage() {
     slug: post.slug,
     title: post.title,
     excerpt: post.excerpt ?? null,
-    cover_url: post.cover_url ?? null,
+    cover_url: capaLocal(post.cover_url),
     cover_alt: post.cover_alt ?? null,
     published_at: post.published_at ?? null,
     updated_at: post.updated_at ?? null,
@@ -218,7 +219,7 @@ function FeaturedPost({ post }: { post: PublicPost }) {
       <div className="relative order-1 aspect-[4/3] overflow-hidden bg-emerald-50 sm:aspect-[16/9] lg:order-2 lg:aspect-auto">
         {post.cover_url ? (
           <Image
-            src={post.cover_url}
+            src={capaLocal(post.cover_url) ?? post.cover_url}
             alt={post.cover_alt || post.title}
             fill
             priority
@@ -442,7 +443,7 @@ function buildCollections(posts: PublicPost[]) {
   // inclusive. Página órfã é página que o Google encontra sem contexto.
   return BLOG_CATEGORIES.map((definition) => ({
     definition,
-    posts: posts.filter((post) => matchesCategory(post, definition)),
+    posts: posts.filter((post) => secaoPrincipal(post)?.id === definition.id),
   }));
 }
 

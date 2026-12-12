@@ -64,6 +64,18 @@ export const CIDADES: readonly Cidade[] = [
     caminho: "pelas rodovias SP-063, SP-360 e SP-300, passando por Jundiaí e Itu",
     regiao: "Região Metropolitana de Sorocaba",
   },
+  // 12/12/2026: Boituva, Extrema e Camanducaia, pedidas pela responsável.
+  // Rota OSRM calculada no mesmo dia, centro a centro, arredondada.
+  {
+    slug: "boituva",
+    nome: "Boituva",
+    uf: "SP",
+    estado: SP,
+    km: 155,
+    tempo: "cerca de 2 horas e 15 minutos",
+    caminho: "pelas rodovias SP-063, SP-360 e SP-300, passando por Jundiaí e Itu",
+    regiao: "Região Metropolitana de Sorocaba",
+  },
   {
     slug: "santos",
     nome: "Santos",
@@ -95,6 +107,16 @@ export const CIDADES: readonly Cidade[] = [
     tempo: "cerca de 25 minutos",
     caminho: "pela Rodovia Fernão Dias (BR-381)",
     regiao: "região bragantina",
+  },
+  {
+    slug: "amparo",
+    nome: "Amparo",
+    uf: "SP",
+    estado: SP,
+    km: 43,
+    tempo: "cerca de 45 minutos",
+    caminho: "pela Rodovia SP-095, passando por Tuiuti",
+    regiao: "região do Circuito das Águas Paulista",
   },
   {
     slug: "itatiba",
@@ -225,6 +247,26 @@ export const CIDADES: readonly Cidade[] = [
     tempo: "cerca de 6 horas e meia",
     caminho: "pela Via Dutra (BR-116), o Arco Metropolitano e a BR-040",
     regiao: "Região Serrana do Rio de Janeiro",
+  },
+  {
+    slug: "extrema",
+    nome: "Extrema",
+    uf: "MG",
+    estado: MG,
+    km: 32,
+    tempo: "cerca de 35 minutos",
+    caminho: "pela Rodovia Fernão Dias (BR-381)",
+    regiao: "região do Sul de Minas",
+  },
+  {
+    slug: "camanducaia",
+    nome: "Camanducaia",
+    uf: "MG",
+    estado: MG,
+    km: 57,
+    tempo: "cerca de 50 minutos",
+    caminho: "pela Rodovia Fernão Dias (BR-381), passando por Extrema",
+    regiao: "região do Sul de Minas, na Serra da Mantiqueira",
   },
   {
     slug: "belo-horizonte",
